@@ -458,7 +458,7 @@ document.body.classList.add("loading");
             <option value="claude_architect">Claude Certified Architect - Foundations</option>
             <option value="claude_architect_professional">Claude Certified Architect - Professional (153 MCQs)</option>
             <option value="claude_developer">Claude Certified Developer - Foundations</option>
-            <option value="claude_developer_professional">Claude Certified Developer - Professional (113 MCQs)</option>
+            <option value="claude_developer_professional">Claude Certified Developer - Professional (147 MCQs)</option>
             <option value="snowflake">SnowPro Core/Assoc./Pro Certification</option>
             <option value="databricks">Databricks Data Engineer</option>
             <option value="python_pySpark">Python & PySpark Engineering</option>
@@ -1762,6 +1762,20 @@ const claudeDeveloperProfessionalKeywords = [
 {word:"Path-scoped", freq:3, domain:"cd-prompt", desc:"Modular CLAUDE.md; path-scoped rules; @ file per task"},
 {word:"Refinement", freq:4, domain:"cd-eval", desc:"Example pairs, group failures, re-run whole eval set"},
 {word:"${ENV_VAR} in .mcp.json", freq:3, domain:"cd-tools", desc:"Shared MCP config without committed secrets"},
+{word:"Held-out Set", freq:5, domain:"cd-eval", desc:"Never tune on the set you score on; keep a held-out set"},
+{word:"Trajectory", freq:4, domain:"cd-eval", desc:"Grade tool calls, arguments and order, not only the final text"},
+{word:"Judge Rubric", freq:4, domain:"cd-eval", desc:"Specific rubric calibrated against human labels"},
+{word:"Per-slice Metrics", freq:4, domain:"cd-eval", desc:"Segment-level scores catch regressions an aggregate hides"},
+{word:"Idempotency Key", freq:4, domain:"cd-apps", desc:"One key per logical operation so retried writes deduplicate"},
+{word:"Backoff with Jitter", freq:4, domain:"cd-apps", desc:"429 and overload: honour retry-after, jitter, cap concurrency"},
+{word:"Knowledge Grounding", freq:5, domain:"cd-apps", desc:"Answer only from retrieved passages; not-found path; version metadata"},
+{word:"Trace Correlation", freq:4, domain:"cd-apps", desc:"One trace ID across every model call and tool call"},
+{word:"Prompt Injection", freq:4, domain:"cd-security", desc:"Retrieved content is data; least privilege; code-enforced approval"},
+{word:"Rollback", freq:3, domain:"cd-agents", desc:"Mitigate first: roll back the versioned prompt, then investigate"},
+{word:"Message Batches", freq:3, domain:"cd-apps", desc:"Non-urgent bulk work; join results on custom_id"},
+{word:"Worktree per Session", freq:3, domain:"cd-tools", desc:"Fleet isolation: one worktree or branch per agent session"},
+{word:"Spend Caps", freq:3, domain:"cd-security", desc:"Per-user rate limits and spend caps enforced outside the model"},
+{word:"Subagent Isolation", freq:3, domain:"cd-agents", desc:"Compact structured results; handle partial failure"},
 ];
 
 const saAiDataKeywords = [

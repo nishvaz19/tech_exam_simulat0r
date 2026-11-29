@@ -222,6 +222,7 @@ Questions 129–153 fill gaps against the seven CCAR-P domains (deployment surfa
 ## Simulator
 
 
+
 Select **Claude Certified Architect – Professional** from the portal. The bank uses the simulator question schema, including an answer-index array for multi-select items and is loaded by `exam.html` through `js/questionBank_claude_architect_professional.js`.
 
 ## Relationship to Foundations

@@ -1,4 +1,4 @@
-/* CLAUDE CERTIFIED DEVELOPER — PROFESSIONAL (CCDV-P) — 113 professional-level practice MCQs. */
+/* CLAUDE CERTIFIED DEVELOPER — PROFESSIONAL (CCDV-P) — 147 professional-level practice MCQs. */
 const questionBank = [
   {
     "id": 1,
@@ -1581,5 +1581,481 @@ const questionBank = [
     ],
     "answer": 1,
     "explanation": "Citations tie claims to supplied text and can be machine-verified."
+  },
+  {
+    "id": 114,
+    "difficulty": "hard",
+    "category": "agents-and-workflow-implementation",
+    "question": "An orchestrator fans out five research subagents in parallel. One subagent times out while the other four return results. What should the orchestrator do?",
+    "options": [
+      "Discard every result and restart the whole run",
+      "Continue with the four results, record the failure and what it left uncovered, and re-dispatch only the failed subtask if it is worth retrying",
+      "Return the first subagent's answer and ignore the rest",
+      "Synthesise as if all five had returned, without mentioning the gap"
+    ],
+    "answer": 1,
+    "explanation": "Partial failure should be handled explicitly: keep valid work, surface what is missing, and retry narrowly. Silent gaps or full restarts are both worse."
+  },
+  {
+    "id": 115,
+    "difficulty": "medium",
+    "category": "agents-and-workflow-implementation",
+    "question": "A subagent reads a 200-page contract on behalf of an orchestrator. What should come back into the orchestrator's context?",
+    "options": [
+      "The subagent's complete transcript and every tool output",
+      "Nothing, because the subagent writes to shared memory the orchestrator never reads",
+      "A single-word verdict with no supporting detail",
+      "A compact structured result (findings, citations, open questions) while the subagent's working context stays isolated"
+    ],
+    "answer": 3,
+    "explanation": "Subagent isolation exists to keep verbose exploration out of the main context. The contract between them should be a small, structured result with enough evidence to act on."
+  },
+  {
+    "id": 116,
+    "difficulty": "hard",
+    "category": "agents-and-workflow-implementation",
+    "question": "Specialist agents can delegate to each other. A run now bounces A to B to A to B until the budget is exhausted. Which control is most reliable?",
+    "options": [
+      "A delegation depth limit, a repeated-task check and a total step and spend cap enforced in the orchestration code",
+      "A line in each system prompt saying 'do not loop'",
+      "Raising max_tokens so the chain has room to finish",
+      "Letting the agents vote on whether to stop"
+    ],
+    "answer": 0,
+    "explanation": "Termination guarantees belong in code that owns the loop. Prompts can ask for good behaviour but cannot bound a runaway delegation chain."
+  },
+  {
+    "id": 117,
+    "difficulty": "medium",
+    "category": "agents-and-workflow-implementation",
+    "question": "When is a single agent with tools a better choice than a multi-agent design?",
+    "options": [
+      "Never, because multi-agent systems are always more accurate",
+      "Only when the task finishes in under a second",
+      "When the work is sequential, shares most of its context, and one loop already meets the quality target, since multi-agent adds coordination cost and context loss",
+      "Only when every step needs a different programming language"
+    ],
+    "answer": 2,
+    "explanation": "Multi-agent designs pay for parallelism and isolation with coordination overhead. Use them when the task needs that trade, not by default."
+  },
+  {
+    "id": 118,
+    "difficulty": "medium",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "During a traffic spike the API returns HTTP 429 and every worker retries immediately, making the spike worse. What is the right change?",
+    "options": [
+      "Honour the retry-after hint when present, use exponential backoff with jitter, and cap concurrency with a client-side limiter",
+      "Retry at once with more workers so some succeed",
+      "Remove retries and show users the error",
+      "Move to a larger model to reduce the number of calls"
+    ],
+    "answer": 0,
+    "explanation": "Immediate synchronized retries amplify load. Backoff with jitter plus a concurrency limit smooths demand and respects the server's hint."
+  },
+  {
+    "id": 119,
+    "difficulty": "hard",
+    "category": "software-engineering-and-application-design",
+    "question": "A purchase-order tool is retried after a network timeout and two orders are created. Which change prevents duplicates?",
+    "options": [
+      "Cut the retry count to one",
+      "Tell the model not to call the tool twice",
+      "Send an idempotency key per logical operation so the downstream service deduplicates retried requests",
+      "Raise the timeout to ten minutes"
+    ],
+    "answer": 2,
+    "explanation": "Retries are safe only when the side effect is idempotent. A per-operation key lets the service recognise a repeat."
+  },
+  {
+    "id": 120,
+    "difficulty": "hard",
+    "category": "prompt,-context-and-output-handling",
+    "question": "A knowledge assistant answers from memory when retrieval returns nothing relevant. Which design best prevents unsupported answers?",
+    "options": [
+      "Raise top-k to 100 so retrieval always finds something",
+      "Require answers to come only from retrieved passages, give an explicit not-found path, and verify claims against the cited passages",
+      "Remove the system prompt so the model relies on general knowledge",
+      "Ask the model to sound more confident"
+    ],
+    "answer": 1,
+    "explanation": "Grounding needs a constrained source, an honest abstain route and verification. Retrieving more or removing instructions does not stop unsupported claims."
+  },
+  {
+    "id": 121,
+    "difficulty": "medium",
+    "category": "prompt,-context-and-output-handling",
+    "question": "Two retrieved policy documents conflict: a 2022 PDF and a 2026 update. How should the application ground its answer?",
+    "options": [
+      "Always prefer the longer document",
+      "Blend the two statements into an average",
+      "Let the model choose with no metadata available",
+      "Carry version and effective-date metadata with each passage, prefer the current version, and cite it"
+    ],
+    "answer": 3,
+    "explanation": "Conflicting sources need provenance. Metadata lets code and model prefer the authoritative, current passage and cite it."
+  },
+  {
+    "id": 122,
+    "difficulty": "medium",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "The primary model returns overloaded errors for several minutes. Which resilience design is best?",
+    "options": [
+      "Retry the same call in a tight loop until it works",
+      "Retry with backoff, then fail over to a configured fallback model or degraded path, with the switch logged and tested",
+      "Serve the last cached answer indefinitely",
+      "Return an empty response without telling anyone"
+    ],
+    "answer": 1,
+    "explanation": "Resilience combines bounded retries, a tested fallback and visibility. Tight loops and silent failures hide the outage and can worsen it."
+  },
+  {
+    "id": 123,
+    "difficulty": "medium",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "With the Message Batches API, how should each result be matched to its request?",
+    "options": [
+      "Rely on the order results are returned",
+      "Match on the request timestamp",
+      "Resend each request synchronously to confirm",
+      "Set a unique custom_id on every request and join results on it, because results may not come back in submission order"
+    ],
+    "answer": 3,
+    "explanation": "Batch results are not guaranteed to be ordered. A unique custom_id is the reliable join key."
+  },
+  {
+    "id": 124,
+    "difficulty": "hard",
+    "category": "software-engineering-and-application-design",
+    "question": "A support agent run spans twelve model calls and nine tool calls across services. Users report slow, wrong answers but logs are kept per service. What most enables diagnosis?",
+    "options": [
+      "A trace or correlation ID propagated through every model call and tool call, with a span for each step",
+      "More verbose logging in the web tier only",
+      "Longer log retention",
+      "Switching to a larger model"
+    ],
+    "answer": 0,
+    "explanation": "Distributed agent runs need a single trace that ties every step together. Without it, per-service logs cannot be reassembled into one story."
+  },
+  {
+    "id": 125,
+    "difficulty": "medium",
+    "category": "software-engineering-and-application-design",
+    "question": "Which set of production signals best reveals a silent degradation in an LLM feature?",
+    "options": [
+      "Average latency alone",
+      "Total monthly spend alone",
+      "Latency percentiles, token usage, cache hit ratio, tool error rate, stop_reason distribution and sampled quality scores, by prompt version",
+      "The number of API keys in use"
+    ],
+    "answer": 2,
+    "explanation": "Degradation often shows in a mix of operational and quality signals. Segmenting by prompt version localises which change caused it."
+  },
+  {
+    "id": 126,
+    "difficulty": "medium",
+    "category": "software-engineering-and-application-design",
+    "question": "The share of responses ending with stop_reason max_tokens rises from 0.2% to 6% after a deploy. What does this signal and what should it trigger?",
+    "options": [
+      "Outputs are being truncated; investigate the output-length or prompt change, since downstream parsers may now be failing",
+      "Normal traffic growth that needs no action",
+      "A billing system error",
+      "Evidence that the model has become faster"
+    ],
+    "answer": 0,
+    "explanation": "A jump in max_tokens stops means incomplete answers. It is a leading indicator of parse failures and should alert."
+  },
+  {
+    "id": 127,
+    "difficulty": "medium",
+    "category": "security,-safety-and-evaluation",
+    "question": "Which approach best monitors answer quality in production at scale?",
+    "options": [
+      "Review only the conversations users complain about",
+      "Grade every request with the largest model",
+      "Continuously sample a stratified slice of live traffic for automated grading and human review, tagged by prompt and model version, and alert on score drops",
+      "Run evaluations only before launch"
+    ],
+    "answer": 2,
+    "explanation": "Offline evaluation alone misses drift. Stratified online sampling with version tags catches regressions at manageable cost."
+  },
+  {
+    "id": 128,
+    "difficulty": "hard",
+    "category": "software-engineering-and-application-design",
+    "question": "A workflow became flaky after one release that changed both the prompt and the model version. How should you isolate the cause?",
+    "options": [
+      "Revert everything and stop investigating",
+      "Replay captured inputs against each combination (old or new prompt with old or new model) on a fixed set and attribute the regression",
+      "Assume the model update is at fault",
+      "Set temperature to zero and observe"
+    ],
+    "answer": 1,
+    "explanation": "Controlled replays change one factor at a time on identical inputs, which separates prompt effects from model effects."
+  },
+  {
+    "id": 129,
+    "difficulty": "medium",
+    "category": "software-engineering-and-application-design",
+    "question": "A new prompt version is producing wrong refunds in production. What is the best first response?",
+    "options": [
+      "Investigate until the root cause is proven before changing anything",
+      "Add 'be careful' to the prompt and redeploy",
+      "Turn off logging to reduce noise",
+      "Roll back to the last known-good prompt version through a flag or config, then investigate and add the failing cases to the evaluation set"
+    ],
+    "answer": 3,
+    "explanation": "Mitigate first, then diagnose. Versioned prompts make rollback fast, and the incident should leave a regression case behind."
+  },
+  {
+    "id": 130,
+    "difficulty": "hard",
+    "category": "software-engineering-and-application-design",
+    "question": "An agent keeps repeating the same failing tool call. Which debugging step is most informative?",
+    "options": [
+      "Raise the iteration cap",
+      "Inspect the logged trace: exact arguments sent, the error returned, and whether that error gave the model a usable next action",
+      "Rename the tool at random",
+      "Tell the model to try harder"
+    ],
+    "answer": 1,
+    "explanation": "Repeated failures usually trace to unhelpful tool errors or bad arguments. The trace shows both."
+  },
+  {
+    "id": 131,
+    "difficulty": "hard",
+    "category": "security,-safety-and-evaluation",
+    "question": "A prompt tuned against 60 examples scores 96% there but 78% in production. What is the most likely evaluation flaw?",
+    "options": [
+      "The model degraded overnight",
+      "The test set was too diverse",
+      "The temperature was set too high",
+      "The prompt was tuned on the same examples used for scoring; a held-out set that is never used for tuning is needed"
+    ],
+    "answer": 3,
+    "explanation": "Scoring on the tuning set measures memorisation of that set. A held-out set estimates real performance."
+  },
+  {
+    "id": 132,
+    "difficulty": "medium",
+    "category": "security,-safety-and-evaluation",
+    "question": "An LLM judge scores 'overall quality' from 1 to 10 and barely correlates with human ratings. Which change helps most?",
+    "options": [
+      "Use a specific rubric with defined criteria and examples, and calibrate the judge against a labelled human sample, tracking agreement",
+      "Tell the judge to be stricter",
+      "Switch to a longer score scale",
+      "Average more judge samples without changing the prompt"
+    ],
+    "answer": 0,
+    "explanation": "Vague criteria produce noisy scores. A concrete rubric and calibration against human labels make the judge measurable."
+  },
+  {
+    "id": 133,
+    "difficulty": "hard",
+    "category": "security,-safety-and-evaluation",
+    "question": "Which evaluation best verifies an agent that must call the right tools in the right order?",
+    "options": [
+      "Grade only the final text",
+      "Count the tokens used",
+      "Grade the trajectory (tool calls, arguments and order) as well as the final answer, using deterministic checks where possible",
+      "Ask the agent whether it followed the process"
+    ],
+    "answer": 2,
+    "explanation": "Correct final text can hide wrong or unsafe steps. Trajectory checks verify the process directly."
+  },
+  {
+    "id": 134,
+    "difficulty": "hard",
+    "category": "security,-safety-and-evaluation",
+    "question": "Overall accuracy is flat after a prompt change, yet complaints from one customer segment increase. What would have caught this?",
+    "options": [
+      "Per-slice metrics by segment, intent, language and difficulty, with thresholds, not only an aggregate score",
+      "A larger overall test set",
+      "Re-running the aggregate score",
+      "Lowering the pass threshold"
+    ],
+    "answer": 0,
+    "explanation": "Aggregates hide regressions in small slices. Slice-level metrics expose them."
+  },
+  {
+    "id": 135,
+    "difficulty": "medium",
+    "category": "security,-safety-and-evaluation",
+    "question": "Which metric design best evaluates structured invoice extraction?",
+    "options": [
+      "Whole-document exact string match only",
+      "Average response length",
+      "Field-level precision and recall with normalisation (dates, currency) and separate treatment of null versus wrong values",
+      "A judge model's overall impression only"
+    ],
+    "answer": 2,
+    "explanation": "Extraction quality is per field, and a missing value is different from a wrong one. Normalisation avoids penalising formatting."
+  },
+  {
+    "id": 136,
+    "difficulty": "medium",
+    "category": "security,-safety-and-evaluation",
+    "question": "How should few-shot examples in the prompt relate to the evaluation set?",
+    "options": [
+      "Reuse them so evaluation runs faster",
+      "Keep them disjoint, because examples that appear in both inflate scores by showing the model the answers",
+      "Draw the few-shot pool from the evaluation set",
+      "It makes no difference to the score"
+    ],
+    "answer": 1,
+    "explanation": "Overlap between prompt examples and test items leaks answers and overstates quality."
+  },
+  {
+    "id": 137,
+    "difficulty": "hard",
+    "category": "security,-safety-and-evaluation",
+    "question": "Run-to-run scores for the same prompt vary by about four points. How do you decide a new prompt is really better?",
+    "options": [
+      "Pick the single best run of each variant",
+      "Run each once at a high temperature",
+      "Prefer whichever scored higher on the first run",
+      "Run each variant several times, compare means against the observed variance or a confidence interval, and require a gain beyond noise"
+    ],
+    "answer": 3,
+    "explanation": "With non-deterministic outputs, a single comparison can be noise. Repeated runs and variance estimates separate signal from chance."
+  },
+  {
+    "id": 138,
+    "difficulty": "medium",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "A nightly job classifies 500,000 short tickets with no latency requirement. Which approach cuts cost most?",
+    "options": [
+      "Make real-time calls with the largest model",
+      "Use the Message Batches API with a smaller model tier validated on a golden set",
+      "Enable extended thinking for every ticket",
+      "Lower max_tokens and change nothing else"
+    ],
+    "answer": 1,
+    "explanation": "Non-urgent bulk work suits batch pricing, and a cheaper tier that passes the golden set meets quality at lower cost."
+  },
+  {
+    "id": 139,
+    "difficulty": "medium",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "For a chat UI, time to first token matters more than total completion time. What helps most?",
+    "options": [
+      "Wait for the full response, then render it",
+      "Raise max_tokens",
+      "Enable extended thinking by default",
+      "Stream the response and keep the prompt prefix cacheable so the first tokens start sooner"
+    ],
+    "answer": 3,
+    "explanation": "Streaming shows progress immediately, and a stable cached prefix reduces time before generation starts."
+  },
+  {
+    "id": 140,
+    "difficulty": "hard",
+    "category": "security,-safety-and-evaluation",
+    "question": "An agent summarises web pages, and one page hides text telling it to email the user's files elsewhere. Which control is most reliable?",
+    "options": [
+      "Treat retrieved content as untrusted data, restrict tool permissions, and require code-enforced approval for outbound or destructive actions",
+      "A system-prompt line saying to ignore malicious instructions, as the only control",
+      "Trusting any page the user has visited before",
+      "Moving to a larger model"
+    ],
+    "answer": 0,
+    "explanation": "Prompt injection cannot be solved by prompting alone. Least privilege and enforced approval limit what a hijacked agent can do."
+  },
+  {
+    "id": 141,
+    "difficulty": "hard",
+    "category": "security,-safety-and-evaluation",
+    "question": "A tool executor receives a file path generated by the model. Which check belongs in code?",
+    "options": [
+      "Trust the model to avoid '..' segments",
+      "Log the path and then use it",
+      "Canonicalise the path and validate it against an allowlisted directory before use, whatever the prompt says",
+      "Ask the model to confirm the path is safe"
+    ],
+    "answer": 2,
+    "explanation": "Model-generated arguments are untrusted input. Validation in the executor is deterministic; the prompt is not."
+  },
+  {
+    "id": 142,
+    "difficulty": "medium",
+    "category": "security,-safety-and-evaluation",
+    "question": "A model generates SQL for an analytics assistant. What is the safest design?",
+    "options": [
+      "Execute it under a read-only, least-privilege database role with query limits and a statement allowlist",
+      "Use an admin role for flexibility",
+      "Rely on a prompt saying never to write",
+      "Run it in production first and review afterwards"
+    ],
+    "answer": 0,
+    "explanation": "Permissions enforced by the database bound the damage of any generated query."
+  },
+  {
+    "id": 143,
+    "difficulty": "medium",
+    "category": "security,-safety-and-evaluation",
+    "question": "A few users of a public chat feature are running up cost. Which runtime guardrail applies?",
+    "options": [
+      "Ask the model to refuse heavy users",
+      "Turn logging off",
+      "Per-user rate limits and spend caps with alerts, enforced outside the model",
+      "Raise the limits"
+    ],
+    "answer": 2,
+    "explanation": "Abuse control is an infrastructure concern. Limits and caps must not depend on model cooperation."
+  },
+  {
+    "id": 144,
+    "difficulty": "medium",
+    "category": "claude-code-engineering-workflows",
+    "question": "A CI job runs Claude Code without a human to triage failing tests. Which setup is most appropriate?",
+    "options": [
+      "Start an interactive session on the runner and wait for input",
+      "Run it in non-interactive (print) mode with structured output, a restricted allowed-tool set and a turn or time limit",
+      "Grant every tool and bypass permissions for speed",
+      "Run with no limits so it can finish"
+    ],
+    "answer": 1,
+    "explanation": "Unattended agents need predictable output, least-privilege tools and hard bounds."
+  },
+  {
+    "id": 145,
+    "difficulty": "hard",
+    "category": "claude-code-engineering-workflows",
+    "question": "Twenty agent sessions open pull requests across a monorepo. Which controls keep delivery safe?",
+    "options": [
+      "Let agents push to main once local tests pass",
+      "Share one admin credential across all agents",
+      "Run every session in a single working directory",
+      "Branch protection with required CI and human review, scoped credentials per agent, and one worktree or branch per session"
+    ],
+    "answer": 3,
+    "explanation": "Fleet safety comes from enforced gates and isolation, not from trusting each agent."
+  },
+  {
+    "id": 146,
+    "difficulty": "medium",
+    "category": "claude-code-engineering-workflows",
+    "question": "Several agents keep breaking the same lint rule. Which fleet-level fix is most durable?",
+    "options": [
+      "Ask each developer to remind their agent",
+      "Encode the rule in a shared PostToolUse hook or CI check and in the project CLAUDE.md, so every agent is held to it",
+      "Disable the linter on agent branches",
+      "Switch every agent to a larger model"
+    ],
+    "answer": 1,
+    "explanation": "Deterministic checks apply to every agent regardless of model behaviour; CLAUDE.md adds guidance."
+  },
+  {
+    "id": 147,
+    "difficulty": "hard",
+    "category": "claude-code-engineering-workflows",
+    "question": "An organisation runs agent sessions across many repositories and wants to track cost, success and failures. What should it do?",
+    "options": [
+      "Read each session's terminal output by hand",
+      "Track only the total monthly invoice",
+      "Ask agents to report their own success in chat",
+      "Emit a per-run record (repository, task, tokens or cost, outcome, duration, failure category) to a central store and review trends"
+    ],
+    "answer": 3,
+    "explanation": "Fleet operations need structured, queryable run data. Invoices and self-reports cannot localise cost or failure patterns."
   }
 ];

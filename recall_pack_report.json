@@ -113,8 +113,8 @@
   },
   {
     "bank": "questionBank_claude_developer_professional.js",
-    "questions": 113,
-    "cards": 17,
+    "questions": 147,
+    "cards": 25,
     "pdf": "claude_developer_professional_answers.pdf",
     "readme": "claude_developer_pro_readme.md",
     "mind_map_png": "assets/claude_developer_professional_quick_recall_mind_map.png"

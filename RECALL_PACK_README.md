@@ -18,7 +18,7 @@ All 26 question banks have a PDF revision appendix and a matching Markdown guide
 | questionBank_claude_architect.js | 322 | 32 | [PDF](docs/claude_architect_answers.pdf) | [README](docs/claude_architect_readme.md) | [PNG](../assets/claude_architect_quick_recall_mind_map.png) |
 | questionBank_claude_architect_professional.js | 153 | 31 | [PDF](docs/claude_architect_professional_answers.pdf) | [README](docs/claude_architect_pro_readme.md) | [PNG](../assets/claude_architect_professional_quick_recall_mind_map.png) |
 | questionBank_claude_developer.js | 195 | 8 | [PDF](docs/claude_developer_answers.pdf) | [README](docs/claude_developer_readme.md) | [PNG](../assets/claude_developer_quick_recall_mind_map.png) |
-| questionBank_claude_developer_professional.js | 113 | 17 | [PDF](docs/claude_developer_professional_answers.pdf) | [README](docs/claude_developer_pro_readme.md) | [PNG](../assets/claude_developer_professional_quick_recall_mind_map.png) |
+| questionBank_claude_developer_professional.js | 147 | 25 | [PDF](docs/claude_developer_professional_answers.pdf) | [README](docs/claude_developer_pro_readme.md) | [PNG](../assets/claude_developer_professional_quick_recall_mind_map.png) |
 | questionBank_databricks.js | 452 | 10 | [PDF](docs/databricks_answers.pdf) | [README](docs/Databricks_pySpark_readme.md) | [PNG](../assets/databricks_quick_recall_mind_map.png) |
 | questionBank_devOps.js | 180 | 8 | [PDF](docs/devOps_answers.pdf) | [README](docs/Devops_And_Observability_readme.md) | [PNG](../assets/devOps_quick_recall_mind_map.png) |
 | questionBank_dotnet.js | 357 | 10 | [PDF](docs/dotnet_answers.pdf) | [README](docs/dotnet_readme.md) | [PNG](../assets/dotnet_quick_recall_mind_map.png) |

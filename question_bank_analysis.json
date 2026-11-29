@@ -100,7 +100,7 @@
   {
     "bank": "js/questionBank_claude_developer_professional.js",
     "pdf": "claude_developer_professional_answers.pdf",
-    "questions": 113,
+    "questions": 147,
     "duplicate_ids": [],
     "invalid_questions": []
   },

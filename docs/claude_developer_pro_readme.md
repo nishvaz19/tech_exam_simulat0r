@@ -13,19 +13,18 @@
 <!-- REVISION-PRIORITIES:START -->
 ## Revision priorities
 
-The objectives most worth drilling, with the practice questions (61–98) that cover each. Work from the top; revisit the rest lightly.
+The eight Developer Professional score-report domains, weakest first, with the practice questions that cover each. Work from the top; revisit the rest lightly.
 
 | Objective | Key recall | Practice question IDs |
 |---|---|---|
-| Orchestration safeguards: every session ends resolved or escalated | Bounded loop + deadline, try/finally around tools, one finalise(); correct stop_reason handling; never execute a cut-off tool_use. | 61-65 |
-| Iterative refinement workflows | Example pairs; tests first; group related failures, fix once, re-run whole eval set. | 66-68 |
-| Enforce via settings/hooks vs advise in CLAUDE.md | Deny rules and hooks are deterministic (PreToolUse exit 2 blocks); CLAUDE.md advisory; PostToolUse formatter. | 69-72 |
-| Project context: @ references vs CLAUDE.md vs inline | Project CLAUDE.md + @imports for shared; rules paths for file types; @ file for this task. | 73-75 |
-| Escalation decision criteria | Escalate on explicit request, policy gap, repeated failure; ask identifier for multiple matches; no sentiment/confidence triggers. | 76-79 |
-| Structured output via tool use; tool_choice and sequencing | {type:tool,name} forces a tool; any forces some tool; no forcing with extended thinking; executor guard for prerequisites; validate semantics. | 80-84 |
-| Extraction schemas: optional, nullable, enums | Nullable/optional fields, 'other'+detail, 'unclear', normalisation + varied few-shot. | 85-87 |
-| Stateless API, exploration, descriptions, MCP, resume | Resend history (server-side); Grep→Read; description contrast; .mcp.json with ${ENV_VAR}; re-analyse changed files; plan mode; adaptive decomposition. | 88-97 |
-| Structured handoff packages | ID, root cause, actions, amounts, authorisation state, next action. | 98 |
+| Evaluation Engineering and Quality Assurance (29%) | Held-out set never used for tuning; rubric-based judge calibrated to human labels; repeat runs and compare to variance; per-slice metrics; grade tool trajectories; field-level extraction metrics; few-shot examples stay out of the eval set; gate releases on a golden set. | 66-68, 101, 109, 131-137 |
+| Production Integration, Reliability, and Knowledge Grounding (33%) | Backoff with jitter + retry-after + concurrency cap; idempotency keys for side effects; tested fallback path; custom_id to join batch results; answer only from retrieved passages with a not-found path; version/date metadata and citations; stateless history; typed MCP errors. | 64, 80-89, 91-92, 97, 103, 105-107, 113, 118-123 |
+| Advanced Agent Architecture and Orchestration (70%) | Code-owned loop with caps and deadline; compact structured subagent results; handle partial failure; depth, step and spend limits against delegation loops; escalate on explicit request or policy gap; single agent when work is sequential. | 61-63, 65, 76-79, 95-96, 98-100, 114-117 |
+| Observability and Production Monitoring (71%) | Trace ID across every model and tool call; latency percentiles, tokens, cache ratio, tool error rate and stop_reason mix by prompt version; alert on max_tokens spikes; stratified online quality sampling; redact PII in logs. | 112, 124-127 |
+| Runtime Guardrails and Production Security (71%) | Retrieved content is untrusted data; least-privilege tools; code-enforced approval for destructive or outbound actions; validate model-generated paths and arguments; read-only database roles; rate limits and spend caps; deny rules and hooks over CLAUDE.md. | 69-70, 72, 108, 140-143 |
+| Advanced Debugging and Incident Response (83%) | Mitigate first by rolling back a versioned prompt, then replay; change one factor at a time (prompt vs model); read the trace for arguments and errors; pin model versions; a truncated tool_use is incomplete. | 63, 102, 110, 128-130 |
+| Agent Fleet Operations for Software Delivery (83%) | Headless/print mode with structured output, allowed tools and turn limits; one worktree or branch per session; branch protection, CI and human review; scoped credentials; shared hooks and CI rules; per-run records to a central store. | 71, 73-75, 90, 93-94, 111, 144-147 |
+| Cost and Latency Optimization at Scale (100%) | Batches for non-urgent bulk work; cheapest tier that passes the golden set; stable cached prefix first; stream for time to first token; count tokens before large requests. | 102, 104-105, 138-139 |
 
 <!-- REVISION-PRIORITIES:END -->
 
@@ -64,6 +63,14 @@ CLAUDE DEVELOPER PROFESSIONAL
 | ★ valid-JSON · wrong · total · required-field | nullable · validate · retry · other/unclear | Schemas give shape, not meaning: add semantic validation (sum checks) and retry with the exact error. Nullable/optional fields stop fabrication; enums get 'other' + detail and 'unclear'. | Trap: accept valid JSON, or add a plausibility regex. |
 | ★ forgets · history · forged-roles · resume | stateless · server-side · changed-files · persist | Resend history every call, authoritative on the server (roles and tool_result built server-side). On resume, name changed files; persist structured findings and inject them. | Trap: browser-held history or trusting model memory. |
 | ★ explore · descriptions · MCP · handoff | Grep · contrast · ${ENV_VAR} · package | Grep then Read incrementally; fix tool confusion with purpose/format/examples/contrast in descriptions; shared MCP in committed .mcp.json with ${ENV_VAR}; typed errors; handoff carries ID, root cause, actions, amounts, authorisation, next step. | Trap: read every file, add a classifier router, hard-code the token. |
+| ◆ judge · barely-correlates · 96%-vs-78% · variance | held-out · rubric · slices · repeat | Keep a held-out set that is never tuned on; give the judge a specific rubric calibrated to human labels; grade tool trajectories and per-field extraction; compare repeated runs against variance and track per-slice results. | Trap: score on the tuning set, ship on one lucky run, or trust an aggregate. |
+| ◆ 429 · duplicate-orders · not-found · conflict | backoff · idempotency · abstain · version | Backoff with jitter and a concurrency cap; idempotency keys for side effects; answer only from retrieved passages with a not-found path; carry version and date metadata; tested fallback; custom_id for batch joins. | Trap: retry instantly, prompt the model not to repeat, or retrieve more. |
+| ◆ subagent · timeout · loop · single-agent | partial · compact · caps · sequential | Keep valid subagent results and retry narrowly; return compact structured results; enforce depth, step and spend limits in code; prefer one agent for sequential, shared-context work. | Trap: restart everything, pass full transcripts, or rely on a prompt to stop loops. |
+| ◆ trace · max_tokens-spike · silent · drift | trace-ID · percentiles · stop_reason · sampling | Propagate one trace ID through model and tool calls; watch latency percentiles, tokens, cache ratio, tool errors and stop_reason by prompt version; sample live traffic for grading. | Trap: average latency only, or evaluate only before launch. |
+| ◆ hidden-text · file-path · SQL · abuse | untrusted · least-privilege · validate · caps | Retrieved content is data; restrict tools; validate model-generated arguments in code; use read-only roles; enforce approval for destructive actions; rate-limit and cap spend outside the model. | Trap: a prompt line as the only control. |
+| ◆ regression · rollback · repeated-call · two-changes | mitigate · replay · trace · isolate | Roll back the versioned prompt first; replay captured inputs across prompt and model combinations; read the trace for arguments and returned errors. | Trap: investigate before mitigating, or change several things at once. |
+| ◆ CI · twenty-agents · lint · cost-tracking | headless · branch-protection · hooks · run-records | Non-interactive mode with structured output, limited tools and turn caps; one worktree per session; protected branches with CI and review; shared hooks; per-run records centrally. | Trap: shared admin credentials, direct pushes, manual terminal review. |
+| ◆ nightly · 500k · first-token · cache | batches · cheaper-tier · streaming · prefix | Message Batches for non-urgent bulk work with the cheapest tier that passes the golden set; stream for time to first token; keep a stable prefix for caching. | Trap: largest model in real time, or thinking everywhere. |
 | change · API · control · engineering | Revoke · rotate · remove · active | Revoke and rotate it, remove it from active history where possible, and move secrets to managed configuration. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior. | Trap: Rely on a prompt-only instruction and leave enforcement or validation to the model |
 | change · provider · engineering · lead | Verify · provider-specific · identifiers · feature | Verify provider-specific model identifiers, feature support, limits, authentication and operational behavior. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior. | Trap: Rely on a prompt-only instruction and leave enforcement or validation to the model |
 | change · tool_use · blocks · engineering | Validate · permitted · correlate · preserve | Validate and execute each permitted call, correlate each result and preserve the protocol sequence. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior. | Trap: Skip instrumentation and accept the result if the response appears plausible |
@@ -81,18 +88,18 @@ CLAUDE DEVELOPER PROFESSIONAL
 ## Source coverage
 
 - Question bank: `questionBank_claude_developer_professional.js`
-- Questions in source bank: **113**
-- Consolidated recall cards: **17**
+- Questions in source bank: **147**
+- Consolidated recall cards: **25**
 - Recall cards are representative study aids derived from the supplied question bank, not an official exam blueprint.
 
 ---
 
-This professional practice guide extends the simulator's **Claude Certified Developer – Foundations** guide. The image above intentionally reuses the foundation reference graphic; the professional assessment is a separate, deeper 113-question practice bank.
+This professional practice guide extends the simulator's **Claude Certified Developer – Foundations** guide. The image above intentionally reuses the foundation reference graphic; the professional assessment is a separate, deeper 147-question practice bank.
 
 ## Practice exam format
-- **113 professional-level practice MCQs** in the simulator bank.
-- Questions emphasize API integration, production software engineering, agent-loop implementation, Claude Code workflows, context/output handling, security and evaluation.
-- This is a preparation resource, not an official Anthropic exam or a claim about live exam item count, scoring, price or blueprint.
+- **147 professional-level practice MCQs** in the simulator bank.
+- Questions emphasize API integration, production software engineering, agent-loop implementation, Claude Code workflows, context/output handling, security and evaluation, plus observability, incident response, cost and latency, and agent fleet operations.
+- This is a preparation resource, not an official Anthropic exam or a claim about live exam item count, scoring, price or blueprint. The eight domain names below come from a candidate score report; weights and the official blueprint were not independently verified.
 
 ## Domain coverage
 1. Claude API mechanics and integration — stateless Messages API, streaming, multimodal input, batching, truncation, provider integration and request lifecycle.
@@ -101,6 +108,19 @@ This professional practice guide extends the simulator's **Claude Certified Deve
 4. Claude Code engineering workflows — project guidance, headless CI, Plan mode, Skills, path-specific rules, review and safe execution.
 5. Prompt, context and output handling — structured output, untrusted content, context pruning, evidence, caching and unknown values.
 6. Security, safety and evaluation — injection defense, server-side authorization, data minimization, least privilege, regression evals and trace diagnosis.
+
+## Score-report domains (CCDV-P)
+The Developer Professional score report groups results into eight domains. The Revision priorities table above maps each to practice questions.
+1. Advanced Agent Architecture and Orchestration
+2. Production Integration, Reliability, and Knowledge Grounding
+3. Observability and Production Monitoring
+4. Advanced Debugging and Incident Response
+5. Evaluation Engineering and Quality Assurance
+6. Cost and Latency Optimization at Scale
+7. Runtime Guardrails and Production Security
+8. Agent Fleet Operations for Software Delivery
+
+The bank's six question categories (above) are a different grouping, so a domain's questions are spread across categories; use the ID lists, not the category filter, to drill a domain.
 
 ## Professional exam approach
 - Treat model output as untrusted input until validated.
@@ -118,7 +138,11 @@ Questions 61–98 were added as targeted revision drills (see the Revision prior
 ## Additional scenario questions
 Questions 99–113 are extra scenario questions on topics the earlier bank covered thinly: coordinator state ownership, external scratchpads, LLM-judge bias, deployment surface, circuit breakers, context management for long runs, model version pinning, MCP token passthrough and supply-chain risk, canary releases, PII-safe logging and citations. They are original practice questions, not live exam items.
 
+## Blueprint-coverage questions
+Questions 114–147 fill gaps against the eight score-report domains, in order: agent architecture (114–117), integration, reliability and grounding (118–123), observability (124–127), debugging and incident response (128–130), evaluation engineering (131–137), cost and latency (138–139), runtime guardrails and security (140–143) and agent fleet operations (144–147). Evaluation and integration/grounding have the most questions because they scored lowest (29% and 33%). Domain names come from the score report; no official blueprint was available, so treat the mapping as a study aid. Original practice questions, not live exam items.
+
 ## Simulator
+
 Select **Claude Certified Developer – Professional** from the portal. The bank uses the existing simulator question schema and is loaded by `exam.html` through `js/questionBank_claude_developer_professional.js`.
 
 ## Relationship to Foundations

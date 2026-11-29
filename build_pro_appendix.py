@@ -73,15 +73,24 @@ ARCH_ROWS = [
  ("Structured handoff packages","100%","Maintain","Customer ID, root cause, actions, amounts, authorisation state, next action.","112"),
 ]
 DEV_ROWS = [
- ("Orchestration safeguards: every session ends resolved or escalated","0%","CRITICAL","Bounded loop + deadline, try/finally around tools, one finalise(); correct stop_reason handling; never execute a cut-off tool_use.","61-65"),
- ("Iterative refinement workflows","0%","CRITICAL","Example pairs; tests first; group related failures, fix once, re-run whole eval set.","66-68"),
- ("Enforce via settings/hooks vs advise in CLAUDE.md","0%","CRITICAL","Deny rules and hooks are deterministic (PreToolUse exit 2 blocks); CLAUDE.md advisory; PostToolUse formatter.","69-72"),
- ("Project context: @ references vs CLAUDE.md vs inline","0%","CRITICAL","Project CLAUDE.md + @imports for shared; rules paths for file types; @ file for this task.","73-75"),
- ("Escalation decision criteria","0%","CRITICAL","Escalate on explicit request, policy gap, repeated failure; ask identifier for multiple matches; no sentiment/confidence triggers.","76-79"),
- ("Structured output via tool use; tool_choice and sequencing","0%","CRITICAL","{type:tool,name} forces a tool; any forces some tool; no forcing with extended thinking; executor guard for prerequisites; validate semantics.","80-84"),
- ("Extraction schemas: optional, nullable, enums","33%","CRITICAL","Nullable/optional fields, 'other'+detail, 'unclear', normalisation + varied few-shot.","85-87"),
- ("Stateless API, exploration, descriptions, MCP, resume","50-75%","Reinforce","Resend history (server-side); Grep→Read; description contrast; .mcp.json with ${ENV_VAR}; re-analyse changed files; plan mode; adaptive decomposition.","88-97"),
- ("Structured handoff packages","100%","Maintain","ID, root cause, actions, amounts, authorisation state, next action.","98"),
+ ("Evaluation Engineering and Quality Assurance","29%","CRITICAL","Held-out set never used for tuning; rubric-based judge calibrated to human labels; repeat runs and compare to variance; per-slice metrics; grade tool trajectories; field-level extraction metrics; few-shot examples stay out of the eval set; gate releases on a golden set.","66-68, 101, 109, 131-137"),
+ ("Production Integration, Reliability, and Knowledge Grounding","33%","CRITICAL","Backoff with jitter + retry-after + concurrency cap; idempotency keys for side effects; tested fallback path; custom_id to join batch results; answer only from retrieved passages with a not-found path; version/date metadata and citations; stateless history; typed MCP errors.","64, 80-89, 91-92, 97, 103, 105-107, 113, 118-123"),
+ ("Advanced Agent Architecture and Orchestration","70%","Reinforce","Code-owned loop with caps and deadline; compact structured subagent results; handle partial failure; depth, step and spend limits against delegation loops; escalate on explicit request or policy gap; single agent when work is sequential.","61-63, 65, 76-79, 95-96, 98-100, 114-117"),
+ ("Observability and Production Monitoring","71%","Reinforce","Trace ID across every model and tool call; latency percentiles, tokens, cache ratio, tool error rate and stop_reason mix by prompt version; alert on max_tokens spikes; stratified online quality sampling; redact PII in logs.","112, 124-127"),
+ ("Runtime Guardrails and Production Security","71%","Reinforce","Retrieved content is untrusted data; least-privilege tools; code-enforced approval for destructive or outbound actions; validate model-generated paths and arguments; read-only database roles; rate limits and spend caps; deny rules and hooks over CLAUDE.md.","69-70, 72, 108, 140-143"),
+ ("Advanced Debugging and Incident Response","83%","Maintain","Mitigate first by rolling back a versioned prompt, then replay; change one factor at a time (prompt vs model); read the trace for arguments and errors; pin model versions; a truncated tool_use is incomplete.","63, 102, 110, 128-130"),
+ ("Agent Fleet Operations for Software Delivery","83%","Maintain","Headless/print mode with structured output, allowed tools and turn limits; one worktree or branch per session; branch protection, CI and human review; scoped credentials; shared hooks and CI rules; per-run records to a central store.","71, 73-75, 90, 93-94, 111, 144-147"),
+ ("Cost and Latency Optimization at Scale","100%","Maintain","Batches for non-urgent bulk work; cheapest tier that passes the golden set; stable cached prefix first; stream for time to first token; count tokens before large requests.","102, 104-105, 138-139"),
+]
+DEV_COV_CARDS = [
+ ("◆ judge · barely-correlates · 96%-vs-78% · variance", "held-out · rubric · slices · repeat", "Keep a held-out set that is never tuned on; give the judge a specific rubric calibrated to human labels; grade tool trajectories and per-field extraction; compare repeated runs against variance and track per-slice results.", "Trap: score on the tuning set, ship on one lucky run, or trust an aggregate."),
+ ("◆ 429 · duplicate-orders · not-found · conflict", "backoff · idempotency · abstain · version", "Backoff with jitter and a concurrency cap; idempotency keys for side effects; answer only from retrieved passages with a not-found path; carry version and date metadata; tested fallback; custom_id for batch joins.", "Trap: retry instantly, prompt the model not to repeat, or retrieve more."),
+ ("◆ subagent · timeout · loop · single-agent", "partial · compact · caps · sequential", "Keep valid subagent results and retry narrowly; return compact structured results; enforce depth, step and spend limits in code; prefer one agent for sequential, shared-context work.", "Trap: restart everything, pass full transcripts, or rely on a prompt to stop loops."),
+ ("◆ trace · max_tokens-spike · silent · drift", "trace-ID · percentiles · stop_reason · sampling", "Propagate one trace ID through model and tool calls; watch latency percentiles, tokens, cache ratio, tool errors and stop_reason by prompt version; sample live traffic for grading.", "Trap: average latency only, or evaluate only before launch."),
+ ("◆ hidden-text · file-path · SQL · abuse", "untrusted · least-privilege · validate · caps", "Retrieved content is data; restrict tools; validate model-generated arguments in code; use read-only roles; enforce approval for destructive actions; rate-limit and cap spend outside the model.", "Trap: a prompt line as the only control."),
+ ("◆ regression · rollback · repeated-call · two-changes", "mitigate · replay · trace · isolate", "Roll back the versioned prompt first; replay captured inputs across prompt and model combinations; read the trace for arguments and returned errors.", "Trap: investigate before mitigating, or change several things at once."),
+ ("◆ CI · twenty-agents · lint · cost-tracking", "headless · branch-protection · hooks · run-records", "Non-interactive mode with structured output, limited tools and turn caps; one worktree per session; protected branches with CI and review; shared hooks; per-run records centrally.", "Trap: shared admin credentials, direct pushes, manual terminal review."),
+ ("◆ nightly · 500k · first-token · cache", "batches · cheaper-tier · streaming · prefix", "Message Batches for non-urgent bulk work with the cheapest tier that passes the golden set; stream for time to first token; keep a stable prefix for caching.", "Trap: largest model in real time, or thinking everywhere."),
 ]
 ARCH_BR = [("Agentic Architecture & Orchestration","1","#4f46e5","bounded loops • stop_reason • orchestration safeguards • multi-agent coordination • state & recovery"),
  ("Tool Design & MCP","2","#0d9488","descriptions • typed errors • scopes • tool_choice • sequencing gates"),
@@ -100,9 +109,14 @@ DEV_BR = [("Claude API Mechanics","1","#4f46e5","stateless history • stop_reas
 
 CFG = {
  'claude_architect_professional': dict(title='Claude Architect Professional', centre=['CLAUDE','ARCHITECT','PROFESSIONAL'], cards=ARCH_CARDS+ARCH_COV_CARDS, rows=ARCH_ROWS, br=ARCH_BR,
-      readme='claude_architect_pro_readme.md', first_new=73, last=112, extra=(113, 128), cov=(129, 153), label='CCAR-P', area='Architect'),
- 'claude_developer_professional': dict(title='Claude Developer Professional', centre=['CLAUDE','DEVELOPER','PROFESSIONAL'], cards=DEV_CARDS, rows=DEV_ROWS, br=DEV_BR,
-      readme='claude_developer_pro_readme.md', first_new=61, last=98, extra=(99, 113), label='CCDV-P', area='Developer'),
+      readme='claude_architect_pro_readme.md', first_new=73, last=112, extra=(113, 128), cov=(129, 153), label='CCAR-P', area='Architect',
+      sub='Four-keyword trigger → answer → reason → trap. ★ cards target the objectives scored 0–75% on the Architect Foundations report; ◆ cards cover official-blueprint topics that were thin or missing. Remaining cards are representative study aids derived from this bank, not an official blueprint.',
+      cov_text='fill gaps against the seven CCAR-P domains (deployment surface on Bedrock, Vertex AI and Azure, RAG chunking and reranking, A/B testing and retrieval-vs-generation evaluation, GDPR and FedRAMP, agent-to-agent vs MCP vs CLI, progressive tool discovery, managed settings and plugin marketplaces, discovery and decision records). The bank is still weighted towards the five foundation-style domains, so treat per-domain counts as a study aid rather than a blueprint match.'),
+ 'claude_developer_professional': dict(title='Claude Developer Professional', centre=['CLAUDE','DEVELOPER','PROFESSIONAL'], cards=DEV_CARDS+DEV_COV_CARDS, rows=DEV_ROWS, br=DEV_BR,
+      readme='claude_developer_pro_readme.md', first_new=61, last=98, extra=(99, 113), cov=(114, 147), label='CCDV-P', area='Developer',
+      show_score=True, rows_intro='The eight Developer Professional score-report domains, weakest first, with the practice questions that cover each. Work from the top; revisit the rest lightly.',
+      sub='Four-keyword trigger → answer → reason → trap. ◆ cards target the eight domains on the Developer Professional score report; ★ cards recap the objectives reused by revision questions 61–98. Remaining cards are representative study aids derived from this bank, not an official blueprint.',
+      cov_text='fill gaps against the eight score-report domains, in order: agent architecture (114–117), integration, reliability and grounding (118–123), observability (124–127), debugging and incident response (128–130), evaluation engineering (131–137), cost and latency (138–139), runtime guardrails and security (140–143) and agent fleet operations (144–147). Evaluation and integration/grounding have the most questions because they scored lowest (29% and 33%). Domain names come from the score report; no official blueprint was available, so treat the mapping as a study aid.'),
 }
 S = ns['styles']
 
@@ -163,7 +177,7 @@ for stem, cfg in CFG.items():
     H = ParagraphStyle('H', parent=st['Heading3'], fontSize=10, spaceBefore=4, spaceAfter=3)
     B = ParagraphStyle('B', parent=st['BodyText'], fontSize=7.4, leading=9.2)
     s = [Paragraph(f"{cfg['title']} — Quick Recall &amp; Decision Map", T),
-         Paragraph('Four-keyword trigger → answer → reason → trap. ★ cards target the objectives scored 0–75% on the Architect Foundations report; ' + ('◆ cards cover official-blueprint topics that were thin or missing. ' if cfg.get('cov') else '') + 'Remaining cards are representative study aids derived from this bank, not an official blueprint.', Sub),
+         Paragraph(cfg['sub'], Sub),
          Paragraph('Consolidated Mind Map', H), mindmap(cfg['br'], cfg['centre']), PageBreak(), Paragraph('Four-keyword recall cards', H)]
     rows = [[Paragraph(f'<b>{h}</b>', B) for h in ('Question trigger (max 4)', 'Answer recall (max 4)', 'Reason', 'Common exam trap')]]
     for c in allcards: rows.append([Paragraph(escape(x), B) for x in c])
@@ -185,9 +199,9 @@ for stem, cfg in CFG.items():
     t = rt
     t = re.sub(r'<!-- REVISION-PRIORITIES:START -->.*?<!-- REVISION-PRIORITIES:END -->\n*', '', t, flags=re.S)
     sec = ["<!-- REVISION-PRIORITIES:START -->", "## Revision priorities", "",
-      f"The objectives most worth drilling, with the practice questions ({cfg['first_new']}–{cfg['last']}) that cover each. Work from the top; revisit the rest lightly.", "",
+      cfg.get('rows_intro') or f"The objectives most worth drilling, with the practice questions ({cfg['first_new']}–{cfg['last']}) that cover each. Work from the top; revisit the rest lightly.", "",
       "| Objective | Key recall | Practice question IDs |", "|---|---|---|"]
-    sec += [f"| {r[0]} | {r[3].replace('|','/')} | {r[4]} |" for r in cfg['rows']]
+    sec += [f"| {r[0]}{(' ('+r[1]+')') if cfg.get('show_score') else ''} | {r[3].replace('|','/')} | {r[4]} |" for r in cfg['rows']]
     sec += ["", "<!-- REVISION-PRIORITIES:END -->", ""]
     t = t.replace("## Consolidated Mind Map", "\n".join(sec) + "\n## Consolidated Mind Map", 1)
     # mind map text
@@ -205,6 +219,6 @@ for stem, cfg in CFG.items():
         t = t.replace('## Simulator', f"## Additional scenario questions\nQuestions {cfg['extra'][0]}–{cfg['extra'][1]} are extra scenario questions on topics the earlier bank covered thinly: coordinator state ownership, external scratchpads, LLM-judge bias, deployment surface, circuit breakers, context management for long runs, model version pinning, MCP token passthrough and supply-chain risk, canary releases, PII-safe logging and citations. They are original practice questions, not live exam items.\n\n## Simulator", 1)
     if cfg.get('cov'):
         t = re.sub(r'## Blueprint-coverage questions\n.*?\n\n(?=## Simulator)', '', t, flags=re.S)
-        t = t.replace('## Simulator', f"## Blueprint-coverage questions\nQuestions {cfg['cov'][0]}–{cfg['cov'][1]} fill gaps against the seven CCAR-P domains (deployment surface on Bedrock, Vertex AI and Azure, RAG chunking and reranking, A/B testing and retrieval-vs-generation evaluation, GDPR and FedRAMP, agent-to-agent vs MCP vs CLI, progressive tool discovery, managed settings and plugin marketplaces, discovery and decision records). The bank is still weighted towards the five foundation-style domains, so treat per-domain counts as a study aid rather than a blueprint match. Original practice questions, not live exam items.\n\n## Simulator\n", 1)
+        t = t.replace('## Simulator', f"## Blueprint-coverage questions\nQuestions {cfg['cov'][0]}–{cfg['cov'][1]} {cfg['cov_text']} Original practice questions, not live exam items.\n\n## Simulator\n", 1)
     rp.write_text(t, encoding='utf-8')
     print(stem, len(bank), 'questions;', len(allcards), 'cards;', len(PdfReader(str(DOCS/f'{stem}_answers.pdf')).pages), 'pdf pages')
