@@ -456,9 +456,9 @@ document.body.classList.add("loading");
         <select id="examPicker">
             <option value="ai_data">SA - AI and Data Technologies</option>
             <option value="claude_architect">Claude Certified Architect - Foundations</option>
-            <option value="claude_architect_professional">Claude Certified Architect - Professional (153 MCQs)</option>
+            <option value="claude_architect_professional">Claude Certified Architect - Professional (210 MCQs)</option>
             <option value="claude_developer">Claude Certified Developer - Foundations</option>
-            <option value="claude_developer_professional">Claude Certified Developer - Professional (147 MCQs)</option>
+            <option value="claude_developer_professional">Claude Certified Developer - Professional (145 MCQs)</option>
             <option value="snowflake">SnowPro Core/Assoc./Pro Certification</option>
             <option value="databricks">Databricks Data Engineer</option>
             <option value="python_pySpark">Python & PySpark Engineering</option>
@@ -1712,7 +1712,14 @@ const claudeDeveloperKeywords = [
 {word:"MCP Resources", freq:3, domain:"cd-tools", desc:"Readable data"},
 {word:"stdio vs HTTP", freq:3, domain:"cd-tools", desc:"MCP transports"},
 {word:"Approval Patterns", freq:3, domain:"cd-tools", desc:"Human-in-the-loop for risky calls"},
-{word:"Skills vs MCP", freq:4, domain:"cd-tools", desc:"Instructions vs live systems"}
+{word:"Skills vs MCP", freq:4, domain:"cd-tools", desc:"Instructions vs live systems"},
+{word:"Requirements First", freq:4, domain:"cd-apps", desc:"Scope, testable success measure, latency/volume/cost, data sensitivity and handoff before design"},
+{word:"Systems Life Cycle", freq:3, domain:"cd-eval", desc:"Requirements, prototype, evaluate, staged release, monitor, iterate; version prompts and keep rollback"},
+{word:"429 vs 400", freq:3, domain:"cd-apps", desc:"429: back off and retry; 400/422: fix the request, never retry unchanged"},
+{word:"tool_result ID", freq:4, domain:"cd-tools", desc:"Run the tool and return tool_result with the matching tool_use_id; send clear error results"},
+{word:"Plan vs Direct", freq:3, domain:"cd-agents", desc:"Plan mode for multi-file design choices; direct edit for small diagnosed fixes"},
+{word:"Sampling & Tokens", freq:3, domain:"cd-model", desc:"Outputs vary by sampling; tokens are the unit of limits and billing; fluent is not verified"},
+{word:"Training Cutoff", freq:3, domain:"cd-model", desc:"Knowledge stops at a cutoff; supply current facts through search or context"},
 ];
 
 const claudeArchitectProfessionalKeywords = [
@@ -1743,6 +1750,16 @@ const claudeArchitectProfessionalKeywords = [
 {word:"FedRAMP", freq:3, domain:"ca-context", desc:"Confirm surface, region and features sit inside an authorised boundary"},
 {word:"Plugin Marketplace", freq:3, domain:"ca-code", desc:"Managed settings enforce; an org marketplace distributes approved extensions"},
 {word:"Decision Records", freq:3, domain:"ca-context", desc:"Capture context, options, trade-offs and the decision for later teams"},
+{word:"Diagnose by Stage", freq:4, domain:"ca-context", desc:"Trace the failing stage: retrieval, context, prompt, tool, truncation or model; change one factor at a time"},
+{word:"Structured Discovery", freq:4, domain:"ca-context", desc:"Quantify vague asks, include every stakeholder group, log data and access constraints, record decisions"},
+{word:"Team Tool Config", freq:4, domain:"ca-code", desc:"Committed .mcp.json with ${ENV_VAR}, shared CLAUDE.md and hooks, managed settings, changes via pull request"},
+{word:"AI Workflow Outcomes", freq:3, domain:"ca-code", desc:"Measure cycle time, review turnaround and defect escape, not prompts sent; start with verifiable tasks"},
+{word:"Model Trade-offs", freq:4, domain:"ca-prompt", desc:"Cheapest tier that passes the golden set within the latency budget; route hard cases up"},
+{word:"Evaluation Metrics", freq:4, domain:"ca-prompt", desc:"Match the metric to the output type; track safety and security separately from quality and speed"},
+{word:"A/B Test Design", freq:4, domain:"ca-prompt", desc:"Pre-register metric, guardrails and stopping rule; sticky randomisation; check segments"},
+{word:"Per-User Authz", freq:3, domain:"ca-tools", desc:"No shared broad credentials; enforce authorization server-side and test with low-privilege users"},
+{word:"Observability at Scale", freq:3, domain:"ca-context", desc:"Trace IDs, structured metadata for all traffic, sampled redacted payloads, aggregate alerts"},
+{word:"Runbook & Rollback", freq:3, domain:"ca-agentic", desc:"Mitigate by rolling back the versioned prompt, then replay and diagnose with a failure-class runbook"},
 ];
 
 const claudeDeveloperProfessionalKeywords = [

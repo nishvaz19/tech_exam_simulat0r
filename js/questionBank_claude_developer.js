@@ -886,20 +886,6 @@ const questionBank = [
     "explanation": "Adaptive thinking lets the model scale reasoning to the request, while effort settings trade quality against cost and speed."
   },
   {
-    "id": 63,
-    "difficulty": "medium",
-    "category": "model-optimization",
-    "question": "How does prompt caching reduce cost?",
-    "options": [
-      "It removes the need for a system prompt",
-      "Repeated stable prefixes such as system prompts or documents are read from cache at a reduced price on later requests",
-      "It stores final answers and skips the model",
-      "It compresses output tokens"
-    ],
-    "answer": 1,
-    "explanation": "Caching applies to a reused prompt prefix. Reading cached tokens is cheaper than reprocessing them as fresh input."
-  },
-  {
     "id": 64,
     "difficulty": "hard",
     "category": "model-optimization",
@@ -968,20 +954,6 @@ const questionBank = [
     ],
     "answer": 2,
     "explanation": "Examples in the prompt steer format and judgment without any training."
-  },
-  {
-    "id": 69,
-    "difficulty": "medium",
-    "category": "model-optimization",
-    "question": "Why use streaming for a chat interface?",
-    "options": [
-      "It makes output deterministic",
-      "It halves the price",
-      "It removes the need for max_tokens",
-      "It reduces perceived latency by showing tokens as they are generated, though it does not lower token cost"
-    ],
-    "answer": 3,
-    "explanation": "Streaming improves time-to-first-token for user experience; total tokens, and cost, are unchanged."
   },
   {
     "id": 70,
@@ -2732,12 +2704,348 @@ const questionBank = [
     ],
     "answer": 0,
     "explanation": "Skills vs MCP: skills carry instructions and procedures loaded on demand; MCP exposes tools and data from live systems."
+  },
+  {
+    "id": 195,
+    "difficulty": "medium",
+    "category": "applications-integration",
+    "question": "A product owner asks for 'an AI that answers customer emails'. What should a developer clarify first before choosing prompts or tools?",
+    "options": [
+      "Which programming language the team prefers and which framework the web app will use",
+      "Which emails are in scope, what a correct answer is, what it may do alone, and when to hand off to a person",
+      "Which Claude model has the largest number of parameters and the longest context",
+      "How many sample emails can fit into one prompt before the output gets too long"
+    ],
+    "answer": 1,
+    "explanation": "Requirements define scope, success criteria, permissions and handoff. Implementation choices follow from them."
+  },
+  {
+    "id": 196,
+    "difficulty": "hard",
+    "category": "applications-integration",
+    "question": "A stakeholder requires 'accurate' answers. Which rewrite turns it into a testable requirement?",
+    "options": [
+      "The assistant should always be correct and never give an answer that a customer disputes",
+      "The assistant should sound confident and professional in every reply it sends out",
+      "The assistant should use the latest available model so quality is as high as possible",
+      "At least 95% of answers on 200 labelled real questions are policy-supported, with wrong ones escalated"
+    ],
+    "answer": 3,
+    "explanation": "A requirement is testable when it names a measure, a dataset and a threshold, and states the failure behaviour."
+  },
+  {
+    "id": 197,
+    "difficulty": "medium",
+    "category": "applications-integration",
+    "question": "Which question best uncovers a non-functional requirement for a Claude-based feature?",
+    "options": [
+      "How quickly must a response appear, how many requests per hour are expected, and what is the monthly cost limit?",
+      "What colour the chat bubble should be and how large the avatar image should appear",
+      "Which team will write the documentation and where the wiki pages will be stored",
+      "How many developers sit in the office and which of them will review the pull requests"
+    ],
+    "answer": 0,
+    "explanation": "Latency, throughput and cost are non-functional requirements that shape model, streaming and batching choices."
+  },
+  {
+    "id": 198,
+    "difficulty": "medium",
+    "category": "security-safety",
+    "question": "During requirements gathering a developer learns the assistant will see customer health data. What should happen next?",
+    "options": [
+      "Ignore it until the pilot works, then ask the compliance team to review the finished app",
+      "Remove the system prompt so the model has no knowledge about the type of data",
+      "Record privacy and compliance limits, confirm handling with the data owner, and build redaction and access controls in",
+      "Log full prompts and responses to a shared folder so any bug is easy to reproduce"
+    ],
+    "answer": 2,
+    "explanation": "Data sensitivity is a requirement that changes the design. Identify it early rather than retrofit controls."
+  },
+  {
+    "id": 199,
+    "difficulty": "medium",
+    "category": "eval-debugging",
+    "question": "Which sequence best describes the lifecycle of a Claude feature from idea to operation?",
+    "options": [
+      "Deploy to everyone first, then write the requirements once real users report problems",
+      "Build and ship the prototype, then stop monitoring once the release is complete",
+      "Evaluate the feature only after users start complaining about the answer quality",
+      "Define requirements, build a prototype, evaluate on a test set, deploy gradually, monitor in production and iterate"
+    ],
+    "answer": 3,
+    "explanation": "A healthy lifecycle moves from requirements through evaluation and staged release to monitoring and improvement."
+  },
+  {
+    "id": 200,
+    "difficulty": "medium",
+    "category": "eval-debugging",
+    "question": "After release, a team notices answer quality slowly declining. Which lifecycle activity addresses this?",
+    "options": [
+      "Ongoing monitoring with evaluations on sampled production traffic, then iterating on prompts, retrieval or model choice",
+      "Freeze the prompt to avoid change, since any edit might make the quality decline further",
+      "Remove the monitoring to save cost, because it has not found any issue so far",
+      "Wait for the next major model release, which will likely restore the earlier quality"
+    ],
+    "answer": 0,
+    "explanation": "Operation includes continuous monitoring and iteration, since inputs and models change over time."
+  },
+  {
+    "id": 201,
+    "difficulty": "hard",
+    "category": "eval-debugging",
+    "question": "Which practice makes a prompt change safe to roll out?",
+    "options": [
+      "Edit the production prompt directly, since a quick fix is faster than a formal release",
+      "Ask one colleague to read the new prompt and approve it before the next deployment",
+      "Version the prompt, run a regression evaluation, release to a small share of traffic, and keep a rollback path",
+      "Change the prompt and the model together in a single release to save time on testing"
+    ],
+    "answer": 2,
+    "explanation": "Versioning, evaluation, staged rollout and rollback reduce the blast radius of change."
+  },
+  {
+    "id": 202,
+    "difficulty": "medium",
+    "category": "eval-debugging",
+    "question": "At handoff to an operations team, which artefact is most important to provide for a Claude application?",
+    "options": [
+      "The source code only, since the operations team can work out the rest from the repository",
+      "A runbook with architecture, dependencies, dashboards, alert thresholds, known failure modes and escalation contacts",
+      "The original sales presentation that explains why the project was funded and approved",
+      "A list of the people who wrote each prompt, so the team knows whom to contact"
+    ],
+    "answer": 1,
+    "explanation": "Operations needs the information to run and troubleshoot the system without the original builders."
+  },
+  {
+    "id": 203,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "A developer wants Claude Code to follow the team's build and test commands in every session. Where should they be recorded?",
+    "options": [
+      "In a personal note stored outside the repository on the developer's own laptop",
+      "In the project CLAUDE.md committed to the repository",
+      "In the first message of each chat, pasted again at the start of every new session",
+      "In a commit message, so the history shows the commands the team uses to build"
+    ],
+    "answer": 1,
+    "explanation": "Project CLAUDE.md is loaded each session and shared through version control."
+  },
+  {
+    "id": 204,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "Which task is best handled with Plan mode in Claude Code?",
+    "options": [
+      "Changing one string constant in a single file, where the fix is already clear",
+      "Running one already-written test and checking whether it passes or fails",
+      "Fixing an obvious typo in a code comment that does not affect any behaviour",
+      "A change across many files with several possible designs, where the approach should be agreed before edits"
+    ],
+    "answer": 3,
+    "explanation": "Plan mode suits uncertain, multi-file work; trivial changes can be done directly."
+  },
+  {
+    "id": 205,
+    "difficulty": "hard",
+    "category": "claude-code",
+    "question": "A team needs a rule that Claude Code must never read .env files. Which mechanism is dependable?",
+    "options": [
+      "A permissions deny rule in settings, or a hook, rather than a sentence in CLAUDE.md",
+      "A sentence in CLAUDE.md asking Claude not to read any file named .env in the repo",
+      "A comment inside the .env file telling readers that the contents are confidential",
+      "A reminder in the pull request template asking authors not to share secrets"
+    ],
+    "answer": 0,
+    "explanation": "Settings and hooks are enforced deterministically; CLAUDE.md is advisory context."
+  },
+  {
+    "id": 206,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "How can Claude Code be used in a CI pipeline without a person at the keyboard?",
+    "options": [
+      "Open the interactive session in the pipeline and type the commands using a script",
+      "Record a screen session of a developer and replay it during each pipeline run",
+      "Run it in non-interactive print mode with a defined output format and limited allowed tools",
+      "Run it only on a developer laptop and copy the results into the pipeline by hand"
+    ],
+    "answer": 2,
+    "explanation": "Print mode is designed for scripted, non-interactive use."
+  },
+  {
+    "id": 207,
+    "difficulty": "medium",
+    "category": "model-optimization",
+    "question": "Why can the same prompt produce different answers on repeated calls?",
+    "options": [
+      "The model forgets the prompt between words, so each word is produced independently",
+      "The API randomly changes the underlying model between calls to balance its load",
+      "Caching always returns a new answer, so repeated calls never match earlier ones",
+      "Sampling is probabilistic, so outputs can vary unless temperature is lowered and the task is constrained"
+    ],
+    "answer": 3,
+    "explanation": "LLMs sample from a probability distribution over tokens, so variation is normal and can be reduced but not eliminated."
+  },
+  {
+    "id": 208,
+    "difficulty": "medium",
+    "category": "model-optimization",
+    "question": "Without a search tool, why might Claude answer incorrectly about news from last week?",
+    "options": [
+      "Its knowledge comes from training data with a cutoff date, so recent events need search results or supplied context",
+      "The model refuses to discuss recent events for safety reasons unless an administrator unlocks them",
+      "The context window resets each day, so the model forgets whatever it learned about recent events",
+      "The API blocks questions about dates after the current month unless a beta header is sent"
+    ],
+    "answer": 0,
+    "explanation": "Model knowledge stops at its training cutoff. Provide current information through tools or context rather than expecting the model to know it."
+  },
+  {
+    "id": 209,
+    "difficulty": "medium",
+    "category": "model-optimization",
+    "question": "What is a token?",
+    "options": [
+      "A security credential that the client sends with every API call to prove its identity",
+      "Exactly one English word, so a 500-word message is always 500 tokens in length",
+      "A unit of text, often a word fragment, that the model reads and generates and that usage is measured in",
+      "A paragraph of text, which is the smallest unit the model can read or produce"
+    ],
+    "answer": 2,
+    "explanation": "Tokens are the model's text units; pricing and limits are based on them."
+  },
+  {
+    "id": 210,
+    "difficulty": "hard",
+    "category": "model-optimization",
+    "question": "Why can an LLM state something false with confidence?",
+    "options": [
+      "It deliberately tries to mislead users when the question is difficult or unclear",
+      "It generates likely text rather than looking up verified facts, so unsupported claims can read fluently",
+      "It always cites its sources correctly, so confident answers are always verified",
+      "It has no training data, so it must guess the answer using random word choices"
+    ],
+    "answer": 1,
+    "explanation": "Fluency is not evidence of truth, so ground answers in sources and verify important claims."
+  },
+  {
+    "id": 211,
+    "difficulty": "medium",
+    "category": "applications-integration",
+    "question": "An API call returns HTTP 429. What does it mean and what should the client do?",
+    "options": [
+      "The request body is invalid, so the client should fix and resend it immediately",
+      "The client is rate limited; wait as indicated and retry with backoff",
+      "The server is permanently gone, so the client should stop calling it for good",
+      "Authentication succeeded, so the client can continue sending requests as normal"
+    ],
+    "answer": 1,
+    "explanation": "429 signals rate limiting; honour retry-after and use bounded backoff."
+  },
+  {
+    "id": 212,
+    "difficulty": "medium",
+    "category": "applications-integration",
+    "question": "Why should an API key not be placed in front-end JavaScript?",
+    "options": [
+      "JavaScript cannot send HTTP requests, so the call has to be made by another language",
+      "Keys expire when a page reloads, so the front end would need a new key each time",
+      "Browsers cannot encrypt traffic, so the key would be sent in plain text on the network",
+      "Anyone can read it from the page or network traffic, so keep it on a server or secrets manager"
+    ],
+    "answer": 3,
+    "explanation": "Client-side code is public. Secrets belong on the server."
+  },
+  {
+    "id": 213,
+    "difficulty": "medium",
+    "category": "applications-integration",
+    "question": "What is the main reason to use JSON schemas for model output?",
+    "options": [
+      "They define the expected structure so code can validate responses before using them",
+      "They make the model respond faster because it has fewer tokens to produce each time",
+      "They remove the need for tests, since a schema proves that the output is correct",
+      "They guarantee that the content of every field is true and complete"
+    ],
+    "answer": 0,
+    "explanation": "A schema checks shape, not truth, so semantic validation is still needed."
+  },
+  {
+    "id": 214,
+    "difficulty": "medium",
+    "category": "applications-integration",
+    "question": "What does it mean for an API operation to be idempotent?",
+    "options": [
+      "It always returns instantly, whatever the size of the request or the load on the service",
+      "It can only be called once per day, after which the service rejects later calls",
+      "Repeating the same request has the same effect as doing it once",
+      "It never fails, because the server guarantees every request will succeed on the first try"
+    ],
+    "answer": 2,
+    "explanation": "Idempotency makes retries safe, which is important for side-effecting calls."
+  },
+  {
+    "id": 215,
+    "difficulty": "medium",
+    "category": "tools-mcp",
+    "question": "What does a tool definition sent to Claude need so the model can call it correctly?",
+    "options": [
+      "Only the function's source code, which the model reads to work out how to call it",
+      "Only an API key, which tells the model what the tool is allowed to do",
+      "Only the name, since the model can guess the purpose of the tool from the name alone",
+      "A clear name, a description of what and when to use it, and an input schema"
+    ],
+    "answer": 3,
+    "explanation": "The model selects and fills tools from the name, description and schema."
+  },
+  {
+    "id": 216,
+    "difficulty": "hard",
+    "category": "tools-mcp",
+    "question": "A tool fails with a validation error. How should the application respond to Claude?",
+    "options": [
+      "Return a tool_result describing the error clearly, marked as an error, so the model can correct the arguments",
+      "Return nothing and end the conversation, so the user can restart with a corrected request",
+      "Return fake success data so that the model can continue with the task without delay",
+      "Restart the whole session silently and replay the user's original request from scratch"
+    ],
+    "answer": 0,
+    "explanation": "Informative error results let the model repair its call."
+  },
+  {
+    "id": 217,
+    "difficulty": "medium",
+    "category": "tools-mcp",
+    "question": "After Claude returns a tool_use block, what must the application do?",
+    "options": [
+      "Wait for the model to run the tool itself, since the model is responsible for execution",
+      "Send a new user message with no result, asking the model to continue anyway",
+      "Run the tool and send back a tool_result with the matching tool_use_id",
+      "Ignore the block and call the model again with the same request as before"
+    ],
+    "answer": 2,
+    "explanation": "The application executes the tool and returns the result tied to the request ID."
+  },
+  {
+    "id": 218,
+    "difficulty": "hard",
+    "category": "tools-mcp",
+    "question": "Which design makes tools easier for Claude to choose between?",
+    "options": [
+      "Many tools with similar generic names, so the model can try several until one works",
+      "Distinct, well-described tools with specific names and non-overlapping purposes",
+      "One tool that accepts any command string and lets the model decide what to run",
+      "Tools with no descriptions, so the model relies purely on guessing from their names"
+    ],
+    "answer": 1,
+    "explanation": "Clear, distinct tools reduce misselection and token overhead."
   }
 ];
 
 // --- TOP 100 INTERVIEW INDICES ---
 // ZERO-BASED ARRAY INDICES (not question IDs), priority ordered.
-// 195-question bank. First 20 are MUST-KNOW; remaining items are weighted by the official exam blueprint.
+// 217-question bank. First 20 are MUST-KNOW; remaining items are weighted by the official exam blueprint.
 const hotsQuestions = [
     // TIER 1 - MUST KNOW
     103, // agents-workflows
@@ -2823,10 +3131,8 @@ const hotsQuestions = [
     129, // model-optimization
     128, // model-optimization
     127, // model-optimization
-    69, // model-optimization
     67, // model-optimization
     65, // model-optimization
-    63, // model-optimization
     61, // model-optimization
     139, // prompt-context
     138, // prompt-context
@@ -2841,5 +3147,7 @@ const hotsQuestions = [
     149, // tools-mcp
     148, // tools-mcp
     147, // tools-mcp
-    98 // tools-mcp
+    98, // tools-mcp
+    196, // applications-integration (score-report: Understanding Requirements)
+    200 // eval-debugging (score-report: Systems Life Cycle)
 ];

@@ -88,16 +88,16 @@ CLAUDE DEVELOPER PROFESSIONAL
 ## Source coverage
 
 - Question bank: `questionBank_claude_developer_professional.js`
-- Questions in source bank: **147**
+- Questions in source bank: **145**
 - Consolidated recall cards: **25**
 - Recall cards are representative study aids derived from the supplied question bank, not an official exam blueprint.
 
 ---
 
-This professional practice guide extends the simulator's **Claude Certified Developer – Foundations** guide. The image above intentionally reuses the foundation reference graphic; the professional assessment is a separate, deeper 147-question practice bank.
+This professional practice guide extends the simulator's **Claude Certified Developer – Foundations** guide. The image above intentionally reuses the foundation reference graphic; the professional assessment is a separate, deeper 145-question practice bank.
 
 ## Practice exam format
-- **147 professional-level practice MCQs** in the simulator bank.
+- **145 professional-level practice MCQs** in the simulator bank.
 - Questions emphasize API integration, production software engineering, agent-loop implementation, Claude Code workflows, context/output handling, security and evaluation, plus observability, incident response, cost and latency, and agent fleet operations.
 - This is a preparation resource, not an official Anthropic exam or a claim about live exam item count, scoring, price or blueprint. The eight domain names below come from a candidate score report; weights and the official blueprint were not independently verified.
 
@@ -130,7 +130,7 @@ The bank's six question categories (above) are a different grouping, so a domain
 - Test realistic edge cases and operational failure paths, not only happy-path prompts.
 
 ## Original simulator questions
-Questions 1–60 are the original simulator scenarios. The earlier 150-question set repeated them (60 distinct scenarios, 90 repeats), so the repeats were removed and ids renumbered.
+Questions 1–60 are the original simulator scenarios. The earlier 150-question set repeated them (60 distinct scenarios, 90 repeats), so the repeats were removed and ids renumbered. Ids are stable and may have gaps: 65 and 94 were later removed as verbatim repeats of Foundations questions (CCAR-F 267 and 53), and the generic distractors in questions 1–60 were replaced with scenario-specific ones.
 
 ## Revision questions
 Questions 61–98 were added as targeted revision drills (see the Revision priorities table). They use the same schema as the rest of the bank.
@@ -142,6 +142,7 @@ Questions 99–113 are extra scenario questions on topics the earlier bank cover
 Questions 114–147 fill gaps against the eight score-report domains, in order: agent architecture (114–117), integration, reliability and grounding (118–123), observability (124–127), debugging and incident response (128–130), evaluation engineering (131–137), cost and latency (138–139), runtime guardrails and security (140–143) and agent fleet operations (144–147). Evaluation and integration/grounding have the most questions because they scored lowest (29% and 33%). Domain names come from the score report; no official blueprint was available, so treat the mapping as a study aid. Original practice questions, not live exam items.
 
 ## Simulator
+
 
 Select **Claude Certified Developer – Professional** from the portal. The bank uses the existing simulator question schema and is loaded by `exam.html` through `js/questionBank_claude_developer_professional.js`.
 

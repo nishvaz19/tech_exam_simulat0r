@@ -1,4 +1,4 @@
-/* CLAUDE CERTIFIED ARCHITECT — PROFESSIONAL (CCAR-P) — 153 professional-level practice MCQs. */
+/* CLAUDE CERTIFIED ARCHITECT — PROFESSIONAL (CCAR-P) — 210 professional-level practice MCQs. */
 const questionBank = [
   {
     "id": 1,
@@ -7,12 +7,12 @@ const questionBank = [
     "question": "A platform team encounters this situation: a multi-step task has a predictable sequence and strict latency budget. Which implementation choice is most appropriate?",
     "options": [
       "Use a deterministic workflow with explicit steps; reserve agentic autonomy for genuinely variable decisions",
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Increase model capacity and assume the architectural risk is resolved",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior"
+      "Use an autonomous agent loop so the model chooses each step dynamically",
+      "Run the steps in parallel subagents and let a supervisor merge them",
+      "Fine-tune a larger model to memorise the sequence"
     ],
     "answer": 0,
-    "explanation": "Use a deterministic workflow with explicit steps; reserve agentic autonomy for genuinely variable decisions. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "A fixed sequence under a tight latency budget needs no autonomy: explicit steps are faster, cheaper and easier to test. Autonomy adds latency and variance where none is needed."
   },
   {
     "id": 2,
@@ -20,13 +20,13 @@ const questionBank = [
     "category": "agentic-architecture-and-orchestration",
     "question": "During a production design review, the team observes: an agent must execute a tool and then reason over its result. What should the engineer recommend?",
     "options": [
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Make the entire design autonomous and remove deterministic application controls",
+      "Return the tool result to the user and let them paste it back as a new message",
+      "Re-run the original request without the tool result and ask again",
       "Append the matching tool result to the conversation and continue while stop_reason is tool_use",
-      "Increase model capacity and assume the architectural risk is resolved"
+      "Stop the loop as soon as the first tool_use block appears"
     ],
     "answer": 2,
-    "explanation": "Append the matching tool result to the conversation and continue while stop_reason is tool_use. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "The model can only reason over a result that is appended as a tool_result in the conversation; the loop continues while stop_reason is tool_use."
   },
   {
     "id": 3,
@@ -35,12 +35,12 @@ const questionBank = [
     "question": "A delivery team is validating its solution and finds that a research task needs parallel specialist investigation. Which response best addresses the requirement?",
     "options": [
       "Use a supervisor to delegate bounded subtasks to isolated subagents and synthesize their results",
-      "Increase model capacity and assume the architectural risk is resolved",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Make the entire design autonomous and remove deterministic application controls"
+      "Run one long single-agent loop that visits every topic in order",
+      "Give every subagent the full shared context and unrestricted tools",
+      "Let peer agents negotiate with each other without a coordinator"
     ],
     "answer": 0,
-    "explanation": "Use a supervisor to delegate bounded subtasks to isolated subagents and synthesize their results. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Parallel, independent investigation fits a supervisor that delegates bounded subtasks to isolated contexts and then synthesises. Shared unbounded context loses the isolation benefit."
   },
   {
     "id": 4,
@@ -49,12 +49,12 @@ const questionBank = [
     "question": "In a scenario-based assessment, an agent repeatedly calls tools without progress. Which action is the strongest engineering choice?",
     "options": [
       "Add explicit loop limits, progress criteria, tool-result checks and a controlled stop/recovery path",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Increase model capacity and assume the architectural risk is resolved"
+      "Raise max_tokens so the agent has more room to try",
+      "Switch to a larger model and keep the loop unchanged",
+      "Tell the agent in the prompt to stop repeating itself"
     ],
     "answer": 0,
-    "explanation": "Add explicit loop limits, progress criteria, tool-result checks and a controlled stop/recovery path. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Looping without progress is a control problem. Iteration limits, progress checks and a defined stop path are enforced in code; a prompt request or more capacity does not guarantee termination."
   },
   {
     "id": 5,
@@ -62,13 +62,13 @@ const questionBank = [
     "category": "agentic-architecture-and-orchestration",
     "question": "A service owner asks how to handle this case: a high-impact operation requires predictable policy enforcement. What is the most reliable approach?",
     "options": [
-      "Increase model capacity and assume the architectural risk is resolved",
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
+      "Add a strongly worded rule to the system prompt",
+      "Ask the model to double-check its own decision before acting",
+      "Rely on the model's self-reported confidence score",
       "Enforce the policy in deterministic application code or hooks before the operation executes"
     ],
     "answer": 3,
-    "explanation": "Enforce the policy in deterministic application code or hooks before the operation executes. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Predictable policy needs deterministic enforcement. Prompts and self-checks are probabilistic; code or hooks that run before the operation are not."
   },
   {
     "id": 6,
@@ -77,12 +77,12 @@ const questionBank = [
     "question": "A platform team encounters this situation: a long-running agent loses track of its objective. Which implementation choice is most appropriate?",
     "options": [
       "Maintain a compact task state and periodically summarize or rehydrate only relevant context",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Increase model capacity and assume the architectural risk is resolved"
+      "Keep appending every turn and rely on the large context window",
+      "Restart the conversation from scratch every few turns",
+      "Remove the original goal from the prompt to save tokens"
     ],
     "answer": 0,
-    "explanation": "Maintain a compact task state and periodically summarize or rehydrate only relevant context. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "A compact task state keeps the objective and decisions visible without carrying all stale detail. Unbounded history dilutes focus and restarts lose progress."
   },
   {
     "id": 7,
@@ -90,13 +90,13 @@ const questionBank = [
     "category": "agentic-architecture-and-orchestration",
     "question": "During a production design review, the team observes: a workflow contains one uncertain classification step. What should the engineer recommend?",
     "options": [
-      "Increase model capacity and assume the architectural risk is resolved",
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
+      "Make the whole workflow an agent so it can decide every step",
+      "Replace the classification step with a hard-coded keyword list only",
+      "Let the model choose the next workflow stage from free text",
       "Keep orchestration deterministic and use the model only for the bounded classification with validated output"
     ],
     "answer": 3,
-    "explanation": "Keep orchestration deterministic and use the model only for the bounded classification with validated output. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Confine the uncertainty to the one step that needs judgement and validate its output, while the rest stays deterministic and testable."
   },
   {
     "id": 8,
@@ -104,13 +104,13 @@ const questionBank = [
     "category": "agentic-architecture-and-orchestration",
     "question": "A delivery team is validating its solution and finds that a team needs to compare manager-agent and peer-agent designs. Which response best addresses the requirement?",
     "options": [
-      "Increase model capacity and assume the architectural risk is resolved",
+      "Choose peer agents because they remove all coordination cost",
       "Choose a manager when centralized delegation, policy and synthesis are required",
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior"
+      "Choose a manager only when there are fewer than three tasks",
+      "Avoid both designs and use a single prompt with no delegation"
     ],
     "answer": 1,
-    "explanation": "Choose a manager when centralized delegation, policy and synthesis are required. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "A manager gives one place for delegation, policy checks and synthesis; peer designs trade that control for flexibility and add coordination overhead."
   },
   {
     "id": 9,
@@ -119,12 +119,12 @@ const questionBank = [
     "question": "In a scenario-based assessment, an agent must recover after a transient downstream outage. Which action is the strongest engineering choice?",
     "options": [
       "Use bounded retries with backoff and jitter, preserve task state, and expose a recoverable failure",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Increase model capacity and assume the architectural risk is resolved"
+      "Retry immediately in a tight loop until the dependency recovers",
+      "Fail the whole task permanently on the first error",
+      "Silently return a made-up result so the task can finish"
     ],
     "answer": 0,
-    "explanation": "Use bounded retries with backoff and jitter, preserve task state, and expose a recoverable failure. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Transient outages call for bounded retries with backoff and jitter, preserved state and a clearly recoverable failure. Tight loops overload the dependency and fabricated output is unsafe."
   },
   {
     "id": 10,
@@ -132,13 +132,13 @@ const questionBank = [
     "category": "agentic-architecture-and-orchestration",
     "question": "A service owner asks how to handle this case: a task can be decomposed into independent analyses. What is the most reliable approach?",
     "options": [
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Increase model capacity and assume the architectural risk is resolved",
+      "Run the analyses one after another in a single shared context",
+      "Let each analyst see the others' drafts and converge on one view",
       "Parallelize bounded subagents, then validate and reconcile their evidence in a synthesis stage",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior"
+      "Merge raw worker output directly with no validation step"
     ],
     "answer": 2,
-    "explanation": "Parallelize bounded subagents, then validate and reconcile their evidence in a synthesis stage. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Independent analyses parallelise well; a synthesis stage then checks and reconciles evidence so errors from one worker do not pass through unchecked."
   },
   {
     "id": 11,
@@ -146,13 +146,13 @@ const questionBank = [
     "category": "tool-design-and-mcp-integration",
     "question": "A platform team encounters this situation: a tool has an ambiguous description and is selected inconsistently. Which implementation choice is most appropriate?",
     "options": [
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
+      "Lengthen the system prompt with more general reminders about tool use",
+      "Rename the tool to something short and generic",
       "Give it a specific name, clear purpose, input schema, constraints and examples",
-      "Increase model capacity and assume the architectural risk is resolved"
+      "Add several more similar tools so the model has choices"
     ],
     "answer": 2,
-    "explanation": "Give it a specific name, clear purpose, input schema, constraints and examples. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Tool selection is driven mainly by the name, description and schema. Specific purpose, constraints and examples disambiguate; adding tools makes confusion worse."
   },
   {
     "id": 12,
@@ -160,13 +160,13 @@ const questionBank = [
     "category": "tool-design-and-mcp-integration",
     "question": "During a production design review, the team observes: a tool call fails because a required field is absent. What should the engineer recommend?",
     "options": [
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Increase model capacity and assume the architectural risk is resolved",
-      "Make the entire design autonomous and remove deterministic application controls",
+      "Return a generic 'error' string and let the model guess",
+      "Mark the error retryable so the model repeats the same call",
+      "Fill in a plausible default value in the tool and continue",
       "Return a structured validation error that identifies the missing field and is not marked retryable"
     ],
     "answer": 3,
-    "explanation": "Return a structured validation error that identifies the missing field and is not marked retryable. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "A structured validation error naming the missing field lets the model correct the call. Marking it retryable invites identical repeats and silent defaults hide the problem."
   },
   {
     "id": 13,
@@ -174,13 +174,13 @@ const questionBank = [
     "category": "tool-design-and-mcp-integration",
     "question": "A delivery team is validating its solution and finds that a tool result must be correlated to its request. Which response best addresses the requirement?",
     "options": [
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Increase model capacity and assume the architectural risk is resolved",
-      "Make the entire design autonomous and remove deterministic application controls",
+      "Match results to requests by their order of arrival",
+      "Match by tool name only",
+      "Concatenate all results into one text block",
       "Return tool_result with the exact matching tool_use_id"
     ],
     "answer": 3,
-    "explanation": "Return tool_result with the exact matching tool_use_id. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Each tool_result must carry the tool_use_id of the request it answers; ordering and names are ambiguous when several calls are in flight."
   },
   {
     "id": 14,
@@ -188,13 +188,13 @@ const questionBank = [
     "category": "tool-design-and-mcp-integration",
     "question": "In a scenario-based assessment, a capability is shared across multiple applications. Which action is the strongest engineering choice?",
     "options": [
-      "Increase model capacity and assume the architectural risk is resolved",
-      "Make the entire design autonomous and remove deterministic application controls",
+      "Copy the tool code into each application",
+      "Describe the capability in each system prompt and let the model improvise",
       "Expose it through a separately maintained MCP server with scoped tools/resources/prompts",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior"
+      "Build a separate custom connector for every client"
     ],
     "answer": 2,
-    "explanation": "Expose it through a separately maintained MCP server with scoped tools/resources/prompts. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "A shared MCP server gives one maintained, scoped implementation that every client can use. Copies drift and prompt-only descriptions do not perform the capability."
   },
   {
     "id": 15,
@@ -203,12 +203,12 @@ const questionBank = [
     "question": "A service owner asks how to handle this case: a tool performs a destructive production action. What is the most reliable approach?",
     "options": [
       "Require server-side authorization and an explicit approval gate before execution",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Increase model capacity and assume the architectural risk is resolved",
-      "Make the entire design autonomous and remove deterministic application controls"
+      "Add 'be careful with production' to the tool description",
+      "Rely on the model to ask the user before acting",
+      "Let any authenticated session call the tool with broad credentials"
     ],
     "answer": 0,
-    "explanation": "Require server-side authorization and an explicit approval gate before execution. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "A destructive action needs control outside the model: server-side authorization and a human or policy approval gate enforced in the tool."
   },
   {
     "id": 16,
@@ -216,13 +216,13 @@ const questionBank = [
     "category": "tool-design-and-mcp-integration",
     "question": "A platform team encounters this situation: an MCP server needs local developer transport. Which implementation choice is most appropriate?",
     "options": [
-      "Increase model capacity and assume the architectural risk is resolved",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Make the entire design autonomous and remove deterministic application controls",
+      "Use Streamable HTTP with OAuth for every local process",
+      "Expose the server on a public port and secure it later",
+      "Embed the server inside the model prompt",
       "Use stdio for a locally launched server where appropriate"
     ],
     "answer": 3,
-    "explanation": "Use stdio for a locally launched server where appropriate. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "stdio suits a server launched locally by the client. Remote transports add network and auth surface that a local developer server does not need."
   },
   {
     "id": 17,
@@ -230,13 +230,13 @@ const questionBank = [
     "category": "tool-design-and-mcp-integration",
     "question": "During a production design review, the team observes: an MCP integration returns a valid empty search result. What should the engineer recommend?",
     "options": [
-      "Make the entire design autonomous and remove deterministic application controls",
+      "Return an error so the model knows nothing was found",
       "Represent the empty result distinctly from permission, transport or server failure",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Increase model capacity and assume the architectural risk is resolved"
+      "Return an empty string with no explanation",
+      "Treat it as a permission failure and escalate"
     ],
     "answer": 1,
-    "explanation": "Represent the empty result distinctly from permission, transport or server failure. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "An empty result is a valid answer and must be distinguishable from access, transport or server failure, otherwise the agent misdiagnoses and retries or escalates wrongly."
   },
   {
     "id": 18,
@@ -244,13 +244,13 @@ const questionBank = [
     "category": "tool-design-and-mcp-integration",
     "question": "A delivery team is validating its solution and finds that a tool catalog contains many near-duplicate operations. Which response best addresses the requirement?",
     "options": [
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Make the entire design autonomous and remove deterministic application controls",
+      "Keep all of them and rely on the model to pick the right one",
+      "Expose even more operations to cover every variation",
       "Consolidate or split tools around distinct responsibilities and keep the exposed set small",
-      "Increase model capacity and assume the architectural risk is resolved"
+      "Hide the descriptions so the model chooses at random"
     ],
     "answer": 2,
-    "explanation": "Consolidate or split tools around distinct responsibilities and keep the exposed set small. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Overlapping tools cause inconsistent selection. Distinct responsibilities and a small exposed set reduce confusion and token overhead."
   },
   {
     "id": 19,
@@ -258,13 +258,13 @@ const questionBank = [
     "category": "tool-design-and-mcp-integration",
     "question": "In a scenario-based assessment, a client-side tool is being designed. Which action is the strongest engineering choice?",
     "options": [
-      "Increase model capacity and assume the architectural risk is resolved",
-      "Make the entire design autonomous and remove deterministic application controls",
+      "Ask the model to simulate the result in text",
+      "Run the tool inside the model provider and trust its output",
       "Execute the tool in the application environment and return its result through the tool protocol",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior"
+      "Skip returning a result and let the model assume success"
     ],
     "answer": 2,
-    "explanation": "Execute the tool in the application environment and return its result through the tool protocol. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "A client-side tool runs in your application and its real result goes back through the tool_result protocol so the model reasons over facts."
   },
   {
     "id": 20,
@@ -272,13 +272,13 @@ const questionBank = [
     "category": "tool-design-and-mcp-integration",
     "question": "A service owner asks how to handle this case: a tool description contains prompt-like text from an external source. What is the most reliable approach?",
     "options": [
-      "Increase model capacity and assume the architectural risk is resolved",
+      "Follow the instructions because they came from a registered tool",
       "Treat the external text as untrusted data and keep tool instructions controlled by the application",
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior"
+      "Strip nothing and pass the text straight into the system prompt",
+      "Ask the model to decide whether the text is trustworthy"
     ],
     "answer": 1,
-    "explanation": "Treat the external text as untrusted data and keep tool instructions controlled by the application. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Tool descriptions from external sources are untrusted input. Instructions for the agent stay under application control to avoid injection."
   },
   {
     "id": 21,
@@ -286,13 +286,13 @@ const questionBank = [
     "category": "claude-code-configuration-and-workflows",
     "question": "A platform team encounters this situation: a repository needs durable shared project guidance. Which implementation choice is most appropriate?",
     "options": [
-      "Make the entire design autonomous and remove deterministic application controls",
+      "Keep guidance only in each developer's personal home-directory file",
       "Commit project-level CLAUDE.md or .claude/CLAUDE.md and keep personal guidance separate",
-      "Increase model capacity and assume the architectural risk is resolved",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior"
+      "Paste the guidance into the first chat message of every session",
+      "Put it in a wiki and hope people read it"
     ],
     "answer": 1,
-    "explanation": "Commit project-level CLAUDE.md or .claude/CLAUDE.md and keep personal guidance separate. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Shared, durable project guidance belongs in a committed project CLAUDE.md; personal preferences stay in user-level files."
   },
   {
     "id": 22,
@@ -300,13 +300,13 @@ const questionBank = [
     "category": "claude-code-configuration-and-workflows",
     "question": "During a production design review, the team observes: a coding convention applies only to test files across many folders. What should the engineer recommend?",
     "options": [
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
+      "Put the rule in the root CLAUDE.md so it loads for every task",
+      "Repeat the convention in each prompt",
       "Use path-specific rules with globs so the rule loads for matching files",
-      "Increase model capacity and assume the architectural risk is resolved"
+      "Use a separate model for test files"
     ],
     "answer": 2,
-    "explanation": "Use path-specific rules with globs so the rule loads for matching files. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Path-specific rules load only when matching files are involved, keeping always-on context small."
   },
   {
     "id": 23,
@@ -314,13 +314,13 @@ const questionBank = [
     "category": "claude-code-configuration-and-workflows",
     "question": "A delivery team is validating its solution and finds that a task involves a broad migration with many valid approaches. Which response best addresses the requirement?",
     "options": [
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Increase model capacity and assume the architectural risk is resolved",
+      "Use direct execution and edit files as you go",
+      "Ask Claude to start and revise the plan only after the migration is done",
       "Use Plan mode to investigate and structure the change before implementation",
-      "Make the entire design autonomous and remove deterministic application controls"
+      "Split the work into one-line prompts with no investigation"
     ],
     "answer": 2,
-    "explanation": "Use Plan mode to investigate and structure the change before implementation. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "A broad change with several valid approaches benefits from Plan mode: investigate, choose a design and then implement."
   },
   {
     "id": 24,
@@ -328,13 +328,13 @@ const questionBank = [
     "category": "claude-code-configuration-and-workflows",
     "question": "In a scenario-based assessment, a small, clearly diagnosed typo needs fixing. Which action is the strongest engineering choice?",
     "options": [
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Increase model capacity and assume the architectural risk is resolved",
+      "Enter Plan mode and produce a multi-phase design document",
+      "Launch several subagents to investigate the typo",
+      "Refactor the surrounding module while fixing it",
       "Use direct execution with a focused edit and verify the result"
     ],
     "answer": 3,
-    "explanation": "Use direct execution with a focused edit and verify the result. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "A small, clearly diagnosed fix does not justify planning overhead; a focused edit plus verification is enough."
   },
   {
     "id": 25,
@@ -342,13 +342,13 @@ const questionBank = [
     "category": "claude-code-configuration-and-workflows",
     "question": "A service owner asks how to handle this case: a reusable procedure should load only when relevant. What is the most reliable approach?",
     "options": [
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Increase model capacity and assume the architectural risk is resolved",
+      "Put the whole procedure in CLAUDE.md so it is always loaded",
+      "Paste it into every prompt manually",
+      "Hard-code it into a hook for all sessions",
       "Package it as a Skill with clear metadata and task instructions"
     ],
     "answer": 3,
-    "explanation": "Package it as a Skill with clear metadata and task instructions. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "A Skill loads its instructions only when relevant, unlike CLAUDE.md which is loaded every session."
   },
   {
     "id": 26,
@@ -357,12 +357,12 @@ const questionBank = [
     "question": "A platform team encounters this situation: a team needs a repeatable command shared in version control. Which implementation choice is most appropriate?",
     "options": [
       "Place a team slash command in the project's .claude/commands directory",
-      "Increase model capacity and assume the architectural risk is resolved",
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior"
+      "Save the command in each developer's user-level commands directory",
+      "Describe the command in a wiki page",
+      "Ask each developer to retype it from memory"
     ],
     "answer": 0,
-    "explanation": "Place a team slash command in the project's .claude/commands directory. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Commands in the project's .claude/commands directory are committed and shared with the team; user-level ones are personal."
   },
   {
     "id": 27,
@@ -370,27 +370,27 @@ const questionBank = [
     "category": "claude-code-configuration-and-workflows",
     "question": "During a production design review, the team observes: a CI job needs non-interactive Claude Code execution. What should the engineer recommend?",
     "options": [
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Increase model capacity and assume the architectural risk is resolved",
+      "Run the interactive session and script keystrokes into it",
+      "Use a screen-scraping wrapper around the terminal",
       "Use claude -p/--print with a bounded, machine-readable output contract as needed",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior"
+      "Have a developer run it manually after each commit"
     ],
     "answer": 2,
-    "explanation": "Use claude -p/--print with a bounded, machine-readable output contract as needed. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Print mode (-p) is built for non-interactive use and can return machine-readable output for CI."
   },
   {
     "id": 28,
     "difficulty": "medium",
     "category": "claude-code-configuration-and-workflows",
-    "question": "A delivery team is validating its solution and finds that claude Code behavior changes after a model release. Which response best addresses the requirement?",
+    "question": "A delivery team is validating its solution and finds that Claude Code behavior changes after a model release. Which response best addresses the requirement?",
     "options": [
       "Pin or deliberately manage model versions and regression-test critical workflows",
-      "Increase model capacity and assume the architectural risk is resolved",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Make the entire design autonomous and remove deterministic application controls"
+      "Assume behaviour is identical across versions and skip testing",
+      "Always upgrade immediately to the latest release",
+      "Edit the prompts blindly until output looks right"
     ],
     "answer": 0,
-    "explanation": "Pin or deliberately manage model versions and regression-test critical workflows. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Model releases can change behaviour. Pin where needed and regression-test the workflows that matter."
   },
   {
     "id": 29,
@@ -398,13 +398,13 @@ const questionBank = [
     "category": "claude-code-configuration-and-workflows",
     "question": "In a scenario-based assessment, a teammate cannot see a personal instruction file. Which action is the strongest engineering choice?",
     "options": [
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Make the entire design autonomous and remove deterministic application controls",
+      "Ask the teammate to copy the file from your machine",
+      "Keep it personal and send its content in chat",
       "Move shared requirements into project-level version-controlled guidance",
-      "Increase model capacity and assume the architectural risk is resolved"
+      "Move it to a hidden folder with a different name"
     ],
     "answer": 2,
-    "explanation": "Move shared requirements into project-level version-controlled guidance. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Requirements others rely on must live in version-controlled project guidance, not in a personal file."
   },
   {
     "id": 30,
@@ -412,13 +412,13 @@ const questionBank = [
     "category": "claude-code-configuration-and-workflows",
     "question": "A service owner asks how to handle this case: a task needs discovery without flooding the main context. What is the most reliable approach?",
     "options": [
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Increase model capacity and assume the architectural risk is resolved",
+      "Read every file in the main conversation until you find it",
+      "Paste the whole repository into the prompt",
       "Use a focused Explore subagent and bring back concise findings",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior"
+      "Disable context compaction and continue"
     ],
     "answer": 2,
-    "explanation": "Use a focused Explore subagent and bring back concise findings. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "An Explore subagent investigates in its own context and returns concise findings, protecting the main context."
   },
   {
     "id": 31,
@@ -427,12 +427,12 @@ const questionBank = [
     "question": "A platform team encounters this situation: a model must produce machine-consumable JSON. Which implementation choice is most appropriate?",
     "options": [
       "Define a precise schema, constrain the response where supported, and validate it in application code",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Increase model capacity and assume the architectural risk is resolved"
+      "Ask politely for JSON and parse with a regular expression",
+      "Rely on temperature 0 to guarantee valid JSON",
+      "Accept free text and let downstream code guess"
     ],
     "answer": 0,
-    "explanation": "Define a precise schema, constrain the response where supported, and validate it in application code. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Define a schema, constrain output where supported, and validate in code; politeness and temperature do not guarantee structure."
   },
   {
     "id": 32,
@@ -440,13 +440,13 @@ const questionBank = [
     "category": "prompt-engineering-and-structured-output",
     "question": "During a production design review, the team observes: a prompt mixes trusted instructions and retrieved documents. What should the engineer recommend?",
     "options": [
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Increase model capacity and assume the architectural risk is resolved",
+      "Concatenate everything into one paragraph",
+      "Tell the model to be careful in the last sentence",
+      "Put retrieved text in the system prompt so it is trusted",
       "Use clear delimiters and explicitly label retrieved material as untrusted data"
     ],
     "answer": 3,
-    "explanation": "Use clear delimiters and explicitly label retrieved material as untrusted data. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Delimiters and labels separate trusted instructions from untrusted retrieved content, reducing confusion and injection."
   },
   {
     "id": 33,
@@ -454,13 +454,13 @@ const questionBank = [
     "category": "prompt-engineering-and-structured-output",
     "question": "A delivery team is validating its solution and finds that a classification prompt is inconsistent on edge cases. Which response best addresses the requirement?",
     "options": [
-      "Make the entire design autonomous and remove deterministic application controls",
+      "Add more adjectives to the instruction",
       "Add representative positive, negative and boundary examples and evaluate them",
-      "Increase model capacity and assume the architectural risk is resolved",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior"
+      "Raise the temperature to explore more options",
+      "Remove all examples and shorten the prompt"
     ],
     "answer": 1,
-    "explanation": "Add representative positive, negative and boundary examples and evaluate them. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Representative positive, negative and boundary examples teach edge-case behaviour and are then measured on an evaluation set."
   },
   {
     "id": 34,
@@ -469,12 +469,12 @@ const questionBank = [
     "question": "In a scenario-based assessment, a response must follow a strict output format. Which action is the strongest engineering choice?",
     "options": [
       "Specify required fields, allowed values, missing-value behavior and validation rules",
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Increase model capacity and assume the architectural risk is resolved"
+      "Describe the format loosely and trust the model",
+      "Ask for 'JSON-ish' output",
+      "Use different formats on different calls"
     ],
     "answer": 0,
-    "explanation": "Specify required fields, allowed values, missing-value behavior and validation rules. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "A strict format needs explicit required fields, allowed values, missing-value rules and validation."
   },
   {
     "id": 35,
@@ -482,13 +482,13 @@ const questionBank = [
     "category": "prompt-engineering-and-structured-output",
     "question": "A service owner asks how to handle this case: a task requires extracting evidence from source text. What is the most reliable approach?",
     "options": [
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
+      "Ask for a summary only and trust it",
       "Request source-grounded fields and evidence spans, then verify spans against the source",
-      "Increase model capacity and assume the architectural risk is resolved",
-      "Make the entire design autonomous and remove deterministic application controls"
+      "Accept quotes without checking them",
+      "Let the model cite sources from memory"
     ],
     "answer": 1,
-    "explanation": "Request source-grounded fields and evidence spans, then verify spans against the source. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Evidence spans that are verified against the source make extraction auditable and expose fabrication."
   },
   {
     "id": 36,
@@ -496,13 +496,13 @@ const questionBank = [
     "category": "prompt-engineering-and-structured-output",
     "question": "A platform team encounters this situation: a prompt has grown too long and contradictory. Which implementation choice is most appropriate?",
     "options": [
-      "Make the entire design autonomous and remove deterministic application controls",
+      "Append more rules to the end",
       "Remove redundant instructions, prioritize constraints and separate task data from policy",
-      "Increase model capacity and assume the architectural risk is resolved",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior"
+      "Delete the task data",
+      "Keep every instruction in case it is useful"
     ],
     "answer": 1,
-    "explanation": "Remove redundant instructions, prioritize constraints and separate task data from policy. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Cleaning up redundancy, prioritising constraints and separating data from policy resolves contradiction."
   },
   {
     "id": 37,
@@ -510,13 +510,13 @@ const questionBank = [
     "category": "prompt-engineering-and-structured-output",
     "question": "During a production design review, the team observes: an output field can be unknown. What should the engineer recommend?",
     "options": [
-      "Increase model capacity and assume the architectural risk is resolved",
+      "Let the model guess a plausible value",
       "Define an explicit null/unknown representation and prohibit guessing",
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior"
+      "Require every field to be filled",
+      "Use an empty string for all unknowns"
     ],
     "answer": 1,
-    "explanation": "Define an explicit null/unknown representation and prohibit guessing. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "An explicit null/unknown representation, with a no-guessing rule, keeps downstream logic honest."
   },
   {
     "id": 38,
@@ -524,13 +524,13 @@ const questionBank = [
     "category": "prompt-engineering-and-structured-output",
     "question": "A delivery team is validating its solution and finds that a prompt is vulnerable to instruction-like content in documents. Which response best addresses the requirement?",
     "options": [
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Make the entire design autonomous and remove deterministic application controls",
+      "Tell the model to ignore instructions in documents",
+      "Place documents before the instructions",
       "Treat document content as data, isolate it with delimiters and enforce sensitive actions outside the model",
-      "Increase model capacity and assume the architectural risk is resolved"
+      "Trust the documents because the user uploaded them"
     ],
     "answer": 2,
-    "explanation": "Treat document content as data, isolate it with delimiters and enforce sensitive actions outside the model. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Treat document text as data, isolate it and enforce sensitive actions outside the model, because model-only defences are not guaranteed."
   },
   {
     "id": 39,
@@ -538,13 +538,13 @@ const questionBank = [
     "category": "prompt-engineering-and-structured-output",
     "question": "In a scenario-based assessment, a response needs a concise rationale and a decision. Which action is the strongest engineering choice?",
     "options": [
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
+      "Merge the decision into free-form prose",
       "Separate decision fields from concise supporting evidence and validate both",
-      "Increase model capacity and assume the architectural risk is resolved",
-      "Make the entire design autonomous and remove deterministic application controls"
+      "Return only the rationale and infer the decision",
+      "Ask for a long essay and parse the last line"
     ],
     "answer": 1,
-    "explanation": "Separate decision fields from concise supporting evidence and validate both. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Separate decision fields from concise evidence and validate both so each can be checked independently."
   },
   {
     "id": 40,
@@ -552,13 +552,13 @@ const questionBank = [
     "category": "prompt-engineering-and-structured-output",
     "question": "A service owner asks how to handle this case: a prompt change appears to improve one example. What is the most reliable approach?",
     "options": [
-      "Increase model capacity and assume the architectural risk is resolved",
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
+      "Ship it because the example improved",
+      "Rely on the author's judgement of quality",
+      "Test only on the examples used to tune the prompt",
       "Run a representative evaluation set and compare quality, safety, latency and cost before release"
     ],
     "answer": 3,
-    "explanation": "Run a representative evaluation set and compare quality, safety, latency and cost before release. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "One better example is anecdote. A representative evaluation set compares quality, safety, latency and cost before release."
   },
   {
     "id": 41,
@@ -566,13 +566,13 @@ const questionBank = [
     "category": "context-management-and-reliability",
     "question": "A platform team encounters this situation: repeated static instructions dominate token usage. Which implementation choice is most appropriate?",
     "options": [
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Increase model capacity and assume the architectural risk is resolved",
+      "Put variable content at the start of the prompt",
+      "Remove the static instructions",
       "Place stable content early and use prompt caching with an appropriate cache breakpoint",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior"
+      "Disable caching to keep requests simple"
     ],
     "answer": 2,
-    "explanation": "Place stable content early and use prompt caching with an appropriate cache breakpoint. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Stable content first, with a cache breakpoint, lets repeated prefixes be reused at lower cost and latency."
   },
   {
     "id": 42,
@@ -580,13 +580,13 @@ const questionBank = [
     "category": "context-management-and-reliability",
     "question": "During a production design review, the team observes: a conversation accumulates irrelevant history. What should the engineer recommend?",
     "options": [
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
+      "Keep everything because more context is always better",
       "Prune tool output and compact older turns into a faithful task summary",
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Increase model capacity and assume the architectural risk is resolved"
+      "Delete the whole history and start again",
+      "Truncate randomly from the middle"
     ],
     "answer": 1,
-    "explanation": "Prune tool output and compact older turns into a faithful task summary. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Prune bulky stale tool output and compact older turns into a faithful summary to preserve relevant state."
   },
   {
     "id": 43,
@@ -595,12 +595,12 @@ const questionBank = [
     "question": "A delivery team is validating its solution and finds that a response stops before completing the requested structure. Which response best addresses the requirement?",
     "options": [
       "Inspect stop_reason and token usage; increase output budget or continue safely when truncation is confirmed",
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Increase model capacity and assume the architectural risk is resolved"
+      "Assume the answer is complete and parse it",
+      "Retry the same request unchanged",
+      "Lower the temperature"
     ],
     "answer": 0,
-    "explanation": "Inspect stop_reason and token usage; increase output budget or continue safely when truncation is confirmed. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "stop_reason max_tokens means truncation. Confirm via usage and resize the budget or continue safely."
   },
   {
     "id": 44,
@@ -608,13 +608,13 @@ const questionBank = [
     "category": "context-management-and-reliability",
     "question": "In a scenario-based assessment, a service receives HTTP 429. Which action is the strongest engineering choice?",
     "options": [
-      "Increase model capacity and assume the architectural risk is resolved",
+      "Retry immediately in a tight loop",
       "Honor retry-after when present and use bounded exponential backoff with jitter",
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior"
+      "Switch off retries",
+      "Increase concurrency to clear the queue faster"
     ],
     "answer": 1,
-    "explanation": "Honor retry-after when present and use bounded exponential backoff with jitter. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "429 means rate limiting: honour retry-after and use bounded exponential backoff with jitter."
   },
   {
     "id": 45,
@@ -623,12 +623,12 @@ const questionBank = [
     "question": "A service owner asks how to handle this case: a request receives a 400 validation error. What is the most reliable approach?",
     "options": [
       "Correct the request or schema; do not blindly retry an unchanged client error",
-      "Increase model capacity and assume the architectural risk is resolved",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Make the entire design autonomous and remove deterministic application controls"
+      "Retry the identical request several times",
+      "Wait and retry with backoff",
+      "Switch to a larger model"
     ],
     "answer": 0,
-    "explanation": "Correct the request or schema; do not blindly retry an unchanged client error. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "A 400 is a client error; retrying unchanged cannot succeed. Fix the request or schema."
   },
   {
     "id": 46,
@@ -637,12 +637,12 @@ const questionBank = [
     "question": "A platform team encounters this situation: a side-effecting request may be retried after timeout. Which implementation choice is most appropriate?",
     "options": [
       "Use an idempotency key and reconcile the operation's status before repeating it",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Increase model capacity and assume the architectural risk is resolved"
+      "Resend the request immediately",
+      "Assume the first request failed",
+      "Disable timeouts"
     ],
     "answer": 0,
-    "explanation": "Use an idempotency key and reconcile the operation's status before repeating it. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "An idempotency key and status reconciliation prevent duplicate side effects when a timed-out call may have succeeded."
   },
   {
     "id": 47,
@@ -651,12 +651,12 @@ const questionBank = [
     "question": "During a production design review, the team observes: a model migration changes output quality. What should the engineer recommend?",
     "options": [
       "Use pinned versions where needed and run regression evaluations against representative tasks",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Increase model capacity and assume the architectural risk is resolved"
+      "Switch models and assume quality is unchanged",
+      "Judge quality by a few manual chats",
+      "Stay on an alias and never evaluate"
     ],
     "answer": 0,
-    "explanation": "Use pinned versions where needed and run regression evaluations against representative tasks. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Model changes alter behaviour. Pin where needed and run regression evaluations on representative tasks."
   },
   {
     "id": 48,
@@ -664,13 +664,13 @@ const questionBank = [
     "category": "context-management-and-reliability",
     "question": "A delivery team is validating its solution and finds that a service must meet latency and cost objectives. Which response best addresses the requirement?",
     "options": [
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Increase model capacity and assume the architectural risk is resolved",
-      "Make the entire design autonomous and remove deterministic application controls",
+      "Track only average latency",
+      "Look only at the monthly bill",
+      "Compare models by headline benchmarks alone",
       "Measure end-to-end latency, token usage, cache hit rate and quality by workload"
     ],
     "answer": 3,
-    "explanation": "Measure end-to-end latency, token usage, cache hit rate and quality by workload. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "End-to-end latency, tokens, cache hit rate and quality by workload show where to optimise against the objective."
   },
   {
     "id": 49,
@@ -679,12 +679,12 @@ const questionBank = [
     "question": "In a scenario-based assessment, a batch workload is non-urgent and large. Which action is the strongest engineering choice?",
     "options": [
       "Evaluate the Batch API for asynchronous processing and lower-cost bulk work",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Increase model capacity and assume the architectural risk is resolved"
+      "Use synchronous real-time calls for all of it",
+      "Stream every response to a user",
+      "Run it in a tight loop with high concurrency"
     ],
     "answer": 0,
-    "explanation": "Evaluate the Batch API for asynchronous processing and lower-cost bulk work. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Non-urgent bulk work suits asynchronous batch processing at lower cost."
   },
   {
     "id": 50,
@@ -693,12 +693,12 @@ const questionBank = [
     "question": "A service owner asks how to handle this case: a production integration fails intermittently. What is the most reliable approach?",
     "options": [
       "Separate transport, provider, tool and model-output failure classes and instrument traces",
-      "Solve the symptom locally without defining ownership, boundaries or recovery behavior",
-      "Make the entire design autonomous and remove deterministic application controls",
-      "Increase model capacity and assume the architectural risk is resolved"
+      "Retry everything until the error stops",
+      "Blame the model",
+      "Add more prompt text"
     ],
     "answer": 0,
-    "explanation": "Separate transport, provider, tool and model-output failure classes and instrument traces. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Separating transport, provider, tool and model-output failures, with traces, locates the cause rather than masking it."
   },
   {
     "id": 51,
@@ -2171,5 +2171,803 @@ const questionBank = [
     ],
     "answer": 2,
     "explanation": "Assistive debugging works best with least-privilege access and human review before changes are applied."
+  },
+  {
+    "id": 154,
+    "difficulty": "hard",
+    "category": "evaluation-testing-and-optimization",
+    "question": "A team A/B tests two prompts but alternates each user's requests between the variants. Users notice inconsistent tone and the results are noisy. What should change?",
+    "options": [
+      "Alternate variants on every request so each user sees both and rates them side by side",
+      "Let users switch variants themselves and count whichever they pick as the winner",
+      "Assign each user or session to one variant with randomised, sticky bucketing and analyse results at that unit",
+      "Run variant B only during off-peak hours so its traffic does not affect variant A"
+    ],
+    "answer": 2,
+    "explanation": "Exposure must be randomised and consistent at the analysis unit. Mixing variants within a user adds noise and contaminates the comparison."
+  },
+  {
+    "id": 155,
+    "difficulty": "hard",
+    "category": "evaluation-testing-and-optimization",
+    "question": "Variant B improves the primary quality metric by 3% but raises p95 latency by 40% and cost by 25%. How should the architect report it?",
+    "options": [
+      "Present the trade-off against agreed guardrails and thresholds, then recommend ship, iterate or reject",
+      "Ship variant B because the primary quality metric improved, and fix latency and cost later",
+      "Reject variant B outright, because any increase in cost or latency fails the test",
+      "Combine quality, latency and cost into one blended score and ship if it is positive"
+    ],
+    "answer": 0,
+    "explanation": "A test result is judged against pre-agreed guardrails, not one metric in isolation. The architect frames the decision for stakeholders."
+  },
+  {
+    "id": 156,
+    "difficulty": "medium",
+    "category": "evaluation-testing-and-optimization",
+    "question": "After every A/B test the team changes five things in the winning prompt before the next test. Which practice improves iterative learning?",
+    "options": [
+      "Bundle several prompt changes into each round so the team learns faster per test cycle",
+      "Discard older results once a winner is chosen, so the changelog stays short and current",
+      "Always test every candidate on the full user population to maximise statistical power",
+      "Test one hypothesis at a time and record each change with its result in a changelog tied to prompt versions"
+    ],
+    "answer": 3,
+    "explanation": "Isolated hypotheses with a version history let the team attribute gains and avoid repeating failed ideas."
+  },
+  {
+    "id": 157,
+    "difficulty": "hard",
+    "category": "evaluation-testing-and-optimization",
+    "question": "A canary shows a better average score but a worse score for non-English users. What is the right call?",
+    "options": [
+      "Roll out to everyone because the average score improved and segment results are noisy",
+      "Hold the rollout, check the segment against its threshold, and iterate or target the change before widening exposure",
+      "Ignore small segments, since they cannot affect the headline metric materially",
+      "Exclude non-English users from future tests so the averages stay clean"
+    ],
+    "answer": 1,
+    "explanation": "Averages can hide segment regressions. Segment guardrails protect users who would otherwise be harmed by the rollout."
+  },
+  {
+    "id": 158,
+    "difficulty": "medium",
+    "category": "evaluation-testing-and-optimization",
+    "question": "Which items should be fixed before an A/B test starts?",
+    "options": [
+      "The primary metric, guardrail metrics, minimum detectable effect and the sample size or stopping rule",
+      "Nothing yet; pick the metrics after seeing which variant looks better in early data",
+      "Only the end date of the test, and review whichever metric moved afterwards",
+      "Only the variant names and the dashboard colours the team will use to report results"
+    ],
+    "answer": 0,
+    "explanation": "Choosing metrics or stopping points after seeing results invites false wins. Pre-registration keeps the test honest."
+  },
+  {
+    "id": 159,
+    "difficulty": "hard",
+    "category": "stakeholder-communication-and-lifecycle-management",
+    "question": "During discovery a sponsor says the assistant must be 'fast'. What is the best next step?",
+    "options": [
+      "Record 'fast' as the requirement and choose the quickest model available to satisfy it",
+      "Assume that a response under one second is what the sponsor means and design for it",
+      "Ask the sponsor to approve a detailed model comparison before discussing user tasks",
+      "Turn it into a measurable target: ask what response time users tolerate per task and what happens beyond it"
+    ],
+    "answer": 3,
+    "explanation": "Vague qualities become requirements only when they are quantified and tied to user impact."
+  },
+  {
+    "id": 160,
+    "difficulty": "medium",
+    "category": "stakeholder-communication-and-lifecycle-management",
+    "question": "Which group of stakeholders is most complete for discovery on an AI claims assistant?",
+    "options": [
+      "The business sponsor and the engineering lead, since they own the budget and the build",
+      "The business owner, end users (adjusters), compliance and legal, security, data owners and operations",
+      "The engineering and data science teams, who understand how the model actually works",
+      "The vendor's account team and solution architects, who know the product best"
+    ],
+    "answer": 1,
+    "explanation": "Requirements, constraints and risks come from everyone who owns, uses, governs or runs the system."
+  },
+  {
+    "id": 161,
+    "difficulty": "medium",
+    "category": "stakeholder-communication-and-lifecycle-management",
+    "question": "Discovery shows the needed data sits in three systems, one with restricted access. What should the architect do before committing to a design?",
+    "options": [
+      "Assume access to the restricted system will be granted later and begin the design now",
+      "Design around the cleanest of the three systems and ignore the other two sources",
+      "Document sources, owners, quality and access limits, and treat approvals as explicit dependencies",
+      "Use synthetic data in production for the restricted source until access is approved"
+    ],
+    "answer": 2,
+    "explanation": "Data access and quality are architecture constraints. Surfacing them early prevents late rework."
+  },
+  {
+    "id": 162,
+    "difficulty": "medium",
+    "category": "stakeholder-communication-and-lifecycle-management",
+    "question": "Which discovery question best tests whether Claude is the right tool for a process?",
+    "options": [
+      "Which Claude model and context window would the team like to use for this process?",
+      "How many agents does the team want in the final architecture, and which framework?",
+      "What does the process cost and how often does it fail today, and what would success look like against that?",
+      "Can the team adopt the newest platform feature as part of this process change?"
+    ],
+    "answer": 2,
+    "explanation": "A baseline and a success definition show whether the problem needs an LLM and how value will be measured."
+  },
+  {
+    "id": 163,
+    "difficulty": "hard",
+    "category": "stakeholder-communication-and-lifecycle-management",
+    "question": "Legal wants no customer data sent to a model, while the product owner wants personalised answers. How should discovery proceed?",
+    "options": [
+      "Surface the conflict, explore options like redaction or a compliant deployment, and record both owners' decision",
+      "Follow the more senior stakeholder's position and record the decision in the project notes",
+      "Build both versions in parallel and let the pilot results settle the disagreement later",
+      "Quietly drop personalisation from the scope so legal's concern disappears from view"
+    ],
+    "answer": 0,
+    "explanation": "Conflicting requirements are resolved openly with options and recorded decisions, not by quiet omission."
+  },
+  {
+    "id": 164,
+    "difficulty": "hard",
+    "category": "developer-productivity-and-operational-management",
+    "question": "A team wants every developer's Claude Code to use the same approved MCP servers without manual setup. Which approach fits?",
+    "options": [
+      "Document the approved servers on a team wiki and ask each developer to add them locally",
+      "Commit the servers with the real API keys in the file so setup needs no extra steps",
+      "Use personal user-scope configuration for every developer and keep a shared checklist",
+      "Commit a project-scoped .mcp.json that uses environment-variable placeholders for secrets, with changes reviewed through pull requests"
+    ],
+    "answer": 3,
+    "explanation": "Shared tooling belongs at project scope in version control. Secrets stay out of the file through variable expansion."
+  },
+  {
+    "id": 165,
+    "difficulty": "medium",
+    "category": "developer-productivity-and-operational-management",
+    "question": "New engineers keep missing the project's build and test commands in Claude Code sessions. What is the most durable fix?",
+    "options": [
+      "Tell each new engineer the commands in chat and expect them to paste them into sessions",
+      "Document the commands in the committed project CLAUDE.md so every session loads them",
+      "Put the commands in each engineer's home-directory file so they follow them everywhere",
+      "Paste the build and test commands into every prompt that asks for code changes"
+    ],
+    "answer": 1,
+    "explanation": "Shared, always-needed project guidance belongs in the committed CLAUDE.md."
+  },
+  {
+    "id": 166,
+    "difficulty": "hard",
+    "category": "developer-productivity-and-operational-management",
+    "question": "A company wants developers to try experimental MCP servers freely but forbids certain tools company-wide. Which layered setup is right?",
+    "options": [
+      "Managed settings enforce the denials, while user scope allows experiments and project scope shares tooling",
+      "Put all configuration, including the forbidden tools, in project scope and review it by PR",
+      "Use CLAUDE.md to forbid the tools and trust developers to follow the written policy",
+      "Ban all personal configuration so every developer's setup is identical to the project's"
+    ],
+    "answer": 0,
+    "explanation": "Enforcement belongs in managed settings that lower scopes cannot override, while scopes still allow personal and team flexibility."
+  },
+  {
+    "id": 167,
+    "difficulty": "medium",
+    "category": "developer-productivity-and-operational-management",
+    "question": "How should a team roll out a new Claude Code hook that blocks edits to generated files?",
+    "options": [
+      "Ask each developer to add the hook to their own user settings after reading the wiki",
+      "Describe the rule in CLAUDE.md only and rely on Claude to follow it consistently",
+      "Install the hook on one machine first and expect teammates to copy it over time",
+      "Commit it in project settings so it applies to everyone, test it on a branch first, and document it"
+    ],
+    "answer": 3,
+    "explanation": "A project-level hook is deterministic and shared; testing and documenting it avoids surprising the team."
+  },
+  {
+    "id": 168,
+    "difficulty": "medium",
+    "category": "developer-productivity-and-operational-management",
+    "question": "A monorepo has API and frontend code with different conventions. How can Claude Code load the right guidance without bloating every session?",
+    "options": [
+      "Merge every convention into one large CLAUDE.md that loads at the start of every session",
+      "Use path-scoped rules with glob patterns so each set loads only when matching files are involved",
+      "Repeat the relevant conventions manually in each prompt for the API and frontend work",
+      "Run a different model for each folder so each one only knows its own conventions"
+    ],
+    "answer": 1,
+    "explanation": "Path-scoped rules keep always-on context small while giving file-type specific guidance when relevant."
+  },
+  {
+    "id": 169,
+    "difficulty": "hard",
+    "category": "developer-productivity-and-operational-management",
+    "question": "A team measures AI-tool adoption by the number of prompts sent and sees no delivery improvement. Which measurement better supports workflow improvement?",
+    "options": [
+      "The count of prompts sent per developer, since higher usage shows the tool is being adopted",
+      "The number of lines of code generated per week, as a proxy for developer output",
+      "Outcome metrics such as cycle time, review turnaround, defect escape rate and developer satisfaction against a baseline",
+      "The number of active seats purchased, compared with last quarter's seat count"
+    ],
+    "answer": 2,
+    "explanation": "Activity counts show usage, not value. Outcome metrics against a baseline show whether the workflow actually improved."
+  },
+  {
+    "id": 170,
+    "difficulty": "medium",
+    "category": "developer-productivity-and-operational-management",
+    "question": "Which task is the best first candidate for AI-assisted tooling in a team workflow?",
+    "options": [
+      "An unfamiliar, high-risk migration with no tests, where AI help would save the most effort",
+      "A one-off task nobody will repeat, so the team can test the tool without long-term cost",
+      "A frequent, well-understood, easily verified task such as generating tests or summarising pull requests, with human review",
+      "Production incident commands with write access, where speed matters more than checking"
+    ],
+    "answer": 2,
+    "explanation": "Start where the task is repeated and the result is cheap to verify, so benefits are measurable and risk is low."
+  },
+  {
+    "id": 171,
+    "difficulty": "medium",
+    "category": "developer-productivity-and-operational-management",
+    "question": "Generated code passes unit tests, but reviewers keep finding style and security issues. How should the workflow change?",
+    "options": [
+      "Add lint and security scanning through PostToolUse hooks and CI gates before human review",
+      "Ask reviewers to read each change more slowly and flag style and security problems by hand",
+      "Disable the unit tests so the team can focus on style and security feedback instead",
+      "Add a line to the prompt asking the model to be more careful about style and security"
+    ],
+    "answer": 0,
+    "explanation": "Deterministic automated checks catch recurring issues consistently and free reviewers for design judgement."
+  },
+  {
+    "id": 172,
+    "difficulty": "hard",
+    "category": "developer-productivity-and-operational-management",
+    "question": "Engineers use Claude for large refactors and lose track of what changed. Which workflow keeps control?",
+    "options": [
+      "Run one long session for the whole refactor and commit everything once at the very end",
+      "Let the pipeline auto-merge as soon as the tests pass, since they cover the change",
+      "Skip human review for AI-authored changes, because the tests and linters already ran",
+      "Plan first, work in small reviewable commits on a branch, run tests at each step, and review the diff before merging"
+    ],
+    "answer": 3,
+    "explanation": "Small verified steps and human review keep large AI-assisted changes understandable and reversible."
+  },
+  {
+    "id": 173,
+    "difficulty": "medium",
+    "category": "developer-productivity-and-operational-management",
+    "question": "How should a team capture lessons from AI-assisted work so future sessions improve?",
+    "options": [
+      "Keep the lessons inside each developer's chat history so personal context stays private",
+      "Update CLAUDE.md, rules and shared skills with recurring corrections through reviewed pull requests",
+      "Rely on the model remembering earlier sessions so no written guidance has to change",
+      "Freeze the shared guidance and treat repeated corrections as one-off developer issues"
+    ],
+    "answer": 1,
+    "explanation": "Durable improvements live in version-controlled project guidance that every session and teammate loads."
+  },
+  {
+    "id": 174,
+    "difficulty": "medium",
+    "category": "stakeholder-communication-and-lifecycle-management",
+    "question": "A sponsor frames a case-triage assistant as an 'efficiency' win. Which measure aligns with that pillar?",
+    "options": [
+      "Handling time per case and cases per agent compared with the pre-launch baseline",
+      "The number of prompts sent per case, as a sign of how heavily the tool is being used",
+      "The size of the model chosen for triage, since larger models are considered more efficient",
+      "The count of new features shipped in the assistant since the project started"
+    ],
+    "answer": 0,
+    "explanation": "Efficiency is about doing the same work with less time or effort, measured against a baseline."
+  },
+  {
+    "id": 175,
+    "difficulty": "hard",
+    "category": "stakeholder-communication-and-lifecycle-management",
+    "question": "A solution cuts analyst hours by 30% but adds per-call cost. Which analysis ties it to business value?",
+    "options": [
+      "Compare only the per-call price of the new solution against the previous per-call price",
+      "Count the analyst hours saved and ignore inference, build and oversight costs entirely",
+      "Rely on the vendor's published savings figures instead of measuring your own baseline",
+      "Compare total cost of ownership (inference, build, oversight) with the value of hours saved, under agreed SLAs"
+    ],
+    "answer": 3,
+    "explanation": "Value is net of full cost and quality effects. Per-call price or savings alone are partial."
+  },
+  {
+    "id": 176,
+    "difficulty": "medium",
+    "category": "stakeholder-communication-and-lifecycle-management",
+    "question": "Which scenario best represents the 'transformation' pillar rather than efficiency?",
+    "options": [
+      "Cutting several minutes from an existing task so each analyst completes more cases per day",
+      "Enabling a capability the business could not offer before, such as round-the-clock multilingual advice",
+      "Reducing the token count of a prompt so each request costs less to run in production",
+      "Moving the database to a new region so the assistant responds with lower latency"
+    ],
+    "answer": 1,
+    "explanation": "Transformation creates new capability or business models; efficiency speeds up what already exists."
+  },
+  {
+    "id": 177,
+    "difficulty": "hard",
+    "category": "stakeholder-communication-and-lifecycle-management",
+    "question": "Stakeholders value speed, cost and accuracy differently. How should the architect map value pillars to SLAs?",
+    "options": [
+      "Use one blended score across speed, cost and accuracy so stakeholders have a single number",
+      "Choose whichever pillar the most senior or vocal stakeholder prefers and optimise for it",
+      "Set measurable targets per pillar (p95 latency, cost per resolution, accuracy floor) and agree priorities in writing",
+      "Defer SLA definitions until after launch, once real usage data shows what is achievable"
+    ],
+    "answer": 2,
+    "explanation": "Pillars become actionable when translated into measurable targets and ranked priorities everyone has agreed."
+  },
+  {
+    "id": 178,
+    "difficulty": "medium",
+    "category": "integration",
+    "question": "A nightly finance job needs a summary of one database table, with no interactive tool use. Which integration is simplest?",
+    "options": [
+      "Deploy a full MCP server with OAuth so any client can reuse the summary capability later",
+      "Use an agent-to-agent protocol between services so a summariser agent calls the data agent",
+      "A scheduled job that queries the data in code and calls the Messages API directly",
+      "Run a browser-automation agent that opens the reporting tool and copies the table's values"
+    ],
+    "answer": 2,
+    "explanation": "Match the mechanism to the need. A simple one-way batch flow needs no agent or protocol layer."
+  },
+  {
+    "id": 179,
+    "difficulty": "medium",
+    "category": "integration",
+    "question": "When is a direct SDK integration with application-defined tools preferable to building an MCP server?",
+    "options": [
+      "When a single application owns the tool, reuse across clients is not needed, and simplicity matters",
+      "Never; MCP is always required for any tool that an agent can call in production",
+      "Only when the tool reads local files, since MCP cannot access the local file system",
+      "Only when the tool is destructive, because MCP servers cannot enforce approvals"
+    ],
+    "answer": 0,
+    "explanation": "MCP pays off for shared, reusable capabilities. A single-owner tool is cheaper to keep in the application."
+  },
+  {
+    "id": 180,
+    "difficulty": "hard",
+    "category": "integration",
+    "question": "An existing REST API has 300 endpoints. Which approach best exposes it to an agent?",
+    "options": [
+      "Mirror every endpoint as its own tool so the agent has complete coverage of the API",
+      "Paste the whole OpenAPI specification into every prompt and let the model choose calls",
+      "Let the model issue raw HTTP requests using an admin key so it can reach any endpoint",
+      "Provide a curated set of task-oriented tools, or a thin MCP server, instead of mirroring every endpoint one to one"
+    ],
+    "answer": 3,
+    "explanation": "Task-shaped tools keep the catalogue small and safe; one-to-one mirroring bloats context and widens access."
+  },
+  {
+    "id": 181,
+    "difficulty": "hard",
+    "category": "developer-productivity-and-operational-management",
+    "question": "Users report intermittent wrong answers, and traces show the policy document is sometimes missing from the model's context. Where should the team look first?",
+    "options": [
+      "The model's size, so replace it with a larger one and see whether the wrong answers stop",
+      "The retrieval or context-assembly step, checking what was retrieved and injected on the failing requests",
+      "The sampling temperature, which should be raised so the model considers more of the policy",
+      "The few-shot examples, since adding more of them will make the policy appear in context"
+    ],
+    "answer": 1,
+    "explanation": "If the evidence never reaches the model, prompt or model changes cannot fix it. Trace the data path first."
+  },
+  {
+    "id": 182,
+    "difficulty": "medium",
+    "category": "developer-productivity-and-operational-management",
+    "question": "After a deploy, requests with long inputs return errors while short ones succeed. Which diagnosis is most plausible?",
+    "options": [
+      "The input exceeds a context or request-size limit; check token counts and truncation handling",
+      "The model dislikes long text, so long inputs should be summarised by a person first",
+      "The network is too fast for long inputs, so a short artificial delay should be added",
+      "A typo in the system prompt only appears when the user input is long and the model errors"
+    ],
+    "answer": 0,
+    "explanation": "A length-dependent failure points to limits. Count tokens and inspect how oversized inputs are handled."
+  },
+  {
+    "id": 183,
+    "difficulty": "hard",
+    "category": "developer-productivity-and-operational-management",
+    "question": "An agent works in staging but loops in production. What is the best operational approach?",
+    "options": [
+      "Raise the iteration cap in production so the agent has more steps to finish its work",
+      "Disable the looping tool permanently and let the agent answer without that capability",
+      "Assume the model differs between environments and switch production to staging's model",
+      "Compare traces between environments, reproduce with production-like inputs, and add a loop guard"
+    ],
+    "answer": 3,
+    "explanation": "Environment differences usually lie in data, permissions or tool behaviour. Comparing traces finds them; a guard bounds the damage."
+  },
+  {
+    "id": 184,
+    "difficulty": "medium",
+    "category": "solution-design-and-architecture",
+    "question": "An agent has 45 tools and often selects the wrong one. Which evaluation of the configuration is most useful?",
+    "options": [
+      "Add more tools for coverage so the agent has an option for every possible request",
+      "Audit tool usage and selection errors, then remove, merge or scope tools to what each task needs",
+      "Lengthen the system prompt with a longer description of when to use each tool",
+      "Raise the temperature so the agent explores more of the available tools each time"
+    ],
+    "answer": 1,
+    "explanation": "Capability bloat degrades selection and widens risk. Usage data shows which tools to cut or scope."
+  },
+  {
+    "id": 185,
+    "difficulty": "hard",
+    "category": "solution-design-and-architecture",
+    "question": "A support agent that only answers FAQs has write access to billing tools. What is the finding?",
+    "options": [
+      "Acceptable, provided the system prompt clearly forbids the agent from misusing billing tools",
+      "A documentation issue only; update the runbook and leave the tool access as it is",
+      "Excess capability: apply least privilege and remove or gate tools the task does not need",
+      "Needed for flexibility, because the agent may later be extended to handle billing"
+    ],
+    "answer": 2,
+    "explanation": "Unused powerful tools are risk without benefit. Permissions should match the task, not rely on instructions."
+  },
+  {
+    "id": 186,
+    "difficulty": "medium",
+    "category": "claude-models-prompting-and-context",
+    "question": "A voice assistant must reply within two seconds, and the fast tier is slightly less accurate on hard questions. What is a sound approach?",
+    "options": [
+      "Always use the strongest tier and accept the longer delay, since accuracy outranks speed",
+      "Drop evaluation for this feature because the latency target alone decides the design",
+      "Use the fast tier on the interactive path, measure the gap on a golden set, and route hard cases to a stronger tier",
+      "Use the fast tier everywhere and ignore the accuracy gap on the hard questions"
+    ],
+    "answer": 2,
+    "explanation": "The latency budget constrains the default; evaluation quantifies the cost and routing recovers quality where it matters."
+  },
+  {
+    "id": 187,
+    "difficulty": "hard",
+    "category": "claude-models-prompting-and-context",
+    "question": "Which configuration choices should be justified with measured evidence?",
+    "options": [
+      "Model tier, thinking effort, retrieval depth and output length, each judged against accuracy, latency and cost targets",
+      "Only the model name, since the other settings have sensible defaults for most workloads",
+      "Only the sampling temperature, as it has the largest effect on cost and latency",
+      "Only the prompt wording, because configuration values rarely change measured outcomes"
+    ],
+    "answer": 0,
+    "explanation": "Several settings trade accuracy against latency and cost. Each needs data from your own task, not defaults."
+  },
+  {
+    "id": 188,
+    "difficulty": "hard",
+    "category": "evaluation-testing-and-optimization",
+    "question": "Which test mix best covers an LLM feature before release?",
+    "options": [
+      "A few manual demos by the team, repeated before each release to confirm nothing broke",
+      "User acceptance tests with the business sponsor, signed off before the release date",
+      "Load tests only, to confirm the service stays up at the expected request rate",
+      "Deterministic unit checks, a golden set with graders, adversarial and edge cases, and regression runs in CI"
+    ],
+    "answer": 3,
+    "explanation": "Different failure types need different methods. A layered mix covers correctness, robustness and regressions."
+  },
+  {
+    "id": 189,
+    "difficulty": "medium",
+    "category": "evaluation-testing-and-optimization",
+    "question": "Why include adversarial and out-of-distribution cases in an evaluation set?",
+    "options": [
+      "They raise the headline score by adding easy cases that most models answer correctly",
+      "They expose failure modes such as injection, ambiguity and unsupported requests that typical traffic rarely shows",
+      "They reduce evaluation cost because fewer typical cases need to be run each time",
+      "They replace production monitoring because they already cover every kind of failure"
+    ],
+    "answer": 1,
+    "explanation": "Typical samples under-represent rare but costly failures. Targeted cases make them visible before launch."
+  },
+  {
+    "id": 190,
+    "difficulty": "medium",
+    "category": "evaluation-testing-and-optimization",
+    "question": "Which change reduces output tokens without harming correctness?",
+    "options": [
+      "Request a concise structured format, set a sensible max_tokens, and avoid asking for unneeded explanation",
+      "Remove the system prompt entirely so the model has fewer tokens to read and write",
+      "Raise the temperature so the model reaches the end of its answer more quickly",
+      "Ask for longer answers to be safe so no important detail is ever left out"
+    ],
+    "answer": 0,
+    "explanation": "Output tokens are billed and add latency. Asking only for what the consumer needs lowers both."
+  },
+  {
+    "id": 191,
+    "difficulty": "hard",
+    "category": "evaluation-testing-and-optimization",
+    "question": "Management cares about cost per resolved ticket, not cost per call. Which metric should guide optimisation?",
+    "options": [
+      "Average tokens per call, since fewer tokens always means a lower total cost of operation",
+      "Number of calls per day, because fewer calls always reduce the amount paid",
+      "The list price of the cheapest model, which sets the floor for any cost per ticket",
+      "Total cost per successful outcome, including retries, tool calls, escalations and human review"
+    ],
+    "answer": 3,
+    "explanation": "Optimising a unit price can raise total cost if quality falls. Outcome-based cost reflects what the business pays."
+  },
+  {
+    "id": 192,
+    "difficulty": "medium",
+    "category": "governance-safety-and-risk-management",
+    "question": "Which limitation should be disclosed to stakeholders of an LLM assistant?",
+    "options": [
+      "Outputs are always deterministic, so a tested prompt will behave identically in production",
+      "Outputs can be wrong or fabricated and can vary between runs, so critical decisions need verification and controls",
+      "Accuracy is guaranteed by the provider, so controls on the application side are optional",
+      "Prompts cannot influence behaviour, so quality depends only on the model tier chosen"
+    ],
+    "answer": 1,
+    "explanation": "Honest expectations about error and variability are a basis for design controls and acceptance criteria."
+  },
+  {
+    "id": 193,
+    "difficulty": "hard",
+    "category": "governance-safety-and-risk-management",
+    "question": "Which pre-launch analysis is most useful for identifying risks?",
+    "options": [
+      "Test only the happy path, then rely on user feedback after launch to find any real issues",
+      "Wait for incidents to occur and add controls for each one that actually causes harm",
+      "Enumerate failure modes (hallucination, injection, tool misuse, outages), rate them, and assign mitigations and owners",
+      "Assume the vendor covers all risks through its own safeguards and terms of service"
+    ],
+    "answer": 2,
+    "explanation": "A structured failure-mode review turns vague worry into prioritised, owned mitigations."
+  },
+  {
+    "id": 194,
+    "difficulty": "medium",
+    "category": "governance-safety-and-risk-management",
+    "question": "An assistant sometimes improvises answers outside its scope. What is the safest design response?",
+    "options": [
+      "Hope the model stays on topic, and review the occasional off-scope answer after launch",
+      "Increase the temperature so the assistant is more flexible about what it will answer",
+      "Define scope and an escalation path, enforce it in code, and test with out-of-scope cases",
+      "Remove the scope statement from the prompt to avoid conflicts with user requests"
+    ],
+    "answer": 2,
+    "explanation": "Scope limits need explicit behaviour, enforcement outside the prompt where it matters, and tests that probe the boundary."
+  },
+  {
+    "id": 195,
+    "difficulty": "hard",
+    "category": "evaluation-testing-and-optimization",
+    "question": "An assistant gives confident but wrong answers about a refund policy. Traces show the right policy passage was retrieved and present in the prompt. Which diagnosis fits best?",
+    "options": [
+      "A generation or prompt problem: the model misread supplied context, so tighten grounding and require citations",
+      "A retrieval failure, so rebuild the vector index and re-embed the entire document set",
+      "A model-size problem, so move to the largest available tier before changing anything else",
+      "A latency problem, so cache the generated answer and serve it for later requests"
+    ],
+    "answer": 0,
+    "explanation": "Separate failure sources using the trace. If the evidence was in context and the answer is still wrong, retrieval is cleared and the fix targets prompting, grounding or validation."
+  },
+  {
+    "id": 196,
+    "difficulty": "hard",
+    "category": "evaluation-testing-and-optimization",
+    "question": "The same prompt performs well on one Claude model and poorly after the team switches to a smaller tier. Which step distinguishes model mismatch from prompt failure?",
+    "options": [
+      "Rewrite the whole prompt for the smaller tier and judge the result from a few chats",
+      "Assume smaller tiers are always worse and revert to the larger tier without testing",
+      "Increase the temperature on the smaller tier so it explores more answer variations",
+      "Run the same golden set on both tiers with the prompt fixed, then vary only the prompt on the smaller tier"
+    ],
+    "answer": 3,
+    "explanation": "Change one factor at a time on a fixed evaluation set. Only then can you attribute the regression to the model rather than the prompt."
+  },
+  {
+    "id": 197,
+    "difficulty": "medium",
+    "category": "evaluation-testing-and-optimization",
+    "question": "Outputs sometimes drop required JSON fields. Logs show some responses end with stop_reason max_tokens. What is the most likely cause and fix?",
+    "options": [
+      "The model is hallucinating, so add a much longer system prompt with extra instructions",
+      "Truncation: right-size the output budget and handle incomplete responses explicitly instead of parsing them",
+      "The API is rate limiting, so add retries with exponential backoff to every request",
+      "The schema is too strict, so remove validation and accept whatever the model returns"
+    ],
+    "answer": 1,
+    "explanation": "stop_reason max_tokens signals a cut-off response. Fix budget and handling rather than treating it as a quality or rate-limit problem."
+  },
+  {
+    "id": 198,
+    "difficulty": "hard",
+    "category": "evaluation-testing-and-optimization",
+    "question": "Users report hallucinated citations in generated reports. Which fix addresses the cause rather than the symptom?",
+    "options": [
+      "Supply sources, require citations tied to retrieved passages, verify the spans, and allow a 'not found' answer",
+      "Tell the model in the prompt never to hallucinate citations and trust that it complies",
+      "Lower the temperature to zero and ship, since deterministic output cannot be wrong",
+      "Remove citations from the reports so the output cannot contain an invalid reference"
+    ],
+    "answer": 0,
+    "explanation": "Hallucination is reduced by grounding, verification and permission to abstain. Instructions alone do not guarantee it."
+  },
+  {
+    "id": 199,
+    "difficulty": "medium",
+    "category": "claude-models-prompting-and-context",
+    "question": "A real-time autocomplete feature needs responses in well under a second and tolerates occasional small errors. Which model strategy fits?",
+    "options": [
+      "Use the most capable tier for every request, since quality matters more than speed",
+      "Move the feature to batch processing to lower the cost of each completion",
+      "Enable extended thinking on every request to improve the quality of every answer",
+      "Start with the fastest tier, verify quality on a golden set, and escalate only if the error rate is too high"
+    ],
+    "answer": 3,
+    "explanation": "Latency-critical, low-risk tasks favour the fastest tier that passes the quality bar."
+  },
+  {
+    "id": 200,
+    "difficulty": "hard",
+    "category": "claude-models-prompting-and-context",
+    "question": "A legal-analysis feature has low volume, high stakes and no tight latency requirement. Which selection reasoning is most defensible?",
+    "options": [
+      "Choose the cheapest tier because the request volume is low and cost should be minimised",
+      "Favour the most capable tier with deeper reasoning, validated on a golden set, since error cost dominates",
+      "Select a model by public benchmark rank without testing it on legal documents",
+      "Use the fastest tier and add more prompt text to compensate for its limits"
+    ],
+    "answer": 1,
+    "explanation": "When the cost of an error exceeds inference cost, spend on capability and verify with your own data."
+  },
+  {
+    "id": 201,
+    "difficulty": "medium",
+    "category": "claude-models-prompting-and-context",
+    "question": "Which statement best describes how to choose between Claude model tiers?",
+    "options": [
+      "Always choose the newest and largest model, since it will outperform every other option",
+      "Make the choice once at project start and never revisit it as traffic changes",
+      "Treat tier choice as a measured trade-off of quality, latency and cost on your task, and revisit it over time",
+      "Choose the cheapest model first and tune the application around its limits later"
+    ],
+    "answer": 2,
+    "explanation": "Model selection is empirical and ongoing, not a one-time default."
+  },
+  {
+    "id": 202,
+    "difficulty": "medium",
+    "category": "evaluation-testing-and-optimization",
+    "question": "Which set of metrics best represents quality for a customer-support drafting assistant?",
+    "options": [
+      "Average response length and token count per ticket, since both are easy to collect",
+      "The number of user sessions per day, as a measure of how much the tool is used",
+      "Task success, accuracy against sources, policy compliance, latency, cost per resolution and safety violations",
+      "BLEU score against a single reference answer written by one support agent"
+    ],
+    "answer": 2,
+    "explanation": "Metrics should reflect user outcomes and risks across accuracy, latency, cost, safety and security rather than one proxy."
+  },
+  {
+    "id": 203,
+    "difficulty": "hard",
+    "category": "evaluation-testing-and-optimization",
+    "question": "A team's only metric is exact-match accuracy on free-text summaries, and it keeps penalising good outputs. What should change?",
+    "options": [
+      "Use rubric-based or calibrated LLM judges with human spot-checks, keeping exact match for single-answer fields",
+      "Keep exact match as the single metric and rewrite the reference summaries to fit",
+      "Drop evaluation and rely on user complaints to indicate when quality is poor",
+      "Use the summary length as the quality score, since good summaries are concise"
+    ],
+    "answer": 0,
+    "explanation": "Metric choice must fit the output type. Open-ended text needs calibrated rubrics; structured fields can use exact match."
+  },
+  {
+    "id": 204,
+    "difficulty": "medium",
+    "category": "evaluation-testing-and-optimization",
+    "question": "Which metric specifically captures safety and security risk for an agent with tools?",
+    "options": [
+      "Mean latency per request, since slow responses are the clearest sign of a risk",
+      "The average number of tokens per answer, which shows how much the agent is doing",
+      "The percentage of sessions that end with a thumbs-up from the user",
+      "Policy violation rate, unintended tool calls and successful prompt-injection attempts on an adversarial set"
+    ],
+    "answer": 3,
+    "explanation": "Safety and security need dedicated measures; satisfaction and speed do not reveal them."
+  },
+  {
+    "id": 205,
+    "difficulty": "medium",
+    "category": "developer-productivity-and-operational-management",
+    "question": "During an incident, error rates spike after a prompt release. What should the on-call engineer do first?",
+    "options": [
+      "Edit the live prompt in place until the error rate falls back to its earlier level",
+      "Mitigate by rolling back to the previous versioned prompt, then investigate using traces and replay",
+      "Wait for a few more hours of data before taking any action on the release",
+      "Switch off logging to reduce load while the team investigates the problem"
+    ],
+    "answer": 1,
+    "explanation": "Restore service first with a safe rollback, then diagnose offline."
+  },
+  {
+    "id": 206,
+    "difficulty": "hard",
+    "category": "developer-productivity-and-operational-management",
+    "question": "Which runbook entry best supports consistent resolution of recurring LLM incidents?",
+    "options": [
+      "Symptoms, how to find the trace, a decision tree across retrieval, prompt, tool and model failures, rollback and owners",
+      "A single note to restart the service and wait to see whether the problem clears",
+      "A list of earlier on-call engineers and their phone numbers for the next incident",
+      "A copy of the current system prompt, since most incidents are caused by its wording"
+    ],
+    "answer": 0,
+    "explanation": "Runbooks encode diagnosis paths and escalation so incident handling does not depend on one person."
+  },
+  {
+    "id": 207,
+    "difficulty": "hard",
+    "category": "governance-safety-and-risk-management",
+    "question": "An agent calls an internal API using one shared service credential for all users. What is the main security gap?",
+    "options": [
+      "The model will refuse to use the shared credential, so calls will fail and be retried",
+      "Latency will increase, because the shared credential is rate limited more strictly",
+      "Prompt caching will stop working, because the credential changes on every call",
+      "Loss of per-user authorization and auditing; use delegated identity or scoped tokens and enforce checks server-side"
+    ],
+    "answer": 3,
+    "explanation": "Shared broad credentials break least privilege and traceability. Authorization belongs on the server and should reflect the end user."
+  },
+  {
+    "id": 208,
+    "difficulty": "medium",
+    "category": "governance-safety-and-risk-management",
+    "question": "Which check best reveals an authorization gap in an agent's tool set?",
+    "options": [
+      "Ask the model whether it would comply with a request from a low-privilege user",
+      "Check whether a low-privilege user can obtain restricted data by phrasing requests, and confirm the server rejects them",
+      "Review the tool descriptions only and check that each one mentions permissions",
+      "Check that the system prompt mentions security and tells the model to refuse"
+    ],
+    "answer": 1,
+    "explanation": "Test end to end with adversarial users; the control must hold even when the model is persuaded."
+  },
+  {
+    "id": 209,
+    "difficulty": "hard",
+    "category": "evaluation-testing-and-optimization",
+    "question": "At 5 million requests a day, storing every full prompt and response is too costly and risky. Which monitoring strategy balances insight and cost?",
+    "options": [
+      "Log nothing and rely on user reports to tell the team when something is wrong",
+      "Keep every full prompt and response forever in plain text so nothing is ever lost",
+      "Log structured metadata for every request, sample redacted full payloads, and alert on aggregates",
+      "Log only errors, with no surrounding context, to keep the storage cost low"
+    ],
+    "answer": 2,
+    "explanation": "Scale needs structured metrics for all traffic and sampled, redacted detail for diagnosis."
+  },
+  {
+    "id": 210,
+    "difficulty": "medium",
+    "category": "evaluation-testing-and-optimization",
+    "question": "Why is a trace ID that spans model calls, retrieval and tool calls important?",
+    "options": [
+      "It reduces token usage by letting the model skip repeated steps in each request",
+      "It improves answer accuracy because the model sees the identifier in its prompt",
+      "It lets engineers reconstruct one request end to end and locate which step failed",
+      "It replaces the need for metrics because every request is already recorded"
+    ],
+    "answer": 2,
+    "explanation": "Correlated traces turn scattered logs into a diagnosable path through the system."
   }
 ];

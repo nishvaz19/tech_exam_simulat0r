@@ -4190,20 +4190,6 @@ const questionBank = [
     "explanation": "A policy gap is a legitimate escalation reason."
   },
   {
-    "id": 299,
-    "difficulty": "medium",
-    "category": "context-reliability",
-    "question": "A customer lookup returns three accounts matching the name. What should the agent do?",
-    "options": [
-      "Select the most recent account",
-      "Pick the highest-value account",
-      "Escalate every multi-match lookup",
-      "Ask for an additional identifier rather than picking one by heuristic"
-    ],
-    "answer": 3,
-    "explanation": "Heuristic selection risks acting on the wrong customer."
-  },
-  {
     "id": 300,
     "difficulty": "hard",
     "category": "context-reliability",
@@ -4300,34 +4286,6 @@ const questionBank = [
     ],
     "answer": 3,
     "explanation": "A forced tool_choice guarantees that tool is called, so conversational replies cannot break downstream parsing."
-  },
-  {
-    "id": 307,
-    "difficulty": "medium",
-    "category": "prompt-structured-output",
-    "question": "What does tool_choice 'any' do?",
-    "options": [
-      "Lets Claude respond with text or a tool as it prefers",
-      "Requires Claude to call one of the provided tools, letting it choose which",
-      "Forbids tool calls",
-      "Calls every tool in parallel"
-    ],
-    "answer": 1,
-    "explanation": "any guarantees some tool call, while a named tool guarantees a specific one."
-  },
-  {
-    "id": 308,
-    "difficulty": "medium",
-    "category": "prompt-structured-output",
-    "question": "Which tool_choice setting lets Claude decide between replying in text and calling a tool?",
-    "options": [
-      "any",
-      "A forced named tool",
-      "auto",
-      "none"
-    ],
-    "answer": 2,
-    "explanation": "auto is the default. any and forced settings guarantee a call. none prevents tool use."
   },
   {
     "id": 309,
@@ -4515,7 +4473,7 @@ const questionBank = [
 
 // --- TOP 100 INTERVIEW INDICES ---
 // ZERO-BASED ARRAY INDICES (not question IDs), priority ordered.
-// 322-question bank. First 20 are MUST-KNOW; remaining items are weighted by the official exam blueprint.
+// 319-question bank. First 20 are MUST-KNOW; remaining items are weighted by the official exam blueprint.
 const hotsQuestions = [
     // TIER 1 - MUST KNOW
     108, // agentic-architecture

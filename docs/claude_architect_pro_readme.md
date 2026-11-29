@@ -17,6 +17,17 @@ The objectives most worth drilling, with the practice questions (73–112) that 
 
 | Objective | Key recall | Practice question IDs |
 |---|---|---|
+| Diagnose system issues: prompt failure, hallucination, model mismatch | Use the trace to locate the failing stage: retrieval, context assembly, prompt, tool, truncation or model. Change one factor at a time on a fixed golden set; ground and verify against hallucination. | 61, 181-183, 195-198 |
+| Structured discovery and requirement gathering | Quantify vague asks, involve every stakeholder group, record data and access constraints, set a baseline, and resolve conflicts openly with decisions on record. | 67, 126, 159-163 |
+| Configure Claude tools and environments for teams | Project .mcp.json with ${ENV_VAR} secrets, committed CLAUDE.md and shared hooks, path-scoped rules, managed settings for enforcement, reviewed through pull requests. | 70, 164-168 |
+| Improve developer workflows with AI-assisted tooling | Start with frequent, verifiable tasks; measure outcomes (cycle time, review turnaround, defect escape) not prompt counts; PostToolUse hooks and CI gates; small reviewable commits; feed lessons into CLAUDE.md. | 72, 169-173 |
+| Select Claude models based on trade-offs | Pick the cheapest tier that passes a golden set within the latency budget; escalate hard cases; spend on capability when error cost dominates; revisit as models change. | 127, 199-201 |
+| Define evaluation metrics (accuracy, latency, cost, safety, security) | Match the metric to the output type; use calibrated graders for open text; track safety and security separately (violations, unintended tool calls, injection success). | 62, 116, 188-189, 202-204 |
+| Support debugging and operational issue resolution | Mitigate first by rolling back the versioned prompt, then replay and trace; use a runbook that separates retrieval, prompt, tool and model failures. | 50, 71, 205-206 |
+| Analyse authentication and authorisation gaps | No shared broad credentials; server-side authorization per user; no token passthrough; test low-privilege users against the agent end to end. | 57, 59, 124, 207-208 |
+| Observability and monitoring at scale | Trace IDs across model, retrieval and tool calls; structured metadata for all traffic; sampled, redacted payloads; alerts on aggregates and stop_reason mix. | 48, 122, 209-210 |
+| A/B testing and iterative improvement | Pre-register the metric, guardrails and stopping rule; sticky randomised assignment; check segments; one hypothesis per change with a versioned changelog. | 40, 120, 154-158 |
+| Risks, limitations and failure modes of LLM systems | Disclose error and variability; run a failure-mode review (hallucination, injection, tool misuse, stale knowledge, outages) with owners; enforce scope in code. | 65, 66, 117, 118, 192-194 |
 | Orchestration safeguards: every session ends resolved or escalated | One orchestration layer owns every exit path (end_turn, cap, max_tokens, tool failure/timeout, refusal, exception) and a watchdog catches dead sessions. Never execute a truncated tool_use. | 73-77 |
 | Iterative refinement workflows | Concrete input/output examples; tests first, then specific failures; batch interacting issues, fix independent ones sequentially. | 78-80 |
 | Enforce via settings/hooks vs advise in CLAUDE.md | CLAUDE.md is advisory; deny rules, hooks and managed settings are deterministic; PostToolUse for formatting/tests after every edit. | 81-84 |
@@ -74,6 +85,13 @@ CLAUDE ARCHITECT PROFESSIONAL
 | ★ required · invented · missing · unreadable | nullable · optional · other · unclear | Required fields force fabrication. Make absent-able fields nullable/optional, give enums 'other' + detail and 'unclear', add normalisation rules and varied few-shot examples. Valid JSON is not correct JSON: validate semantics and retry with the error. | Trap: 'don't make things up' on a required field. |
 | ★ forgets · history · resume · changed-files | stateless · resend · server-side · re-analyse | The Messages API keeps no state: resend relevant history, held canonically server-side. After --resume, name the changed files for targeted re-analysis; persist findings and inject them rather than repeating work; fork_session to branch. | Trap: trusting model memory or client-held history. |
 | ★ callers · confused-tools · errors · handoff | Grep · descriptions · isError · package | Grep searches content, Glob matches paths, Read opens files; explore incrementally. Fix confused tools with fuller descriptions first. MCP errors: category, retryable, message, next action. Handoff: customer ID, root cause, actions, amounts, authorisation, next step. | Trap: reading every file, adding a router, or returning 'failed'. |
+| ◆ wrong · retrieved · trace · fluent | trace · stage · one-factor · golden-set | Find the failing stage from the trace (retrieval, context, prompt, tool, truncation, model); change one factor on a fixed eval set; ground, cite and verify against hallucination. | Trap: rebuilding the index or buying a bigger model before locating the stage. |
+| ◆ vague · sponsor · conflict · baseline | quantify · stakeholders · constraints · decision | Turn qualities into measurable targets with a baseline, include every stakeholder group, log data and access limits, and settle conflicts with recorded decisions. | Trap: recording 'fast' or 'accurate' as the requirement, or following the most senior voice. |
+| ◆ team · .mcp.json · managed · hooks | project-scope · env-vars · managed · PR-review | Share tooling through committed project config with ${ENV_VAR} secrets; enforce denials in managed settings; review changes through pull requests. | Trap: wiki instructions, committed secrets or CLAUDE.md as a security control. |
+| ◆ adoption · prompts-sent · delivery · quality | outcomes · baseline · hooks · small-commits | Measure cycle time, review turnaround and defect escape against a baseline; start with frequent verifiable tasks; automate checks with hooks and CI. | Trap: counting prompts, lines or seats as success. |
+| ◆ model · tier · latency · accuracy-gap | golden-set · cheapest-passing · route · revisit | Choose the cheapest tier that passes your golden set inside the latency budget, route hard cases up, spend on capability where error cost dominates. | Trap: defaulting to the largest model or the benchmark leader. |
+| ◆ metrics · open-text · safety · security | task-fit · graders · violations · injection-rate | Match metrics to output type, use calibrated graders for free text, and track safety and security separately from quality and speed. | Trap: one proxy metric such as length, BLEU or exact match on prose. |
+| ◆ shared-credential · low-privilege · 5M/day · trace-ID | per-user-authz · sampled-logs · aggregates · runbook | Enforce per-user authorization server-side, log structured metadata for all traffic with sampled redacted payloads, and keep runbooks that separate failure classes. | Trap: shared admin keys, plaintext full-payload logging, or no logging. |
 | ◆ Vertex · Azure · Bedrock · region | verify · model-IDs · features · adapter | Deployment surface is an architecture decision. Existing cloud governance points to Bedrock, Vertex AI or Azure (Microsoft Foundry), but model IDs, regions, auth and features differ: verify first, isolate differences behind an adapter with per-platform contract tests. | Trap: assume parity with the first-party API, or call it from a VM and ignore platform governance. |
 | ◆ chunks · wrong-clause · rank-7 · RAG | structure · overlap · rerank · recall@k | Chunk along document structure and keep headings/IDs as context; retrieve wide, rerank, pass the best few. Evaluate retrieval (recall@k) separately from generation (faithfulness). | Trap: bigger chunks, lower temperature, or a larger model. |
 | ◆ A/B · 40-sessions · thumbs-up · ship | metric · guardrails · power · segments | Fix the primary metric and guardrails in advance, randomise exposure, run to adequate sample size and check segments before promoting. Build eval sets that are representative, labelled and held out. | Trap: ship on an early positive trend. |
@@ -104,16 +122,16 @@ CLAUDE ARCHITECT PROFESSIONAL
 ## Source coverage
 
 - Question bank: `questionBank_claude_architect_professional.js`
-- Questions in source bank: **153**
-- Consolidated recall cards: **31**
+- Questions in source bank: **210**
+- Consolidated recall cards: **38**
 - Recall cards are representative study aids derived from the supplied question bank, not an official exam blueprint.
 
 ---
 
-This professional practice guide extends the simulator's **Claude Certified Architect – Foundations** guide. The image above intentionally reuses the foundation reference graphic; the professional assessment is a separate, deeper 153-question practice bank.
+This professional practice guide extends the simulator's **Claude Certified Architect – Foundations** guide. The image above intentionally reuses the foundation reference graphic; the professional assessment is a separate, deeper 210-question practice bank.
 
 ## Practice exam format
-- **153 professional-level practice MCQs** in the simulator bank.
+- **210 professional-level practice MCQs** in the simulator bank.
 - Questions emphasize architecture decisions, trade-offs, failure modes, operational controls and scenario-based judgment.
 - This is a preparation resource, not an official Anthropic exam or a claim about live exam item count, scoring, price or blueprint.
 
@@ -198,7 +216,7 @@ every other tool slightly harder to choose correctly.
 
 ---
 
-The original simulator scenarios are retained as questions 1–50. The earlier 150-question set repeated each of those 50 scenarios three times, so the 100 repeats were removed and ids renumbered. The 22 scenario questions from the attached study guide's seven domain sample-question sections have been added as questions 51–72. Multi-select items preserve their multiple correct answers and are rendered as checkbox questions.
+The original simulator scenarios are retained as questions 1–50. The earlier 150-question set repeated each of those 50 scenarios three times, so the 100 repeats were removed and ids renumbered. The generic distractors in questions 1–50 were later replaced with scenario-specific ones. The 22 scenario questions from the attached study guide's seven domain sample-question sections have been added as questions 51–72. Multi-select items preserve their multiple correct answers and are rendered as checkbox questions.
 
 ## Professional exam approach
 - Identify the requirement and the failure mode before selecting a solution.
@@ -217,9 +235,10 @@ Questions 73–112 were added as targeted revision drills (see the Revision prio
 Questions 113–128 are extra scenario questions on topics the earlier bank covered thinly: coordinator state ownership, external scratchpads, LLM-judge bias, deployment surface, circuit breakers, context management for long runs, model version pinning, MCP token passthrough and supply-chain risk, canary releases, PII-safe logging and citations. They are original practice questions, not live exam items.
 
 ## Blueprint-coverage questions
-Questions 129–153 fill gaps against the seven CCAR-P domains (deployment surface on Bedrock, Vertex AI and Azure, RAG chunking and reranking, A/B testing and retrieval-vs-generation evaluation, GDPR and FedRAMP, agent-to-agent vs MCP vs CLI, progressive tool discovery, managed settings and plugin marketplaces, discovery and decision records). The bank is still weighted towards the five foundation-style domains, so treat per-domain counts as a study aid rather than a blueprint match. Original practice questions, not live exam items.
+Questions 129–210 fill gaps against the seven CCAR-P domains (deployment surface on Bedrock, Vertex AI and Azure, RAG chunking and reranking, A/B testing and retrieval-vs-generation evaluation, GDPR and FedRAMP, agent-to-agent vs MCP vs CLI, progressive tool discovery, managed settings and plugin marketplaces, discovery and decision records) and the Professional score-report objectives that scored 0–67%: diagnosing system issues, structured discovery, team tool configuration, AI-assisted developer workflows, model selection, evaluation metrics, operational debugging, authorization gaps, observability at scale, A/B testing and risk analysis (see the Revision priorities table for exact ids). The bank is still weighted towards the five foundation-style domains, so treat per-domain counts as a study aid rather than a blueprint match. Original practice questions, not live exam items.
 
 ## Simulator
+
 
 
 

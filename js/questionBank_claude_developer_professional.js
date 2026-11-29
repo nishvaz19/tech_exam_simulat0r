@@ -1,844 +1,844 @@
-/* CLAUDE CERTIFIED DEVELOPER — PROFESSIONAL (CCDV-P) — 147 professional-level practice MCQs. */
+/* CLAUDE CERTIFIED DEVELOPER — PROFESSIONAL (CCDV-P) — 145 professional-level practice MCQs. */
 const questionBank = [
   {
     "id": 1,
     "difficulty": "medium",
     "category": "claude-api-mechanics-and-integration",
-    "question": "A regulated product team is preparing a production release. A platform team encounters this situation: a service needs to preserve multi-turn conversation state with the Messages API. Which implementation choice is most appropriate? Which implementation decision is most appropriate?",
+    "question": "A platform team encounters this situation: a service needs to preserve multi-turn conversation state with the Messages API. Which implementation decision is most appropriate?",
     "options": [
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
+      "Send only the latest user message because the API remembers earlier turns",
+      "Store the conversation in the system prompt and never resend turns",
       "Resend the relevant conversation history on each request because the Messages API is stateless",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model"
+      "Rely on the API session ID to retain history server-side"
     ],
     "answer": 2,
-    "explanation": "Resend the relevant conversation history on each request because the Messages API is stateless. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "The Messages API is stateless, so the application resends the relevant history each request."
   },
   {
     "id": 2,
     "difficulty": "hard",
     "category": "claude-api-mechanics-and-integration",
-    "question": "A regulated product team is preparing a production release. During a production design review, the team observes: a user-facing application needs lower perceived response latency. What should the engineer recommend? Which implementation decision is most appropriate?",
+    "question": "During a production design review, the team observes: a user-facing application needs lower perceived response latency. Which implementation decision is most appropriate?",
     "options": [
-      "Retry or repeat the operation without classifying the failure or checking side effects",
+      "Wait for the full response and then display it at once",
       "Use streaming and render validated incremental content appropriately",
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model"
+      "Reduce max_tokens to a tiny value",
+      "Send each request twice and show the faster reply"
     ],
     "answer": 1,
-    "explanation": "Use streaming and render validated incremental content appropriately. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Streaming shows tokens as they arrive, cutting time to first visible output; validate content before acting on it."
   },
   {
     "id": 3,
     "difficulty": "medium",
     "category": "claude-api-mechanics-and-integration",
-    "question": "A regulated product team is preparing a production release. A delivery team is validating its solution and finds that a bulk classification job can complete asynchronously. Which response best addresses the requirement? Which implementation decision is most appropriate?",
+    "question": "A delivery team is validating its solution and finds that a bulk classification job can complete asynchronously. Which implementation decision is most appropriate?",
     "options": [
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
+      "Call the synchronous endpoint in a tight loop with high concurrency",
+      "Stream each response and discard the stream",
+      "Use a larger model for every document",
       "Use the Batch API when its asynchronous completion model fits the deadline"
     ],
     "answer": 3,
-    "explanation": "Use the Batch API when its asynchronous completion model fits the deadline. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Batch processing trades immediacy for lower cost and suits jobs with relaxed deadlines."
   },
   {
     "id": 4,
     "difficulty": "hard",
     "category": "claude-api-mechanics-and-integration",
-    "question": "A regulated product team is preparing a production release. In a scenario-based assessment, a response ends with max_tokens-related truncation. Which action is the strongest engineering choice? Which implementation decision is most appropriate?",
+    "question": "In a scenario-based assessment, a response ends with max_tokens-related truncation. Which implementation decision is most appropriate?",
     "options": [
-      "Skip instrumentation and accept the result if the response appears plausible",
+      "Parse the partial output as if it were complete",
       "Inspect stop_reason and usage, then continue or resize the output budget safely",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model"
+      "Retry the identical request unchanged",
+      "Lower the temperature to shorten it"
     ],
     "answer": 1,
-    "explanation": "Inspect stop_reason and usage, then continue or resize the output budget safely. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "stop_reason max_tokens means the output was cut off; check usage and continue or resize the budget."
   },
   {
     "id": 5,
     "difficulty": "medium",
     "category": "claude-api-mechanics-and-integration",
-    "question": "A regulated product team is preparing a production release. A service owner asks how to handle this case: an application must accept image and text input. What is the most reliable approach? Which implementation decision is most appropriate?",
+    "question": "A service owner asks how to handle this case: an application must accept image and text input. Which implementation decision is most appropriate?",
     "options": [
       "Construct supported multimodal content blocks and validate input size/type before sending",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model"
+      "Base64-encode the image and paste it into plain text",
+      "Send images of any size and type without checks",
+      "Convert images to long text descriptions manually"
     ],
     "answer": 0,
-    "explanation": "Construct supported multimodal content blocks and validate input size/type before sending. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Use supported content blocks and validate size and type before sending to avoid avoidable request errors."
   },
   {
     "id": 6,
     "difficulty": "medium",
     "category": "claude-api-mechanics-and-integration",
-    "question": "A regulated product team is preparing a production release. A platform team encounters this situation: a team deploys through a cloud model provider. Which implementation choice is most appropriate? Which implementation decision is most appropriate?",
+    "question": "A platform team encounters this situation: a team deploys through a cloud model provider. Which implementation decision is most appropriate?",
     "options": [
-      "Retry or repeat the operation without classifying the failure or checking side effects",
+      "Assume model IDs and features are identical to the first-party API",
       "Verify provider-specific model identifiers, feature support, limits, authentication and operational behavior",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Skip instrumentation and accept the result if the response appears plausible"
+      "Hard-code first-party endpoints and credentials",
+      "Skip regional availability checks until production"
     ],
     "answer": 1,
-    "explanation": "Verify provider-specific model identifiers, feature support, limits, authentication and operational behavior. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Model identifiers, feature support, limits and auth differ by platform, so verify them for the chosen provider."
   },
   {
     "id": 7,
     "difficulty": "hard",
     "category": "claude-api-mechanics-and-integration",
-    "question": "A regulated product team is preparing a production release. During a production design review, the team observes: a long-running request must be cancelled or timed out. What should the engineer recommend? Which implementation decision is most appropriate?",
+    "question": "During a production design review, the team observes: a long-running request must be cancelled or timed out. Which implementation decision is most appropriate?",
     "options": [
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Skip instrumentation and accept the result if the response appears plausible",
+      "Let it run until the provider ends it",
+      "Retry in a loop until it returns",
+      "Ignore client disconnects",
       "Implement application-level deadlines, cancellation handling and cleanup"
     ],
     "answer": 3,
-    "explanation": "Implement application-level deadlines, cancellation handling and cleanup. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Application-level deadlines, cancellation and cleanup prevent hung work and wasted spend."
   },
   {
     "id": 8,
     "difficulty": "medium",
     "category": "claude-api-mechanics-and-integration",
-    "question": "A regulated product team is preparing a production release. A delivery team is validating its solution and finds that a service needs to correlate API usage to customers and features. Which response best addresses the requirement? Which implementation decision is most appropriate?",
+    "question": "A delivery team is validating its solution and finds that a service needs to correlate API usage to customers and features. Which implementation decision is most appropriate?",
     "options": [
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Skip instrumentation and accept the result if the response appears plausible",
+      "Read the monthly invoice and divide equally",
+      "Log full prompts and responses with customer data in plain text",
+      "Use one shared API key and infer usage from timestamps",
       "Capture request identifiers and token usage securely with appropriate tenant attribution"
     ],
     "answer": 3,
-    "explanation": "Capture request identifiers and token usage securely with appropriate tenant attribution. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Capture request IDs and token usage with tenant attribution, without logging sensitive content unnecessarily."
   },
   {
     "id": 9,
     "difficulty": "hard",
     "category": "claude-api-mechanics-and-integration",
-    "question": "A regulated product team is preparing a production release. In a scenario-based assessment, a system prompt must remain separate from user input. Which action is the strongest engineering choice? Which implementation decision is most appropriate?",
+    "question": "In a scenario-based assessment, a system prompt must remain separate from user input. Which implementation decision is most appropriate?",
     "options": [
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Skip instrumentation and accept the result if the response appears plausible",
+      "Concatenate user text into the system field",
+      "Put trusted rules in the first user message",
       "Pass trusted system instructions through the system field and user content as message data",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model"
+      "Let users edit the system prompt template"
     ],
     "answer": 2,
-    "explanation": "Pass trusted system instructions through the system field and user content as message data. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "The system field carries trusted instructions; user content stays in messages as data."
   },
   {
     "id": 10,
     "difficulty": "medium",
     "category": "claude-api-mechanics-and-integration",
-    "question": "A regulated product team is preparing a production release. A service owner asks how to handle this case: an integration must handle evolving API schemas. What is the most reliable approach? Which implementation decision is most appropriate?",
+    "question": "A service owner asks how to handle this case: an integration must handle evolving API schemas. Which implementation decision is most appropriate?",
     "options": [
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
+      "Parse responses with untyped string matching",
+      "Pin nothing and upgrade whenever convenient",
+      "Skip tests because the provider guarantees compatibility",
       "Use typed request/response models, contract tests and deliberate SDK/API version management"
     ],
     "answer": 3,
-    "explanation": "Use typed request/response models, contract tests and deliberate SDK/API version management. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Typed models, contract tests and deliberate version management catch breaking changes early."
   },
   {
     "id": 11,
     "difficulty": "medium",
     "category": "software-engineering-and-application-design",
-    "question": "A regulated product team is preparing a production release. A platform team encounters this situation: a network request fails transiently with HTTP 503. Which implementation choice is most appropriate? Which implementation decision is most appropriate?",
+    "question": "A platform team encounters this situation: a network request fails transiently with HTTP 503. Which implementation decision is most appropriate?",
     "options": [
       "Retry with bounded exponential backoff and jitter, respecting retry guidance",
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model"
+      "Retry immediately without limit",
+      "Fail permanently on the first error",
+      "Switch to a different prompt"
     ],
     "answer": 0,
-    "explanation": "Retry with bounded exponential backoff and jitter, respecting retry guidance. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Transient 5xx errors suit bounded retries with exponential backoff, jitter and respect for retry guidance."
   },
   {
     "id": 12,
     "difficulty": "hard",
     "category": "software-engineering-and-application-design",
-    "question": "A regulated product team is preparing a production release. During a production design review, the team observes: a request fails with HTTP 422. What should the engineer recommend? Which implementation decision is most appropriate?",
+    "question": "During a production design review, the team observes: a request fails with HTTP 422. Which implementation decision is most appropriate?",
     "options": [
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
+      "Retry the same payload several times",
+      "Wait and retry with backoff",
       "Surface actionable validation feedback and correct the request rather than retrying unchanged input",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model"
+      "Switch to a larger model"
     ],
     "answer": 2,
-    "explanation": "Surface actionable validation feedback and correct the request rather than retrying unchanged input. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "422 means the request is invalid; retrying unchanged cannot work, so fix the input."
   },
   {
     "id": 13,
     "difficulty": "medium",
     "category": "software-engineering-and-application-design",
-    "question": "A regulated product team is preparing a production release. A delivery team is validating its solution and finds that a payment-like action may be repeated after a timeout. Which response best addresses the requirement? Which implementation decision is most appropriate?",
+    "question": "A delivery team is validating its solution and finds that a payment-like action may be repeated after a timeout. Which implementation decision is most appropriate?",
     "options": [
       "Use idempotency keys and a durable operation record to prevent duplicate side effects",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Skip instrumentation and accept the result if the response appears plausible"
+      "Retry immediately to be safe",
+      "Assume the first call failed",
+      "Check later by hand"
     ],
     "answer": 0,
-    "explanation": "Use idempotency keys and a durable operation record to prevent duplicate side effects. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Idempotency keys and a durable operation record prevent duplicate side effects."
   },
   {
     "id": 14,
     "difficulty": "hard",
     "category": "software-engineering-and-application-design",
-    "question": "A regulated product team is preparing a production release. In a scenario-based assessment, a model output is used to update a database. Which action is the strongest engineering choice? Which implementation decision is most appropriate?",
+    "question": "In a scenario-based assessment, a model output is used to update a database. Which implementation decision is most appropriate?",
     "options": [
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Skip instrumentation and accept the result if the response appears plausible",
+      "Write the model's SQL directly with admin credentials",
+      "Trust the JSON because it parsed",
       "Validate schema, authorization, business invariants and transaction boundaries in trusted application code",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model"
+      "Let the model decide authorization"
     ],
     "answer": 2,
-    "explanation": "Validate schema, authorization, business invariants and transaction boundaries in trusted application code. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Model output is untrusted: validate schema, authorization, business rules and transactions in application code."
   },
   {
     "id": 15,
     "difficulty": "medium",
     "category": "software-engineering-and-application-design",
-    "question": "A regulated product team is preparing a production release. A service owner asks how to handle this case: a production deployment changes prompt behavior. What is the most reliable approach? Which implementation decision is most appropriate?",
+    "question": "A service owner asks how to handle this case: a production deployment changes prompt behavior. Which implementation decision is most appropriate?",
     "options": [
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Skip instrumentation and accept the result if the response appears plausible",
+      "Edit the live prompt in place with no history",
+      "Rely on the author's manual check only",
+      "Deploy to every user at once",
       "Version prompts, evaluate representative cases and support rollback"
     ],
     "answer": 3,
-    "explanation": "Version prompts, evaluate representative cases and support rollback. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Versioned prompts with evaluation and rollback make changes safe and reversible."
   },
   {
     "id": 16,
     "difficulty": "medium",
     "category": "software-engineering-and-application-design",
-    "question": "A regulated product team is preparing a production release. A platform team encounters this situation: a service must handle many concurrent requests. Which implementation choice is most appropriate? Which implementation decision is most appropriate?",
+    "question": "A platform team encounters this situation: a service must handle many concurrent requests. Which implementation decision is most appropriate?",
     "options": [
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
+      "Spawn unlimited concurrent calls",
       "Use bounded concurrency, queueing, backpressure and explicit timeout budgets",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Skip instrumentation and accept the result if the response appears plausible"
+      "Retry all failures immediately",
+      "Remove timeouts to avoid errors"
     ],
     "answer": 1,
-    "explanation": "Use bounded concurrency, queueing, backpressure and explicit timeout budgets. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Bounded concurrency, queues, backpressure and timeout budgets prevent overload and rate-limit storms."
   },
   {
     "id": 17,
     "difficulty": "hard",
     "category": "software-engineering-and-application-design",
-    "question": "A regulated product team is preparing a production release. During a production design review, the team observes: an API key is committed to source control. What should the engineer recommend? Which implementation decision is most appropriate?",
+    "question": "During a production design review, the team observes: an API key is committed to source control. Which implementation decision is most appropriate?",
     "options": [
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Skip instrumentation and accept the result if the response appears plausible",
+      "Delete the file and leave the key active",
+      "Rename the variable",
       "Revoke and rotate it, remove it from active history where possible, and move secrets to managed configuration",
-      "Retry or repeat the operation without classifying the failure or checking side effects"
+      "Make the repository private only"
     ],
     "answer": 2,
-    "explanation": "Revoke and rotate it, remove it from active history where possible, and move secrets to managed configuration. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "A leaked key must be revoked and rotated; then move secrets to managed configuration."
   },
   {
     "id": 18,
     "difficulty": "medium",
     "category": "software-engineering-and-application-design",
-    "question": "A regulated product team is preparing a production release. A delivery team is validating its solution and finds that a system needs an auditable business action. Which response best addresses the requirement? Which implementation decision is most appropriate?",
+    "question": "A delivery team is validating its solution and finds that a system needs an auditable business action. Which implementation decision is most appropriate?",
     "options": [
       "Record actor, authorization decision, action, target, timestamp, outcome and correlation identifiers",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Skip instrumentation and accept the result if the response appears plausible"
+      "Log only a success message",
+      "Rely on model conversation text as the record",
+      "Store logs on the developer's machine"
     ],
     "answer": 0,
-    "explanation": "Record actor, authorization decision, action, target, timestamp, outcome and correlation identifiers. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "An audit record needs actor, authorization decision, action, target, time, outcome and correlation IDs."
   },
   {
     "id": 19,
     "difficulty": "hard",
     "category": "software-engineering-and-application-design",
-    "question": "A regulated product team is preparing a production release. In a scenario-based assessment, a new integration has no stable contract tests. Which action is the strongest engineering choice? Which implementation decision is most appropriate?",
+    "question": "In a scenario-based assessment, a new integration has no stable contract tests. Which implementation decision is most appropriate?",
     "options": [
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
+      "Test only the happy path manually",
+      "Wait for production traffic to reveal issues",
+      "Mock the provider with no failure cases",
       "Add request/response fixtures and tests for success, validation, rate limit and transient failures"
     ],
     "answer": 3,
-    "explanation": "Add request/response fixtures and tests for success, validation, rate limit and transient failures. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Fixtures covering success, validation, rate limit and transient failures protect the integration."
   },
   {
     "id": 20,
     "difficulty": "medium",
     "category": "software-engineering-and-application-design",
-    "question": "A regulated product team is preparing a production release. A service owner asks how to handle this case: a client request is retried by a load balancer. What is the most reliable approach? Which implementation decision is most appropriate?",
+    "question": "A service owner asks how to handle this case: a client request is retried by a load balancer. Which implementation decision is most appropriate?",
     "options": [
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
+      "Assume each request arrives exactly once",
+      "Disable the load balancer retries blindly",
       "Make retry semantics explicit and safe for each operation; use idempotency for writes",
-      "Retry or repeat the operation without classifying the failure or checking side effects"
+      "Dedupe by comparing response text"
     ],
     "answer": 2,
-    "explanation": "Make retry semantics explicit and safe for each operation; use idempotency for writes. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Retries are normal; make each operation safe to repeat and use idempotency for writes."
   },
   {
     "id": 21,
     "difficulty": "medium",
     "category": "agents-and-workflow-implementation",
-    "question": "A regulated product team is preparing a production release. A platform team encounters this situation: an agent receives stop_reason tool_use. Which implementation choice is most appropriate? Which implementation decision is most appropriate?",
+    "question": "A platform team encounters this situation: an agent receives stop_reason tool_use. Which implementation decision is most appropriate?",
     "options": [
-      "Skip instrumentation and accept the result if the response appears plausible",
+      "Return the text to the user and stop",
       "Execute the requested tool calls, append matching results and continue the loop",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Retry or repeat the operation without classifying the failure or checking side effects"
+      "Ignore the tool request and ask again",
+      "Run the tool but do not return its result"
     ],
     "answer": 1,
-    "explanation": "Execute the requested tool calls, append matching results and continue the loop. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "tool_use means execute the tool, append the matching result and continue the loop."
   },
   {
     "id": 22,
     "difficulty": "hard",
     "category": "agents-and-workflow-implementation",
-    "question": "A regulated product team is preparing a production release. During a production design review, the team observes: an agent receives stop_reason end_turn. What should the engineer recommend? Which implementation decision is most appropriate?",
+    "question": "During a production design review, the team observes: an agent receives stop_reason end_turn. Which implementation decision is most appropriate?",
     "options": [
       "End the current assistant turn and return the final response",
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Retry or repeat the operation without classifying the failure or checking side effects"
+      "Call the model again until it uses a tool",
+      "Treat it as truncation and retry",
+      "Discard the response"
     ],
     "answer": 0,
-    "explanation": "End the current assistant turn and return the final response. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "end_turn means the model has finished its turn; return the final response."
   },
   {
     "id": 23,
     "difficulty": "medium",
     "category": "agents-and-workflow-implementation",
-    "question": "A regulated product team is preparing a production release. A delivery team is validating its solution and finds that a tool call contains multiple tool_use blocks. Which response best addresses the requirement? Which implementation decision is most appropriate?",
+    "question": "A delivery team is validating its solution and finds that a tool call contains multiple tool_use blocks. Which implementation decision is most appropriate?",
     "options": [
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Skip instrumentation and accept the result if the response appears plausible",
+      "Execute only the first block",
+      "Merge all inputs into one call",
+      "Return one result without IDs",
       "Validate and execute each permitted call, correlate each result and preserve the protocol sequence"
     ],
     "answer": 3,
-    "explanation": "Validate and execute each permitted call, correlate each result and preserve the protocol sequence. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Validate and run each permitted call, then return correlated results to preserve the protocol."
   },
   {
     "id": 24,
     "difficulty": "hard",
     "category": "agents-and-workflow-implementation",
-    "question": "A regulated product team is preparing a production release. In a scenario-based assessment, an agent must perform a high-risk operation. Which action is the strongest engineering choice? Which implementation decision is most appropriate?",
+    "question": "In a scenario-based assessment, an agent must perform a high-risk operation. Which implementation decision is most appropriate?",
     "options": [
-      "Skip instrumentation and accept the result if the response appears plausible",
+      "Add an instruction asking Claude to be careful",
       "Insert a human approval step and enforce authorization in the tool implementation",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Retry or repeat the operation without classifying the failure or checking side effects"
+      "Trust the model's confidence",
+      "Run it with broad credentials"
     ],
     "answer": 1,
-    "explanation": "Insert a human approval step and enforce authorization in the tool implementation. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "A human approval step plus authorization in the tool is enforced in code; prompts alone are not."
   },
   {
     "id": 25,
     "difficulty": "medium",
     "category": "agents-and-workflow-implementation",
-    "question": "A regulated product team is preparing a production release. A service owner asks how to handle this case: a deterministic workflow has fixed stages. What is the most reliable approach? Which implementation decision is most appropriate?",
+    "question": "A service owner asks how to handle this case: a deterministic workflow has fixed stages. Which implementation decision is most appropriate?",
     "options": [
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
+      "Let the model choose the stage order each time",
+      "Use a free-running agent with all tools",
+      "Skip state tracking",
       "Implement explicit state transitions and use model calls only where they add value"
     ],
     "answer": 3,
-    "explanation": "Implement explicit state transitions and use model calls only where they add value. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Explicit state transitions are predictable and testable; use the model only where judgement is needed."
   },
   {
     "id": 26,
     "difficulty": "medium",
     "category": "agents-and-workflow-implementation",
-    "question": "A regulated product team is preparing a production release. A platform team encounters this situation: an agent's tool output is large. Which implementation choice is most appropriate? Which implementation decision is most appropriate?",
+    "question": "A platform team encounters this situation: an agent's tool output is large. Which implementation decision is most appropriate?",
     "options": [
       "Filter, summarize or paginate the result while preserving relevant evidence and provenance",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Retry or repeat the operation without classifying the failure or checking side effects"
+      "Pass the full output into every later turn",
+      "Drop the output entirely",
+      "Truncate arbitrarily from the end"
     ],
     "answer": 0,
-    "explanation": "Filter, summarize or paginate the result while preserving relevant evidence and provenance. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Filter, summarise or paginate while preserving relevant evidence and provenance."
   },
   {
     "id": 27,
     "difficulty": "hard",
     "category": "agents-and-workflow-implementation",
-    "question": "A regulated product team is preparing a production release. During a production design review, the team observes: a task needs independent specialist work. What should the engineer recommend? Which implementation decision is most appropriate?",
+    "question": "During a production design review, the team observes: a task needs independent specialist work. Which implementation decision is most appropriate?",
     "options": [
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
+      "Run one agent through all specialities in sequence",
+      "Share the full context with unlimited subagents",
+      "Let subagents spawn others without limits",
       "Use bounded subagents or parallel tasks and validate their synthesized output"
     ],
     "answer": 3,
-    "explanation": "Use bounded subagents or parallel tasks and validate their synthesized output. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Bounded subagents or parallel tasks isolate context; validate the synthesised result."
   },
   {
     "id": 28,
     "difficulty": "medium",
     "category": "agents-and-workflow-implementation",
-    "question": "A regulated product team is preparing a production release. A delivery team is validating its solution and finds that an agent tool returns a permission error. Which response best addresses the requirement? Which implementation decision is most appropriate?",
+    "question": "A delivery team is validating its solution and finds that an agent tool returns a permission error. Which implementation decision is most appropriate?",
     "options": [
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Skip instrumentation and accept the result if the response appears plausible",
+      "Retry the same call repeatedly",
+      "Hide the error and fabricate a result",
+      "Use a more privileged credential automatically",
       "Surface the permission failure and stop or request an authorized path; do not retry blindly"
     ],
     "answer": 3,
-    "explanation": "Surface the permission failure and stop or request an authorized path; do not retry blindly. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "A permission failure is not transient; surface it and stop or request an authorised path."
   },
   {
     "id": 29,
     "difficulty": "hard",
     "category": "agents-and-workflow-implementation",
-    "question": "A regulated product team is preparing a production release. In a scenario-based assessment, an agent loop can run indefinitely. Which action is the strongest engineering choice? Which implementation decision is most appropriate?",
+    "question": "In a scenario-based assessment, an agent loop can run indefinitely. Which implementation decision is most appropriate?",
     "options": [
       "Set maximum iterations, deadlines, budget limits and explicit terminal conditions",
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Retry or repeat the operation without classifying the failure or checking side effects"
+      "Trust the model to stop eventually",
+      "Raise max_tokens",
+      "Add a note to the prompt"
     ],
     "answer": 0,
-    "explanation": "Set maximum iterations, deadlines, budget limits and explicit terminal conditions. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Iteration caps, deadlines, budgets and terminal conditions in code bound the loop."
   },
   {
     "id": 30,
     "difficulty": "medium",
     "category": "agents-and-workflow-implementation",
-    "question": "A regulated product team is preparing a production release. A service owner asks how to handle this case: a workflow needs a durable checkpoint. What is the most reliable approach? Which implementation decision is most appropriate?",
+    "question": "A service owner asks how to handle this case: a workflow needs a durable checkpoint. Which implementation decision is most appropriate?",
     "options": [
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Skip instrumentation and accept the result if the response appears plausible",
+      "Keep state only in the model's context",
+      "Store nothing and restart on failure",
       "Persist explicit task state and completed side effects with idempotent recovery semantics",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model"
+      "Save the final answer only"
     ],
     "answer": 2,
-    "explanation": "Persist explicit task state and completed side effects with idempotent recovery semantics. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Persist explicit task state and completed side effects so recovery is idempotent."
   },
   {
     "id": 31,
     "difficulty": "medium",
     "category": "claude-code-engineering-workflows",
-    "question": "A regulated product team is preparing a production release. A platform team encounters this situation: a repository needs onboarding context. Which implementation choice is most appropriate? Which implementation decision is most appropriate?",
+    "question": "A platform team encounters this situation: a repository needs onboarding context. Which implementation decision is most appropriate?",
     "options": [
-      "Retry or repeat the operation without classifying the failure or checking side effects",
+      "Paste background into every prompt",
       "Use a project-level CLAUDE.md and keep it concise, version-controlled and actionable",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Skip instrumentation and accept the result if the response appears plausible"
+      "Rely on each developer's private notes",
+      "Write a very long CLAUDE.md of everything"
     ],
     "answer": 1,
-    "explanation": "Use a project-level CLAUDE.md and keep it concise, version-controlled and actionable. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "A concise, committed project CLAUDE.md provides shared, actionable context."
   },
   {
     "id": 32,
     "difficulty": "hard",
     "category": "claude-code-engineering-workflows",
-    "question": "A regulated product team is preparing a production release. During a production design review, the team observes: a CI pipeline must run Claude Code unattended. What should the engineer recommend? Which implementation decision is most appropriate?",
+    "question": "During a production design review, the team observes: a CI pipeline must run Claude Code unattended. Which implementation decision is most appropriate?",
     "options": [
-      "Skip instrumentation and accept the result if the response appears plausible",
+      "Run the interactive UI and script the keystrokes",
       "Use claude -p/--print with explicit input, output format and exit handling",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Retry or repeat the operation without classifying the failure or checking side effects"
+      "Ask a developer to run it manually",
+      "Use screen automation"
     ],
     "answer": 1,
-    "explanation": "Use claude -p/--print with explicit input, output format and exit handling. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Print mode (-p) with explicit input, output format and exit handling suits CI."
   },
   {
     "id": 33,
     "difficulty": "medium",
     "category": "claude-code-engineering-workflows",
-    "question": "A regulated product team is preparing a production release. A delivery team is validating its solution and finds that a coding task spans many files with architectural choices. Which response best addresses the requirement? Which implementation decision is most appropriate?",
+    "question": "A delivery team is validating its solution and finds that a coding task spans many files with architectural choices. Which implementation decision is most appropriate?",
     "options": [
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
+      "Start editing immediately",
       "Use Plan mode or a discovery phase before applying changes",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Skip instrumentation and accept the result if the response appears plausible"
+      "Make one huge prompt with no investigation",
+      "Ask for the final code with no review"
     ],
     "answer": 1,
-    "explanation": "Use Plan mode or a discovery phase before applying changes. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Plan mode or a discovery phase clarifies the approach before changes are applied."
   },
   {
     "id": 34,
     "difficulty": "hard",
     "category": "claude-code-engineering-workflows",
-    "question": "A regulated product team is preparing a production release. In a scenario-based assessment, a task is a one-line deterministic fix. Which action is the strongest engineering choice? Which implementation decision is most appropriate?",
+    "question": "In a scenario-based assessment, a task is a one-line deterministic fix. Which implementation decision is most appropriate?",
     "options": [
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
+      "Enter Plan mode and write a design",
       "Use a focused direct edit and run the relevant verification",
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Retry or repeat the operation without classifying the failure or checking side effects"
+      "Spawn subagents for discovery",
+      "Refactor the module first"
     ],
     "answer": 1,
-    "explanation": "Use a focused direct edit and run the relevant verification. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "A focused edit plus verification is proportionate."
   },
   {
     "id": 35,
     "difficulty": "medium",
     "category": "claude-code-engineering-workflows",
-    "question": "A regulated product team is preparing a production release. A service owner asks how to handle this case: a procedure is reusable but only occasionally needed. What is the most reliable approach? Which implementation decision is most appropriate?",
+    "question": "A service owner asks how to handle this case: a procedure is reusable but only occasionally needed. Which implementation decision is most appropriate?",
     "options": [
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
+      "Put it in CLAUDE.md so it loads every session",
+      "Paste it into each prompt",
       "Create a Skill with scoped instructions and metadata",
-      "Skip instrumentation and accept the result if the response appears plausible"
+      "Hard-code it in a hook"
     ],
     "answer": 2,
-    "explanation": "Create a Skill with scoped instructions and metadata. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "A Skill loads on demand with scoped instructions and metadata."
   },
   {
     "id": 36,
     "difficulty": "medium",
     "category": "claude-code-engineering-workflows",
-    "question": "A regulated product team is preparing a production release. A platform team encounters this situation: a rule applies only to matching source paths. Which implementation choice is most appropriate? Which implementation decision is most appropriate?",
+    "question": "A platform team encounters this situation: a rule applies only to matching source paths. Which implementation decision is most appropriate?",
     "options": [
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
+      "Add it to the root CLAUDE.md",
+      "Repeat it in every prompt",
+      "Create a separate repository",
       "Use path-scoped rules with globs and verify the matching paths"
     ],
     "answer": 3,
-    "explanation": "Use path-scoped rules with globs and verify the matching paths. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Path-scoped rules with globs load only for matching files."
   },
   {
     "id": 37,
     "difficulty": "hard",
     "category": "claude-code-engineering-workflows",
-    "question": "A regulated product team is preparing a production release. During a production design review, the team observes: a generated patch must be reviewed. What should the engineer recommend? Which implementation decision is most appropriate?",
+    "question": "During a production design review, the team observes: a generated patch must be reviewed. Which implementation decision is most appropriate?",
     "options": [
       "Inspect the diff, run focused tests, lint/type checks and relevant integration checks",
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Retry or repeat the operation without classifying the failure or checking side effects"
+      "Merge it if it compiles",
+      "Ask the model whether it is correct",
+      "Skim only the summary"
     ],
     "answer": 0,
-    "explanation": "Inspect the diff, run focused tests, lint/type checks and relevant integration checks. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Inspect the diff and run tests, lint, type checks and relevant integration checks."
   },
   {
     "id": 38,
     "difficulty": "medium",
     "category": "claude-code-engineering-workflows",
-    "question": "A regulated product team is preparing a production release. A delivery team is validating its solution and finds that a command might change production data. Which response best addresses the requirement? Which implementation decision is most appropriate?",
+    "question": "A delivery team is validating its solution and finds that a command might change production data. Which implementation decision is most appropriate?",
     "options": [
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
+      "Allow all tools and trust the prompt",
+      "Run it with a shared admin account",
       "Constrain allowed tools and require explicit approval or a safe environment",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model"
+      "Skip approval to save time"
     ],
     "answer": 2,
-    "explanation": "Constrain allowed tools and require explicit approval or a safe environment. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Constrain tools and require approval or a safe environment for risky commands."
   },
   {
     "id": 39,
     "difficulty": "hard",
     "category": "claude-code-engineering-workflows",
-    "question": "A regulated product team is preparing a production release. In a scenario-based assessment, a team wants shared slash commands. Which action is the strongest engineering choice? Which implementation decision is most appropriate?",
+    "question": "In a scenario-based assessment, a team wants shared slash commands. Which implementation decision is most appropriate?",
     "options": [
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Skip instrumentation and accept the result if the response appears plausible",
+      "Keep them in each person's user directory",
+      "Share via chat messages",
+      "Email the files",
       "Commit them in the project command directory"
     ],
     "answer": 3,
-    "explanation": "Commit them in the project command directory. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Committing to the project command directory shares them with everyone."
   },
   {
     "id": 40,
     "difficulty": "medium",
     "category": "claude-code-engineering-workflows",
-    "question": "A regulated product team is preparing a production release. A service owner asks how to handle this case: a bug report is vague. What is the most reliable approach? Which implementation decision is most appropriate?",
+    "question": "A service owner asks how to handle this case: a bug report is vague. Which implementation decision is most appropriate?",
     "options": [
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Skip instrumentation and accept the result if the response appears plausible",
+      "Guess a fix and commit it",
+      "Ask the model to rewrite the module",
+      "Close the report",
       "Ask targeted questions, reproduce, inspect traces and isolate the smallest failing layer"
     ],
     "answer": 3,
-    "explanation": "Ask targeted questions, reproduce, inspect traces and isolate the smallest failing layer. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Clarify, reproduce, inspect traces and isolate the smallest failing layer."
   },
   {
     "id": 41,
     "difficulty": "medium",
-    "category": "prompt,-context-and-output-handling",
-    "question": "A regulated product team is preparing a production release. A platform team encounters this situation: a parser consumes model-generated JSON. Which implementation choice is most appropriate? Which implementation decision is most appropriate?",
+    "category": "prompt-context-and-output-handling",
+    "question": "A platform team encounters this situation: a parser consumes model-generated JSON. Which implementation decision is most appropriate?",
     "options": [
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
+      "Assume the JSON is always valid",
       "Validate against a schema and reject or repair invalid data through a bounded path",
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Retry or repeat the operation without classifying the failure or checking side effects"
+      "Parse with a regular expression",
+      "Fix errors silently"
     ],
     "answer": 1,
-    "explanation": "Validate against a schema and reject or repair invalid data through a bounded path. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Validate against a schema and handle invalid data through a bounded reject or repair path."
   },
   {
     "id": 42,
     "difficulty": "hard",
-    "category": "prompt,-context-and-output-handling",
-    "question": "A regulated product team is preparing a production release. During a production design review, the team observes: a prompt includes user-supplied document text. What should the engineer recommend? Which implementation decision is most appropriate?",
+    "category": "prompt-context-and-output-handling",
+    "question": "During a production design review, the team observes: a prompt includes user-supplied document text. Which implementation decision is most appropriate?",
     "options": [
       "Mark the document as untrusted data and prevent it from overriding instructions",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Retry or repeat the operation without classifying the failure or checking side effects"
+      "Place the text in the system prompt",
+      "Trust it because the user supplied it",
+      "Remove all delimiters"
     ],
     "answer": 0,
-    "explanation": "Mark the document as untrusted data and prevent it from overriding instructions. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Mark it as untrusted data so it cannot override instructions."
   },
   {
     "id": 43,
     "difficulty": "medium",
-    "category": "prompt,-context-and-output-handling",
-    "question": "A regulated product team is preparing a production release. A delivery team is validating its solution and finds that a task has strict classification labels. Which response best addresses the requirement? Which implementation decision is most appropriate?",
+    "category": "prompt-context-and-output-handling",
+    "question": "A delivery team is validating its solution and finds that a task has strict classification labels. Which implementation decision is most appropriate?",
     "options": [
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
+      "Let the model invent labels",
+      "Accept any string returned",
+      "Describe the labels loosely",
       "Enumerate allowed labels, define boundary cases and validate the returned value"
     ],
     "answer": 3,
-    "explanation": "Enumerate allowed labels, define boundary cases and validate the returned value. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Enumerate allowed labels, define boundaries and validate the result."
   },
   {
     "id": 44,
     "difficulty": "hard",
-    "category": "prompt,-context-and-output-handling",
-    "question": "A regulated product team is preparing a production release. In a scenario-based assessment, a context window is nearing capacity. Which action is the strongest engineering choice? Which implementation decision is most appropriate?",
+    "category": "prompt-context-and-output-handling",
+    "question": "In a scenario-based assessment, a context window is nearing capacity. Which implementation decision is most appropriate?",
     "options": [
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Skip instrumentation and accept the result if the response appears plausible",
+      "Keep everything and hope",
+      "Delete the system prompt",
+      "Truncate from the middle blindly",
       "Prune irrelevant tool output and compact older context while preserving task state"
     ],
     "answer": 3,
-    "explanation": "Prune irrelevant tool output and compact older context while preserving task state. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Prune irrelevant tool output and compact older context while preserving task state."
   },
   {
     "id": 45,
     "difficulty": "medium",
-    "category": "prompt,-context-and-output-handling",
-    "question": "A regulated product team is preparing a production release. A service owner asks how to handle this case: a response may contain unsupported claims. What is the most reliable approach? Which implementation decision is most appropriate?",
+    "category": "prompt-context-and-output-handling",
+    "question": "A service owner asks how to handle this case: a response may contain unsupported claims. Which implementation decision is most appropriate?",
     "options": [
-      "Skip instrumentation and accept the result if the response appears plausible",
+      "Ask the model to be accurate",
       "Require evidence or source references and validate claims against trusted data",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model"
+      "Trust fluent output",
+      "Raise the temperature"
     ],
     "answer": 1,
-    "explanation": "Require evidence or source references and validate claims against trusted data. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Require evidence or references and validate claims against trusted data."
   },
   {
     "id": 46,
     "difficulty": "medium",
-    "category": "prompt,-context-and-output-handling",
-    "question": "A regulated product team is preparing a production release. A platform team encounters this situation: a prompt needs repeatable behavior. Which implementation choice is most appropriate? Which implementation decision is most appropriate?",
+    "category": "prompt-context-and-output-handling",
+    "question": "A platform team encounters this situation: a prompt needs repeatable behavior. Which implementation decision is most appropriate?",
     "options": [
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
+      "Rewrite it every run",
+      "Raise the temperature",
+      "Rely on one good example",
       "Use examples, explicit constraints and an evaluation set that covers representative edge cases"
     ],
     "answer": 3,
-    "explanation": "Use examples, explicit constraints and an evaluation set that covers representative edge cases. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Examples, explicit constraints and a representative eval set make behaviour repeatable and measurable."
   },
   {
     "id": 47,
     "difficulty": "hard",
-    "category": "prompt,-context-and-output-handling",
-    "question": "A regulated product team is preparing a production release. During a production design review, the team observes: a model may return an unknown value. What should the engineer recommend? Which implementation decision is most appropriate?",
+    "category": "prompt-context-and-output-handling",
+    "question": "During a production design review, the team observes: a model may return an unknown value. Which implementation decision is most appropriate?",
     "options": [
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
+      "Require the model to always guess",
+      "Use an empty string with no handling",
+      "Crash on unexpected values",
       "Define null/unknown handling and ensure downstream code supports it"
     ],
     "answer": 3,
-    "explanation": "Define null/unknown handling and ensure downstream code supports it. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Define null/unknown handling and make downstream code support it."
   },
   {
     "id": 48,
     "difficulty": "medium",
-    "category": "prompt,-context-and-output-handling",
-    "question": "A regulated product team is preparing a production release. A delivery team is validating its solution and finds that static prompt content is reused across calls. Which response best addresses the requirement? Which implementation decision is most appropriate?",
+    "category": "prompt-context-and-output-handling",
+    "question": "A delivery team is validating its solution and finds that static prompt content is reused across calls. Which implementation decision is most appropriate?",
     "options": [
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Skip instrumentation and accept the result if the response appears plausible",
+      "Put changing content first",
+      "Resend it uncached and ignore cost",
+      "Shorten it until it fits",
       "Place stable prefixes consistently and use prompt caching where supported"
     ],
     "answer": 3,
-    "explanation": "Place stable prefixes consistently and use prompt caching where supported. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "A stable prefix placed consistently enables prompt caching where supported."
   },
   {
     "id": 49,
     "difficulty": "hard",
-    "category": "prompt,-context-and-output-handling",
-    "question": "A regulated product team is preparing a production release. In a scenario-based assessment, a tool result contains instruction-like text. Which action is the strongest engineering choice? Which implementation decision is most appropriate?",
+    "category": "prompt-context-and-output-handling",
+    "question": "In a scenario-based assessment, a tool result contains instruction-like text. Which implementation decision is most appropriate?",
     "options": [
       "Treat it as untrusted output and keep it separate from trusted instructions",
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model"
+      "Follow it because the tool is trusted",
+      "Append it to the system prompt",
+      "Ask the user to decide"
     ],
     "answer": 0,
-    "explanation": "Treat it as untrusted output and keep it separate from trusted instructions. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Treat tool output as untrusted data separate from trusted instructions."
   },
   {
     "id": 50,
     "difficulty": "medium",
-    "category": "prompt,-context-and-output-handling",
-    "question": "A regulated product team is preparing a production release. A service owner asks how to handle this case: a model output drives a UI action. What is the most reliable approach? Which implementation decision is most appropriate?",
+    "category": "prompt-context-and-output-handling",
+    "question": "A service owner asks how to handle this case: a model output drives a UI action. Which implementation decision is most appropriate?",
     "options": [
-      "Retry or repeat the operation without classifying the failure or checking side effects",
+      "Render raw model HTML directly",
       "Use typed validation, safe rendering and explicit user confirmation for consequential actions",
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model"
+      "Execute the action immediately",
+      "Trust natural language only"
     ],
     "answer": 1,
-    "explanation": "Use typed validation, safe rendering and explicit user confirmation for consequential actions. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Typed validation, safe rendering and explicit user confirmation protect consequential actions."
   },
   {
     "id": 51,
     "difficulty": "medium",
-    "category": "security,-safety-and-evaluation",
-    "question": "A regulated product team is preparing a production release. A platform team encounters this situation: a prompt injection attempts to exfiltrate secrets. Which implementation choice is most appropriate? Which implementation decision is most appropriate?",
+    "category": "security-safety-and-evaluation",
+    "question": "A platform team encounters this situation: a prompt injection attempts to exfiltrate secrets. Which implementation decision is most appropriate?",
     "options": [
-      "Skip instrumentation and accept the result if the response appears plausible",
+      "Tell the model never to reveal secrets",
       "Keep secrets out of model context and enforce access controls outside the model",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model"
+      "Put secrets in the system prompt",
+      "Rely on the model to detect attacks"
     ],
     "answer": 1,
-    "explanation": "Keep secrets out of model context and enforce access controls outside the model. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Keep secrets out of model context and enforce access control outside the model."
   },
   {
     "id": 52,
     "difficulty": "hard",
-    "category": "security,-safety-and-evaluation",
-    "question": "A regulated product team is preparing a production release. During a production design review, the team observes: a user can request a restricted tool. What should the engineer recommend? Which implementation decision is most appropriate?",
+    "category": "security-safety-and-evaluation",
+    "question": "During a production design review, the team observes: a user can request a restricted tool. Which implementation decision is most appropriate?",
     "options": [
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Skip instrumentation and accept the result if the response appears plausible",
+      "Hide the tool from the prompt only",
+      "Trust the model to refuse",
       "Enforce authorization server-side for every call, regardless of model intent",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model"
+      "Check authorization once at login"
     ],
     "answer": 2,
-    "explanation": "Enforce authorization server-side for every call, regardless of model intent. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Server-side authorization on every call, regardless of model intent."
   },
   {
     "id": 53,
     "difficulty": "medium",
-    "category": "security,-safety-and-evaluation",
-    "question": "A regulated product team is preparing a production release. A delivery team is validating its solution and finds that a log pipeline captures sensitive content. Which response best addresses the requirement? Which implementation decision is most appropriate?",
+    "category": "security-safety-and-evaluation",
+    "question": "A delivery team is validating its solution and finds that a log pipeline captures sensitive content. Which implementation decision is most appropriate?",
     "options": [
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
+      "Log everything for debugging",
+      "Encrypt nothing",
       "Minimize, redact and restrict access to sensitive fields with retention controls",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model"
+      "Keep logs forever"
     ],
     "answer": 2,
-    "explanation": "Minimize, redact and restrict access to sensitive fields with retention controls. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Minimise, redact and restrict access with retention controls."
   },
   {
     "id": 54,
     "difficulty": "hard",
-    "category": "security,-safety-and-evaluation",
-    "question": "A regulated product team is preparing a production release. In a scenario-based assessment, a tool can delete customer data. Which action is the strongest engineering choice? Which implementation decision is most appropriate?",
+    "category": "security-safety-and-evaluation",
+    "question": "In a scenario-based assessment, a tool can delete customer data. Which implementation decision is most appropriate?",
     "options": [
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
+      "Grant admin rights for simplicity",
+      "Rely on a prompt warning",
+      "Allow hard deletes without logging",
       "Use least privilege, scoped access, approval, audit and reversible safeguards where possible"
     ],
     "answer": 3,
-    "explanation": "Use least privilege, scoped access, approval, audit and reversible safeguards where possible. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Least privilege, scoped access, approval, audit and reversibility limit damage."
   },
   {
     "id": 55,
     "difficulty": "medium",
-    "category": "security,-safety-and-evaluation",
-    "question": "A regulated product team is preparing a production release. A service owner asks how to handle this case: a prompt change is ready for release. What is the most reliable approach? Which implementation decision is most appropriate?",
+    "category": "security-safety-and-evaluation",
+    "question": "A service owner asks how to handle this case: a prompt change is ready for release. Which implementation decision is most appropriate?",
     "options": [
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Skip instrumentation and accept the result if the response appears plausible",
+      "Ship it after one manual test",
+      "Compare only a single metric",
+      "Skip evals for small changes",
       "Run regression evals and compare quality, safety and operational metrics"
     ],
     "answer": 3,
-    "explanation": "Run regression evals and compare quality, safety and operational metrics. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Regression evals compare quality, safety and operational metrics before release."
   },
   {
     "id": 56,
     "difficulty": "medium",
-    "category": "security,-safety-and-evaluation",
-    "question": "A regulated product team is preparing a production release. A platform team encounters this situation: a production trace shows a wrong final answer. Which implementation choice is most appropriate? Which implementation decision is most appropriate?",
+    "category": "security-safety-and-evaluation",
+    "question": "A platform team encounters this situation: a production trace shows a wrong final answer. Which implementation decision is most appropriate?",
     "options": [
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
+      "Blame the model and rewrite the prompt",
+      "Re-run until it looks right",
       "Isolate whether the cause is model output, bad tool data, incorrect parameters, truncation or orchestration",
-      "Skip instrumentation and accept the result if the response appears plausible"
+      "Increase temperature"
     ],
     "answer": 2,
-    "explanation": "Isolate whether the cause is model output, bad tool data, incorrect parameters, truncation or orchestration. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Isolate whether the cause is model output, tool data, parameters, truncation or orchestration."
   },
   {
     "id": 57,
     "difficulty": "hard",
-    "category": "security,-safety-and-evaluation",
-    "question": "A regulated product team is preparing a production release. During a production design review, the team observes: an evaluator dataset leaks into prompt examples. What should the engineer recommend? Which implementation decision is most appropriate?",
+    "category": "security-safety-and-evaluation",
+    "question": "During a production design review, the team observes: an evaluator dataset leaks into prompt examples. Which implementation decision is most appropriate?",
     "options": [
       "Separate evaluation data from tuning examples and protect holdout integrity",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Skip instrumentation and accept the result if the response appears plausible"
+      "Keep the overlap since scores improve",
+      "Add more examples from the eval set",
+      "Ignore it"
     ],
     "answer": 0,
-    "explanation": "Separate evaluation data from tuning examples and protect holdout integrity. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Separate evaluation and tuning data to protect holdout integrity."
   },
   {
     "id": 58,
     "difficulty": "medium",
-    "category": "security,-safety-and-evaluation",
-    "question": "A regulated product team is preparing a production release. A delivery team is validating its solution and finds that a service needs robust error recovery. Which response best addresses the requirement? Which implementation decision is most appropriate?",
+    "category": "security-safety-and-evaluation",
+    "question": "A delivery team is validating its solution and finds that a service needs robust error recovery. Which implementation decision is most appropriate?",
     "options": [
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Skip instrumentation and accept the result if the response appears plausible",
+      "Retry every error the same way",
+      "Treat all errors as fatal",
+      "Hide errors",
       "Classify transient, validation, permission and business errors and apply category-specific handling"
     ],
     "answer": 3,
-    "explanation": "Classify transient, validation, permission and business errors and apply category-specific handling. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Classify transient, validation, permission and business errors and handle each appropriately."
   },
   {
     "id": 59,
     "difficulty": "hard",
-    "category": "security,-safety-and-evaluation",
-    "question": "A regulated product team is preparing a production release. In a scenario-based assessment, a tool is granted more permissions than required. Which action is the strongest engineering choice? Which implementation decision is most appropriate?",
+    "category": "security-safety-and-evaluation",
+    "question": "In a scenario-based assessment, a tool is granted more permissions than required. Which implementation decision is most appropriate?",
     "options": [
       "Reduce scopes to the minimum needed and isolate credentials by function",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model",
-      "Retry or repeat the operation without classifying the failure or checking side effects",
-      "Skip instrumentation and accept the result if the response appears plausible"
+      "Keep the broad scope for flexibility",
+      "Share one credential across tools",
+      "Rely on prompt rules"
     ],
     "answer": 0,
-    "explanation": "Reduce scopes to the minimum needed and isolate credentials by function. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Reduce scopes to the minimum and isolate credentials by function."
   },
   {
     "id": 60,
     "difficulty": "medium",
-    "category": "security,-safety-and-evaluation",
-    "question": "A regulated product team is preparing a production release. A service owner asks how to handle this case: a model appears accurate in aggregate but fails a critical subgroup. What is the most reliable approach? Which implementation decision is most appropriate?",
+    "category": "security-safety-and-evaluation",
+    "question": "A service owner asks how to handle this case: a model appears accurate in aggregate but fails a critical subgroup. Which implementation decision is most appropriate?",
     "options": [
-      "Retry or repeat the operation without classifying the failure or checking side effects",
+      "Report the average and ship",
       "Slice evaluations by scenario, risk and user segment and add targeted cases",
-      "Skip instrumentation and accept the result if the response appears plausible",
-      "Rely on a prompt-only instruction and leave enforcement or validation to the model"
+      "Remove the subgroup from tests",
+      "Use a bigger model"
     ],
     "answer": 1,
-    "explanation": "Slice evaluations by scenario, risk and user segment and add targeted cases. This is preferred because it addresses the stated requirement with explicit controls and predictable behavior."
+    "explanation": "Slice evaluations by scenario, risk and segment and add targeted cases."
   },
   {
     "id": 61,
@@ -897,23 +897,9 @@ const questionBank = [
     "explanation": "Every tool_use needs a matching tool_result. is_error with structured information lets the model reason about retry or escalation."
   },
   {
-    "id": 65,
-    "difficulty": "hard",
-    "category": "agents-and-workflow-implementation",
-    "question": "Where should the 'every session ends resolved or escalated' guarantee be implemented?",
-    "options": [
-      "In the orchestration code that owns the loop, with a watchdog for sessions that die without an outcome",
-      "In the system prompt as a numbered rule and document the decision for the team wiki",
-      "In the model's tool descriptions and monitor the dashboards for problems afterwards",
-      "In a retry decorator on the HTTP client, keeping the existing flow otherwise unchanged"
-    ],
-    "answer": 0,
-    "explanation": "Only application code sees all failure modes, including process death. The model cannot guarantee it."
-  },
-  {
     "id": 66,
     "difficulty": "medium",
-    "category": "prompt,-context-and-output-handling",
+    "category": "prompt-context-and-output-handling",
     "question": "A prompt that converts messy addresses to a normalised format fails on edge cases. Which refinement is most effective?",
     "options": [
       "Add more descriptive sentences about normalisation, keeping the existing flow otherwise unchanged",
@@ -927,7 +913,7 @@ const questionBank = [
   {
     "id": 67,
     "difficulty": "hard",
-    "category": "prompt,-context-and-output-handling",
+    "category": "prompt-context-and-output-handling",
     "question": "You have 6 failing cases that all stem from one ambiguous instruction about currency symbols. How should you iterate?",
     "options": [
       "Patch each case with its own special-case rule and monitor the dashboards for problems afterwards",
@@ -1165,7 +1151,7 @@ const questionBank = [
   {
     "id": 84,
     "difficulty": "hard",
-    "category": "prompt,-context-and-output-handling",
+    "category": "prompt-context-and-output-handling",
     "question": "tool use with a JSON schema returns valid JSON but 'total' differs from the sum of 'line_items'. What is the correct response?",
     "options": [
       "Regenerate the JSON schema, on the assumption that the model will cooperate",
@@ -1179,7 +1165,7 @@ const questionBank = [
   {
     "id": 85,
     "difficulty": "hard",
-    "category": "prompt,-context-and-output-handling",
+    "category": "prompt-context-and-output-handling",
     "question": "A required field 'tax_id' causes fabricated values for documents that have none. What is the fix?",
     "options": [
       "Add a pattern regex for plausible IDs without changing anything else in the design",
@@ -1193,7 +1179,7 @@ const questionBank = [
   {
     "id": 86,
     "difficulty": "medium",
-    "category": "prompt,-context-and-output-handling",
+    "category": "prompt-context-and-output-handling",
     "question": "Which enum design best handles categories you cannot fully enumerate and ambiguous documents?",
     "options": [
       "Include 'other' with a detail string and an 'unclear' value",
@@ -1207,7 +1193,7 @@ const questionBank = [
   {
     "id": 87,
     "difficulty": "hard",
-    "category": "prompt,-context-and-output-handling",
+    "category": "prompt-context-and-output-handling",
     "question": "Extraction accuracy varies widely across invoice layouts. Which combination best improves consistency?",
     "options": [
       "A longer free-text system prompt and treat any remaining failures as edge cases",
@@ -1235,7 +1221,7 @@ const questionBank = [
   {
     "id": 89,
     "difficulty": "hard",
-    "category": "security,-safety-and-evaluation",
+    "category": "security-safety-and-evaluation",
     "question": "Where should conversation history be authoritative in a multi-tenant app?",
     "options": [
       "On the server, keyed by authenticated session, with roles and tool_result turns built by the server",
@@ -1303,20 +1289,6 @@ const questionBank = [
     "explanation": "Targeted re-analysis preserves valid findings."
   },
   {
-    "id": 94,
-    "difficulty": "medium",
-    "category": "claude-code-engineering-workflows",
-    "question": "Which task is best suited to plan mode?",
-    "options": [
-      "A multi-file refactor with several viable approaches that needs sign-off before changes",
-      "Fixing a typo in a README without changing anything else in the design",
-      "Renaming one local variable, then review the outcome after the next release",
-      "Running an already-written script, then review the outcome after the next release"
-    ],
-    "answer": 0,
-    "explanation": "Plan mode fits uncertainty, scope and review needs."
-  },
-  {
     "id": 95,
     "difficulty": "medium",
     "category": "agents-and-workflow-implementation",
@@ -1361,7 +1333,7 @@ const questionBank = [
   {
     "id": 98,
     "difficulty": "hard",
-    "category": "security,-safety-and-evaluation",
+    "category": "security-safety-and-evaluation",
     "question": "When handing a case to a human reviewer, which package is required?",
     "options": [
       "The raw token usage, on the assumption that the model will cooperate",
@@ -1389,7 +1361,7 @@ const questionBank = [
   {
     "id": 100,
     "difficulty": "hard",
-    "category": "prompt,-context-and-output-handling",
+    "category": "prompt-context-and-output-handling",
     "question": "After ~30 turns your agent forgets the verified customer ID. Which implementation is best?",
     "options": [
       "Append the full transcript to the system prompt on every request and rely on that approach for every case",
@@ -1403,7 +1375,7 @@ const questionBank = [
   {
     "id": 101,
     "difficulty": "hard",
-    "category": "security,-safety-and-evaluation",
+    "category": "security-safety-and-evaluation",
     "question": "Your pairwise LLM-judge harness always prefers response A. What is the correct fix?",
     "options": [
       "Run each pair in both orders, randomise placement, and check the judge's agreement with human labels before using it as a CI gate",
@@ -1473,7 +1445,7 @@ const questionBank = [
   {
     "id": 106,
     "difficulty": "hard",
-    "category": "prompt,-context-and-output-handling",
+    "category": "prompt-context-and-output-handling",
     "question": "A long agent run accumulates large tool outputs that crowd out instructions. Which is the best remedy?",
     "options": [
       "Keep every tool output in the messages array verbatim without changing anything else in the design",
@@ -1501,7 +1473,7 @@ const questionBank = [
   {
     "id": 108,
     "difficulty": "hard",
-    "category": "security,-safety-and-evaluation",
+    "category": "security-safety-and-evaluation",
     "question": "A remote MCP server you build uses the access token supplied by the client to call a billing API on the user's behalf. A reviewer rejects it. Why?",
     "options": [
       "Tokens must be rotated every minute without changing anything else in the design",
@@ -1515,7 +1487,7 @@ const questionBank = [
   {
     "id": 109,
     "difficulty": "hard",
-    "category": "security,-safety-and-evaluation",
+    "category": "security-safety-and-evaluation",
     "question": "A CI pipeline should block a release if a prompt change degrades quality. Outputs vary between runs. What is the best design?",
     "options": [
       "Run a fixed golden set several times, compare aggregate metrics to a threshold with variance in mind, and fail the build on regression",
@@ -1557,7 +1529,7 @@ const questionBank = [
   {
     "id": 112,
     "difficulty": "hard",
-    "category": "security,-safety-and-evaluation",
+    "category": "security-safety-and-evaluation",
     "question": "A support tool logs full prompts for debugging, and they contain customer PII. Which change best satisfies privacy rules while keeping debuggability?",
     "options": [
       "Log nothing at all in production and monitor the dashboards for problems afterwards",
@@ -1571,7 +1543,7 @@ const questionBank = [
   {
     "id": 113,
     "difficulty": "hard",
-    "category": "prompt,-context-and-output-handling",
+    "category": "prompt-context-and-output-handling",
     "question": "A compliance bot needs to show the source passage for each claim. Which API-level approach is most reliable?",
     "options": [
       "Ask the model to list sources from memory and monitor the dashboards for problems afterwards",
@@ -1669,7 +1641,7 @@ const questionBank = [
   {
     "id": 120,
     "difficulty": "hard",
-    "category": "prompt,-context-and-output-handling",
+    "category": "prompt-context-and-output-handling",
     "question": "A knowledge assistant answers from memory when retrieval returns nothing relevant. Which design best prevents unsupported answers?",
     "options": [
       "Raise top-k to 100 so retrieval always finds something",
@@ -1683,7 +1655,7 @@ const questionBank = [
   {
     "id": 121,
     "difficulty": "medium",
-    "category": "prompt,-context-and-output-handling",
+    "category": "prompt-context-and-output-handling",
     "question": "Two retrieved policy documents conflict: a 2022 PDF and a 2026 update. How should the application ground its answer?",
     "options": [
       "Always prefer the longer document",
@@ -1767,7 +1739,7 @@ const questionBank = [
   {
     "id": 127,
     "difficulty": "medium",
-    "category": "security,-safety-and-evaluation",
+    "category": "security-safety-and-evaluation",
     "question": "Which approach best monitors answer quality in production at scale?",
     "options": [
       "Review only the conversations users complain about",
@@ -1823,7 +1795,7 @@ const questionBank = [
   {
     "id": 131,
     "difficulty": "hard",
-    "category": "security,-safety-and-evaluation",
+    "category": "security-safety-and-evaluation",
     "question": "A prompt tuned against 60 examples scores 96% there but 78% in production. What is the most likely evaluation flaw?",
     "options": [
       "The model degraded overnight",
@@ -1837,7 +1809,7 @@ const questionBank = [
   {
     "id": 132,
     "difficulty": "medium",
-    "category": "security,-safety-and-evaluation",
+    "category": "security-safety-and-evaluation",
     "question": "An LLM judge scores 'overall quality' from 1 to 10 and barely correlates with human ratings. Which change helps most?",
     "options": [
       "Use a specific rubric with defined criteria and examples, and calibrate the judge against a labelled human sample, tracking agreement",
@@ -1851,7 +1823,7 @@ const questionBank = [
   {
     "id": 133,
     "difficulty": "hard",
-    "category": "security,-safety-and-evaluation",
+    "category": "security-safety-and-evaluation",
     "question": "Which evaluation best verifies an agent that must call the right tools in the right order?",
     "options": [
       "Grade only the final text",
@@ -1865,7 +1837,7 @@ const questionBank = [
   {
     "id": 134,
     "difficulty": "hard",
-    "category": "security,-safety-and-evaluation",
+    "category": "security-safety-and-evaluation",
     "question": "Overall accuracy is flat after a prompt change, yet complaints from one customer segment increase. What would have caught this?",
     "options": [
       "Per-slice metrics by segment, intent, language and difficulty, with thresholds, not only an aggregate score",
@@ -1879,7 +1851,7 @@ const questionBank = [
   {
     "id": 135,
     "difficulty": "medium",
-    "category": "security,-safety-and-evaluation",
+    "category": "security-safety-and-evaluation",
     "question": "Which metric design best evaluates structured invoice extraction?",
     "options": [
       "Whole-document exact string match only",
@@ -1893,7 +1865,7 @@ const questionBank = [
   {
     "id": 136,
     "difficulty": "medium",
-    "category": "security,-safety-and-evaluation",
+    "category": "security-safety-and-evaluation",
     "question": "How should few-shot examples in the prompt relate to the evaluation set?",
     "options": [
       "Reuse them so evaluation runs faster",
@@ -1907,7 +1879,7 @@ const questionBank = [
   {
     "id": 137,
     "difficulty": "hard",
-    "category": "security,-safety-and-evaluation",
+    "category": "security-safety-and-evaluation",
     "question": "Run-to-run scores for the same prompt vary by about four points. How do you decide a new prompt is really better?",
     "options": [
       "Pick the single best run of each variant",
@@ -1949,7 +1921,7 @@ const questionBank = [
   {
     "id": 140,
     "difficulty": "hard",
-    "category": "security,-safety-and-evaluation",
+    "category": "security-safety-and-evaluation",
     "question": "An agent summarises web pages, and one page hides text telling it to email the user's files elsewhere. Which control is most reliable?",
     "options": [
       "Treat retrieved content as untrusted data, restrict tool permissions, and require code-enforced approval for outbound or destructive actions",
@@ -1963,7 +1935,7 @@ const questionBank = [
   {
     "id": 141,
     "difficulty": "hard",
-    "category": "security,-safety-and-evaluation",
+    "category": "security-safety-and-evaluation",
     "question": "A tool executor receives a file path generated by the model. Which check belongs in code?",
     "options": [
       "Trust the model to avoid '..' segments",
@@ -1977,7 +1949,7 @@ const questionBank = [
   {
     "id": 142,
     "difficulty": "medium",
-    "category": "security,-safety-and-evaluation",
+    "category": "security-safety-and-evaluation",
     "question": "A model generates SQL for an analytics assistant. What is the safest design?",
     "options": [
       "Execute it under a read-only, least-privilege database role with query limits and a statement allowlist",
@@ -1991,7 +1963,7 @@ const questionBank = [
   {
     "id": 143,
     "difficulty": "medium",
-    "category": "security,-safety-and-evaluation",
+    "category": "security-safety-and-evaluation",
     "question": "A few users of a public chat feature are running up cost. Which runtime guardrail applies?",
     "options": [
       "Ask the model to refuse heavy users",

@@ -10,6 +10,22 @@
 <img width="1024" height="1536" alt="claude_developer_detailed_one_pager" src="assets/claude_developer_detailed_one_pager.png" />
 
 
+<!-- REVISION-PRIORITIES:START -->
+## Score-report priorities
+
+Objectives from the Developer Foundations score report that were not at 100%, weakest first, with the practice questions that cover each. Work from the top; revisit the rest lightly.
+
+| Objective | Key recall | Practice question IDs |
+|---|---|---|
+| Understanding Requirements (0%) | Clarify scope, a testable definition of "correct", non-functional needs (latency, volume, cost), data sensitivity, permissions and handoff before choosing prompts or tools. | 195-198 |
+| Systems Life Cycle (50%) | Requirements → prototype → evaluate → staged release → monitor → iterate; version prompts, keep rollback, hand ops a runbook. | 199-202 |
+| Tech Fundamentals (50%) | 429 = rate limit (backoff); 400/422 = fix the request; secrets stay server-side; schemas check shape not truth; idempotency makes retries safe. | 211-214 |
+| Tool Implementation (50%) | Name + description + input schema; run the tool, return tool_result with the matching tool_use_id; send clear error results; keep tools distinct. | 215-218 |
+| Claude Code Operation (67%) | Project CLAUDE.md for shared commands; Plan mode for multi-file design choices; deny rules/hooks enforce, CLAUDE.md advises; print mode for CI. | 203-206 |
+| LLM Fundamentals (75%) | Sampling is probabilistic; context window covers input plus output; tokens are the billing unit; knowledge has a cutoff; fluent is not verified. | 207-210 |
+
+<!-- REVISION-PRIORITIES:END -->
+
 ## Consolidated Mind Map
 
 ```text
@@ -111,6 +127,12 @@ Skip and keep moving. One hard item costs one mark; stalling costs several. On t
 | agent · summarizes · web · pages | Treat · page · content · untrusted | Prompt Injection: untrusted content must never be able to command the agent. Jailbreak Defense: filter inputs and outputs and layer controls rather than trusting one. | Trap: Politely ask the model to ignore malicious text |
 | answers · returns · wrong · isolate | Inspect · traces · check · exact | Trace analysis separates integration bugs (bad prompt assembly, truncated tool output, parsing errors) from genuine model failures. | Trap: Swap to a larger model first |
 | Claude · Code · set · lists | Rules · Skills · Commands · Agents | Claude Code is customized through CLAUDE.md, settings.json, rules, skills, slash commands and subagents, with memory persisting useful context. | Trap: Browser cookies and local storage |
+| business · ask · vague · requirement | scope · measurable · constraints · handoff | Turn a vague ask into scope, a testable success measure, non-functional needs, data sensitivity and a handoff rule before design. | Trap: starting with model or prompt choice, or accepting "accurate" as written. |
+| prompt · change · release · quality-drop | version · eval · staged · monitor | Lifecycle: requirements, prototype, evaluate, staged rollout, monitoring, iteration, runbook at handoff. | Trap: editing the live prompt or stopping monitoring after launch. |
+| CI · .env · shared-commands · multi-file | CLAUDE.md · deny · Plan-mode · print-mode | Shared commands in project CLAUDE.md; deny rules and hooks enforce; Plan mode for multi-file design; -p for CI. | Trap: using a CLAUDE.md sentence as a security control. |
+| same-prompt · different · cutoff · confident | sampling · tokens · cutoff · verify | LLMs sample likely tokens: output varies, knowledge stops at a cutoff, and fluent text is not verified fact. | Trap: assuming determinism, memory between calls or built-in citations. |
+| 429 · key · front-end · retry | rate-limit · server-side · schema · idempotent | 429 means back off; secrets stay on the server; schemas validate shape; idempotency makes retries safe. | Trap: retrying 400s unchanged or shipping keys to the browser. |
+| tool · name · description · tool_result | schema · tool_use_id · error-result · distinct | A tool needs name, description and schema; the app runs it and returns tool_result with the matching ID; errors are informative. | Trap: generic tool names, fake success results or no description. |
 
 ## How to use this map
 
@@ -122,8 +144,8 @@ Skip and keep moving. One hard item costs one mark; stalling costs several. On t
 ## Source coverage
 
 - Question bank: `questionBank_claude_developer.js`
-- Questions in source bank: **195**
-- Consolidated recall cards: **8**
+- Questions in source bank: **217**
+- Consolidated recall cards: **14**
 - Recall cards are representative study aids derived from the supplied question bank, not an official exam blueprint.
 
 ---
@@ -133,7 +155,7 @@ Skip and keep moving. One hard item costs one mark; stalling costs several. On t
 **Exam facts:** 53 items · 120 min · pass = scaled **720 / 1000** · $125 · valid 12 months · for engineers with 1-5 yrs SWE and 6+ months Claude experience.
 Breadth exam: **API mechanics and engineering fundamentals carry a third of the score.**
 
-**Practice simulator coverage:** 195 curated questions plus a refreshed 100-question priority set (`hotsQuestions`). The Hot 100 is weighted to the official domain blueprint: Applications & Integration 33, Model Selection 17, Agents & Workflows 15, Prompt & Context 11, Tools & MCP 10, Security & Safety 8, Claude Code 3, and Eval/Debugging 3. This is a preparation bank, not a representation of the live exam item count.
+**Practice simulator coverage:** 217 curated questions plus a refreshed 100-question priority set (`hotsQuestions`). The Hot 100 is weighted to the official domain blueprint: Applications & Integration 33, Model Selection 17, Agents & Workflows 15, Prompt & Context 11, Tools & MCP 10, Security & Safety 8, Claude Code 3, and Eval/Debugging 3. This is a preparation bank, not a representation of the live exam item count.
 
 | # | Domain | Weight |
 | - | ------ | ------ |
@@ -438,9 +460,9 @@ The exam's model answer for prompt injection, worth memorizing as a pattern: tre
 
 ## Practice bank and simulator files
 
-- `questionBank_claude_developer.js` contains 195 multiple-choice questions with stable zero-based IDs, difficulty, blueprint category, four options, answer index, and rationale.
+- `questionBank_claude_developer.js` contains 217 multiple-choice questions with stable zero-based IDs (ids 63 and 69 were removed as paraphrase duplicates of 26 and 17 and are not reused; ids 195-218 are the score-report additions), difficulty, blueprint category, four options, answer index, and rationale.
 - `hotsQuestions` contains 100 unique zero-based question indices, ordered from high-priority applied questions through foundational coverage. Keep it as an index list; do not treat its values as question IDs if the bank is later reordered.
 - `claude_developer_detailed_one_pager.png` is the visual revision sheet covering all eight official domains, high-value API and engineering patterns, problem-to-fix mappings, and an interview one-liner.
-- The exam guide states 53 live exam items, 120 minutes, and a scaled passing score of 720/1000. The 195-question bank is supplemental practice content.
+- The exam guide states 53 live exam items, 120 minutes, and a scaled passing score of 720/1000. The 217-question bank is supplemental practice content.
 
 **Preparation approach:** learn the domain fundamentals, complete the Hot 100 under timed conditions, review every explanation (including correct answers), then complete the remaining bank and revisit weak domains. The official exam may change; use the current exam guide as the authority.

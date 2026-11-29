@@ -79,28 +79,28 @@
   {
     "bank": "js/questionBank_claude_architect.js",
     "pdf": "claude_architect_answers.pdf",
-    "questions": 322,
+    "questions": 319,
     "duplicate_ids": [],
     "invalid_questions": []
   },
   {
     "bank": "js/questionBank_claude_architect_professional.js",
     "pdf": "claude_architect_professional_answers.pdf",
-    "questions": 153,
+    "questions": 210,
     "duplicate_ids": [],
     "invalid_questions": []
   },
   {
     "bank": "js/questionBank_claude_developer.js",
     "pdf": "claude_developer_answers.pdf",
-    "questions": 195,
+    "questions": 217,
     "duplicate_ids": [],
     "invalid_questions": []
   },
   {
     "bank": "js/questionBank_claude_developer_professional.js",
     "pdf": "claude_developer_professional_answers.pdf",
-    "questions": 147,
+    "questions": 145,
     "duplicate_ids": [],
     "invalid_questions": []
   },
