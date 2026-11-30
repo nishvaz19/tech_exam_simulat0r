@@ -9,6 +9,13 @@
 ![Claude Certified Architect Foundation reference one-pager](../assets/claude_architect_detailed_one_pager.png)
 <img width="1024" height="1536" alt="Claude Certified Architect Foundation reference one-pager" src="../assets/claude_architect_detailed_one_pager.png" />
 
+## Claude LLM Models
+- Haiku: Fastest and lightest; best for quick summaries, extraction, classification, and high-volume tasks.
+- Sonnet: Balanced everyday workhorse for coding, writing, analysis, and multi-step tasks.
+- Opus: Built for complex reasoning, deep research, multi-domain problems, and heavy coding or architectural work.
+- Fable (and Mythos): Top-tier frontier models designed for ambitious, long-running, or highly complex open-ended workflows.
+
+You can also adjust the effort setting (such as low, medium, high, or max) to control how much thinking time and tokens a model spends before answering.
 
 <!-- REVISION-PRIORITIES:START -->
 ## Revision priorities
