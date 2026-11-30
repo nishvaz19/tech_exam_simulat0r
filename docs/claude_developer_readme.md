@@ -22,7 +22,7 @@ Objectives from the Developer Foundations score report that were not at 100%, we
 | Tech Fundamentals (50%) | 429 = rate limit (backoff); 400/422 = fix the request; secrets stay server-side; schemas check shape not truth; idempotency makes retries safe. | 211-214 |
 | Tool Implementation (50%) | Name + description + input schema; run the tool, return tool_result with the matching tool_use_id; send clear error results; keep tools distinct. | 215-218 |
 | Claude Code Operation (67%) | Project CLAUDE.md for shared commands; Plan mode for multi-file design choices; deny rules/hooks enforce, CLAUDE.md advises; print mode for CI. | 203-206 |
-| LLM Fundamentals (75%) | Sampling is probabilistic; context window covers input plus output; tokens are the billing unit; knowledge has a cutoff; fluent is not verified. | 207-210 |
+| LLM Fundamentals (75%) | Sampling is probabilistic; context window covers input plus output; tokens are the billing unit; knowledge has a cutoff; fluent is not verified. | 208-210 |
 
 <!-- REVISION-PRIORITIES:END -->
 
@@ -144,7 +144,7 @@ Skip and keep moving. One hard item costs one mark; stalling costs several. On t
 ## Source coverage
 
 - Question bank: `questionBank_claude_developer.js`
-- Questions in source bank: **217**
+- Questions in source bank: **215**
 - Consolidated recall cards: **14**
 - Recall cards are representative study aids derived from the supplied question bank, not an official exam blueprint.
 
@@ -155,7 +155,7 @@ Skip and keep moving. One hard item costs one mark; stalling costs several. On t
 **Exam facts:** 53 items · 120 min · pass = scaled **720 / 1000** · $125 · valid 12 months · for engineers with 1-5 yrs SWE and 6+ months Claude experience.
 Breadth exam: **API mechanics and engineering fundamentals carry a third of the score.**
 
-**Practice simulator coverage:** 217 curated questions plus a refreshed 100-question priority set (`hotsQuestions`). The Hot 100 is weighted to the official domain blueprint: Applications & Integration 33, Model Selection 17, Agents & Workflows 15, Prompt & Context 11, Tools & MCP 10, Security & Safety 8, Claude Code 3, and Eval/Debugging 3. This is a preparation bank, not a representation of the live exam item count.
+**Practice simulator coverage:** 215 curated questions plus a refreshed 100-question priority set (`hotsQuestions`). The Hot 100 is weighted to the official domain blueprint: Applications & Integration 33, Model Selection 17, Agents & Workflows 15, Prompt & Context 11, Tools & MCP 10, Security & Safety 8, Claude Code 3, and Eval/Debugging 3. This is a preparation bank, not a representation of the live exam item count.
 
 | # | Domain | Weight |
 | - | ------ | ------ |
@@ -460,9 +460,9 @@ The exam's model answer for prompt injection, worth memorizing as a pattern: tre
 
 ## Practice bank and simulator files
 
-- `questionBank_claude_developer.js` contains 217 multiple-choice questions with stable zero-based IDs (ids 63 and 69 were removed as paraphrase duplicates of 26 and 17 and are not reused; ids 195-218 are the score-report additions), difficulty, blueprint category, four options, answer index, and rationale.
+- `questionBank_claude_developer.js` contains 215 multiple-choice questions with stable zero-based IDs (ids 63, 69, 176 and 207 were removed as paraphrase duplicates of 26, 17, 86 and 56 and are not reused; ids 195-218 are the score-report additions), difficulty, blueprint category, four options, answer index, and rationale.
 - `hotsQuestions` contains 100 unique zero-based question indices, ordered from high-priority applied questions through foundational coverage. Keep it as an index list; do not treat its values as question IDs if the bank is later reordered.
 - `claude_developer_detailed_one_pager.png` is the visual revision sheet covering all eight official domains, high-value API and engineering patterns, problem-to-fix mappings, and an interview one-liner.
-- The exam guide states 53 live exam items, 120 minutes, and a scaled passing score of 720/1000. The 217-question bank is supplemental practice content.
+- The exam guide states 53 live exam items, 120 minutes, and a scaled passing score of 720/1000. The 215-question bank is supplemental practice content.
 
 **Preparation approach:** learn the domain fundamentals, complete the Hot 100 under timed conditions, review every explanation (including correct answers), then complete the remaining bank and revisit weak domains. The official exam may change; use the current exam guide as the authority.

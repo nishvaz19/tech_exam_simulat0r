@@ -522,20 +522,6 @@ const questionBank = [
     "explanation": "Too many tools degrade selection reliability, and out-of-specialization tools get misused. Scope tools by role."
   },
   {
-    "id": 37,
-    "difficulty": "medium",
-    "category": "tool-design-mcp",
-    "question": "The synthesis agent needs quick fact checks (85% of cases) but sends everything through the coordinator, adding latency. What is the best improvement?",
-    "options": [
-      "Give it a scoped verify_fact tool for simple lookups while complex verification still routes through the coordinator",
-      "Pre-cache extra context around every source",
-      "Give it all web search tools",
-      "Batch all verifications to the end of its pass"
-    ],
-    "answer": 0,
-    "explanation": "A scoped cross-role tool covers the common case under least privilege while preserving coordination for complex cases."
-  },
-  {
     "id": 38,
     "difficulty": "medium",
     "category": "tool-design-mcp",
@@ -2132,20 +2118,6 @@ const questionBank = [
     "explanation": "Task Tool: spawning a subagent requires the Task tool, and the coordinator's allowedTools must list it. Without it no delegation is possible."
   },
   {
-    "id": 152,
-    "difficulty": "hard",
-    "category": "agentic-architecture",
-    "question": "A coordinator needs to research three independent subtopics and wants the lowest latency. How should it invoke the subagents?",
-    "options": [
-      "Emit three Task calls in a single response so they run concurrently",
-      "Merge the three subtopics into one long subagent prompt",
-      "Emit one Task call per turn across three turns",
-      "Spawn one subagent and have it spawn the rest"
-    ],
-    "answer": 0,
-    "explanation": "Parallel Subagents: multiple Task tool calls emitted in one coordinator response run in parallel, rather than being serialized across separate turns."
-  },
-  {
     "id": 153,
     "difficulty": "medium",
     "category": "agentic-architecture",
@@ -2300,20 +2272,6 @@ const questionBank = [
     "explanation": "Scoped Tools: too many tools degrade selection reliability, and tools outside an agent's specialization get misused. Restrict each subagent to role-relevant tools."
   },
   {
-    "id": 164,
-    "difficulty": "hard",
-    "category": "tool-design-mcp",
-    "question": "85% of the synthesis agent's verification needs are simple fact checks, and routing each through the coordinator adds latency. What is the best change?",
-    "options": [
-      "Batch all verifications to the end of its pass",
-      "Give it a scoped verify_fact tool for simple lookups and keep complex verification routed through the coordinator",
-      "Give it every web search tool",
-      "Pre-cache extra context around every source"
-    ],
-    "answer": 1,
-    "explanation": "verify_fact: a narrow cross-role tool covers the common case under least privilege while preserving coordination for the 15% that need deeper investigation."
-  },
-  {
     "id": 165,
     "difficulty": "medium",
     "category": "tool-design-mcp",
@@ -2396,20 +2354,6 @@ const questionBank = [
     ],
     "answer": 0,
     "explanation": "Explore Subagent: delegating discovery to it preserves main-conversation context during multi-phase tasks by returning only summaries."
-  },
-  {
-    "id": 171,
-    "difficulty": "easy",
-    "category": "claude-code",
-    "question": "A CI step runs claude \"Analyze this PR\" and hangs. What is the documented fix?",
-    "options": [
-      "Set CLAUDE_HEADLESS=true",
-      "Run it non-interactively with the -p / --print flag",
-      "Redirect stdin from /dev/null only",
-      "Add a --batch flag"
-    ],
-    "answer": 1,
-    "explanation": "-p / --print: processes the prompt, prints to stdout and exits without waiting for interactive input, which is what automated pipelines require."
   },
   {
     "id": 172,
@@ -2620,20 +2564,6 @@ const questionBank = [
     ],
     "answer": 3,
     "explanation": "Escalation Criteria: human request, policy exception or gap, and inability to progress. Self-Reported Confidence and sentiment are poor proxies for case complexity."
-  },
-  {
-    "id": 187,
-    "difficulty": "hard",
-    "category": "context-reliability",
-    "question": "A subagent's web search times out. What should it send the coordinator?",
-    "options": [
-      "\"search unavailable\"",
-      "Structured error context: failure type, attempted query, partial results and possible alternatives",
-      "Nothing, so the workflow continues quietly",
-      "An empty result marked successful"
-    ],
-    "answer": 1,
-    "explanation": "Error Propagation: structured context enables intelligent coordinator recovery. Generic statuses hide information; swallowing errors or aborting the whole workflow are both anti-patterns."
   },
   {
     "id": 188,
@@ -4468,12 +4398,334 @@ const questionBank = [
     ],
     "answer": 3,
     "explanation": "Environment expansion keeps secrets out of version control while sharing the configuration."
+  },
+  {
+    "id": 322,
+    "difficulty": "hard",
+    "category": "agentic-architecture",
+    "question": "In 12% of cases a support agent skips get_customer and calls lookup_order using only the stated name, sometimes misidentifying accounts and issuing wrong refunds. Which change most effectively fixes this?",
+    "options": [
+      "Strengthen the system prompt to say customer verification is mandatory before any order operation",
+      "Add few-shot examples that always show get_customer being called first, even when order details are volunteered",
+      "Add a routing classifier that enables only the subset of tools suited to each request type",
+      "Add a programmatic prerequisite that blocks lookup_order and process_refund until get_customer has returned a verified customer ID"
+    ],
+    "answer": 3,
+    "explanation": "A required tool order on critical business logic needs deterministic enforcement. Prompt wording and examples are probabilistic, and a router limits availability rather than ordering."
+  },
+  {
+    "id": 323,
+    "difficulty": "medium",
+    "category": "tool-design-mcp",
+    "question": "An agent often calls get_customer when users ask about an order such as 'check my order #12345'. The tools are described only as 'Retrieves customer information' and 'Retrieves order details' and take similar identifiers. What is the best first step?",
+    "options": [
+      "Add five to eight few-shot examples to the system prompt showing order queries routed to lookup_order",
+      "Expand each description with the input formats handled, example queries, edge cases and boundaries versus the similar tool",
+      "Add a routing layer that pre-selects the tool from keywords and identifier patterns before each turn",
+      "Merge both into one lookup_entity tool that works out internally which backend to query"
+    ],
+    "answer": 1,
+    "explanation": "Descriptions are the main signal for tool selection, so improving them is the low-effort, high-leverage fix. Examples add tokens, routers bypass the model, and merging is more work than a first step warrants."
+  },
+  {
+    "id": 324,
+    "difficulty": "hard",
+    "category": "context-reliability",
+    "question": "A support agent reaches 55% first-contact resolution against an 80% target. It escalates straightforward damage replacements with photos but tries to handle policy exceptions alone. What most effectively improves escalation calibration?",
+    "options": [
+      "Add explicit escalation criteria to the system prompt with few-shot examples of when to escalate and when to resolve",
+      "Have the agent report a 1-10 confidence score and route to a human below a threshold",
+      "Train a separate classifier on historical tickets to predict which requests need escalation",
+      "Detect customer frustration with sentiment analysis and escalate above a negative threshold"
+    ],
+    "answer": 0,
+    "explanation": "The root cause is unclear decision boundaries. Self-reported confidence is poorly calibrated and sentiment does not track case complexity, while a trained classifier is heavy before prompt fixes are tried."
+  },
+  {
+    "id": 325,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "You must restructure a monolith into microservices, touching dozens of files and deciding service boundaries and module dependencies. Which approach fits?",
+    "options": [
+      "Start with direct execution and let incremental changes reveal the service boundaries",
+      "Use direct execution with upfront instructions that specify exactly how each service is structured",
+      "Enter plan mode to explore the codebase, map dependencies and design the approach before making changes",
+      "Begin in direct execution and switch to plan mode only if unexpected complexity appears"
+    ],
+    "answer": 2,
+    "explanation": "Large-scale, multi-file work with several valid designs is what plan mode is for. The complexity is already known, so waiting for it to appear risks costly rework."
+  },
+  {
+    "id": 326,
+    "difficulty": "hard",
+    "category": "agentic-architecture",
+    "question": "A research system on 'impact of AI on creative industries' runs with every subagent succeeding, yet reports cover only visual arts. The coordinator's logs show subtasks limited to digital art, graphic design and photography. What is the most likely root cause?",
+    "options": [
+      "The synthesis agent has no instructions for spotting coverage gaps in what it receives",
+      "The coordinator's task decomposition is too narrow, so the assigned subtasks never cover music, writing and film",
+      "The web search agent's queries are too narrow and need broader creative-industry terms",
+      "The document analysis agent applies relevance criteria that filter out non-visual sources"
+    ],
+    "answer": 1,
+    "explanation": "The logs show the gap originated in what the coordinator assigned. The subagents did their assigned work correctly, so downstream agents are not the cause."
+  },
+  {
+    "id": 327,
+    "difficulty": "hard",
+    "category": "context-reliability",
+    "question": "A web search subagent times out while researching a topic. Which error propagation approach best lets the coordinator recover intelligently?",
+    "options": [
+      "Return structured error context with the failure type, the attempted query, any partial results and possible alternatives",
+      "Retry with backoff inside the subagent and return a generic 'search unavailable' status only after retries are exhausted",
+      "Catch the timeout and return an empty result set marked as successful",
+      "Propagate the exception to a top-level handler that ends the whole research workflow"
+    ],
+    "answer": 0,
+    "explanation": "Structured context supports retry, alternatives or partial results. A generic status hides detail, an empty success masks the failure, and aborting the workflow is unnecessary."
+  },
+  {
+    "id": 328,
+    "difficulty": "hard",
+    "category": "tool-design-mcp",
+    "question": "A synthesis agent needs to verify claims, and today each check goes back through the coordinator to the web search agent, adding 2-3 round trips and 40% latency. 85% of checks are simple facts and 15% need deeper research. What is the best fix?",
+    "options": [
+      "Have synthesis batch all verification needs and return them to the coordinator at the end of its pass",
+      "Give the synthesis agent every web search tool so it can verify anything directly",
+      "Give the synthesis agent a scoped verify_fact tool for simple lookups and keep complex verification routed through the coordinator",
+      "Have the search agent cache extra context around each source in case synthesis needs it"
+    ],
+    "answer": 2,
+    "explanation": "A narrow tool serves the common case under least privilege while complex cases keep the existing pattern. Batching creates blocking dependencies, full tool access over-provisions, and speculative caching cannot predict needs."
+  },
+  {
+    "id": 329,
+    "difficulty": "easy",
+    "category": "claude-code",
+    "question": "A CI script runs claude \"Analyze this pull request for security issues\" and the job hangs waiting for interactive input. What is the correct fix?",
+    "options": [
+      "Set a CLAUDE_HEADLESS=true environment variable before the command",
+      "Add a --batch flag to the command",
+      "Redirect stdin from /dev/null and keep the command otherwise unchanged",
+      "Run it in non-interactive mode with the -p (--print) flag"
+    ],
+    "answer": 3,
+    "explanation": "-p is the documented non-interactive mode. The headless variable and --batch flag do not exist, and redirecting stdin is a workaround that ignores Claude Code's command syntax."
+  },
+  {
+    "id": 330,
+    "difficulty": "hard",
+    "category": "prompt-structured-output",
+    "question": "A pull request changes 14 files. A single pass over everything gives deep feedback on some files, shallow comments on others, misses obvious bugs and contradicts itself on identical patterns. How should the review be restructured?",
+    "options": [
+      "Ask developers to split large pull requests into submissions of three or four files first",
+      "Move to a higher-tier model with a larger context window and keep one pass",
+      "Run three independent full-PR passes and report only issues found in at least two",
+      "Run a focused pass on each file for local issues, then a separate integration pass for cross-file data flow"
+    ],
+    "answer": 3,
+    "explanation": "The cause is attention dilution across many files. Per-file passes give consistent depth, and an integration pass catches cross-file issues. A larger window does not fix attention quality and consensus voting hides real bugs."
+  },
+  {
+    "id": 331,
+    "difficulty": "hard",
+    "category": "agentic-architecture",
+    "question": "After the first synthesis pass, a coordinator sees that two subtopics are thinly covered. What should it do?",
+    "options": [
+      "Accept the report and note the gaps in the footer so the reader can follow up",
+      "Re-delegate targeted queries to the search and analysis subagents, then re-invoke synthesis until coverage is sufficient",
+      "Rerun the whole pipeline from the start with the same subtasks and hope for broader results",
+      "Ask the synthesis agent to fill the missing subtopics from its own background knowledge"
+    ],
+    "answer": 1,
+    "explanation": "The coordinator evaluates synthesis for gaps and loops with targeted delegation. Accepting known gaps, repeating the same plan, or letting synthesis improvise leaves coverage unverified."
+  },
+  {
+    "id": 332,
+    "difficulty": "medium",
+    "category": "agentic-architecture",
+    "question": "A synthesis subagent produces vague output even though a search subagent returned rich findings earlier in the session. What is the most likely fix?",
+    "options": [
+      "Include the prior agents' complete findings directly in the synthesis subagent's prompt, since subagents do not inherit coordinator history",
+      "Raise the synthesis subagent's max_tokens so it can recall the earlier findings",
+      "Rely on shared memory between subagent invocations to carry the findings forward",
+      "Tell the synthesis subagent in its system prompt to reuse whatever the search agent found"
+    ],
+    "answer": 0,
+    "explanation": "Subagents run with isolated context and share no memory, so everything they need must be passed explicitly in the prompt."
+  },
+  {
+    "id": 333,
+    "difficulty": "medium",
+    "category": "agentic-architecture",
+    "question": "A coordinator must run web search and document analysis on independent subtopics as fast as possible. How should it spawn the subagents?",
+    "options": [
+      "Emit one Task call per turn and wait for each result before the next",
+      "Chain the subagents so each one passes its output to the next",
+      "Emit multiple Task tool calls in a single response so the subagents run in parallel",
+      "Ask one subagent to launch the others from inside its own context"
+    ],
+    "answer": 2,
+    "explanation": "Several Task calls in one coordinator response run in parallel. One call per turn is sequential, and chaining adds dependencies that are not needed."
+  },
+  {
+    "id": 334,
+    "difficulty": "medium",
+    "category": "agentic-architecture",
+    "question": "A customer message raises a return, a billing dispute and an address change. What is the best handling pattern?",
+    "options": [
+      "Handle only the first request and ask the customer to send the others separately",
+      "Decompose it into distinct items, investigate them in parallel with shared context, then synthesise one unified resolution",
+      "Work through the items strictly in order and reply after each one",
+      "Escalate every multi-concern message because it is too complex for the agent"
+    ],
+    "answer": 1,
+    "explanation": "Multi-concern requests are split into separate items that are investigated together and then combined. Dropping items, replying piecemeal or escalating all of them wastes the agent's capability."
+  },
+  {
+    "id": 335,
+    "difficulty": "hard",
+    "category": "tool-design-mcp",
+    "question": "A subagent's call to a data service times out once, then succeeds on retry. What should the subagent do about the first failure?",
+    "options": [
+      "Recover locally with a retry and propagate only errors it cannot resolve, including what was attempted and any partial results",
+      "Report every transient failure to the coordinator immediately so it can decide",
+      "Hide all failures, including unresolved ones, to keep coordinator context small",
+      "Stop the whole workflow on the first timeout to avoid inconsistent results"
+    ],
+    "answer": 0,
+    "explanation": "Transient failures should be handled where they occur. Only unresolved errors move up, with enough context for the coordinator to decide."
+  },
+  {
+    "id": 336,
+    "difficulty": "medium",
+    "category": "tool-design-mcp",
+    "question": "A subagent uses a generic fetch_url tool and sometimes loads unrelated pages. Which change fits the guide's tool-design advice?",
+    "options": [
+      "Keep fetch_url and add a sentence to the prompt asking for only relevant pages",
+      "Give the subagent additional general browsing tools so it can compare sources",
+      "Replace it with a constrained load_document tool that validates document URLs before fetching",
+      "Remove all tools and have the coordinator fetch every page itself"
+    ],
+    "answer": 2,
+    "explanation": "Constrained, purpose-specific tools limit misuse. A prompt request is not enforced and more general tools add decision complexity."
+  },
+  {
+    "id": 337,
+    "difficulty": "medium",
+    "category": "tool-design-mcp",
+    "question": "A team needs Jira access for Claude Code. Which choice follows the guide's advice?",
+    "options": [
+      "Build a custom Jira MCP server from scratch so the team controls everything",
+      "Paste Jira API calls into CLAUDE.md and let Claude run them through Bash",
+      "Avoid MCP and give each developer a personal script",
+      "Use an existing community MCP server for the standard Jira integration and keep custom servers for team-specific workflows"
+    ],
+    "answer": 3,
+    "explanation": "Standard integrations are better served by maintained community servers. Custom servers are for needs that are unique to the team."
+  },
+  {
+    "id": 338,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "A teammate's Claude Code sessions behave differently from yours on the same repository. Which command shows which memory files are loaded?",
+    "options": [
+      "/compact, to see the instruction files that were summarised away",
+      "/resume, to list the sessions that share the same instructions",
+      "/mcp, to list the servers that supply the project's instructions",
+      "/memory, to see which memory files are loaded and diagnose inconsistent behaviour"
+    ],
+    "answer": 3,
+    "explanation": "/memory lists the loaded memory files, which exposes differences such as instructions living only in one person's user-level file."
+  },
+  {
+    "id": 339,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "You want a personal variant of a team skill without affecting teammates. What should you do?",
+    "options": [
+      "Edit the team skill in .claude/skills and commit the change",
+      "Create the variant in ~/.claude/skills with a different name",
+      "Rename the team skill's folder in the repository",
+      "Add your preferences to the project CLAUDE.md"
+    ],
+    "answer": 1,
+    "explanation": "User-level skills are personal. A different name avoids clashing with the shared skill, while repository edits affect everyone."
+  },
+  {
+    "id": 340,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "A skill should only be able to write files, so it cannot run destructive shell commands. Which frontmatter setting does this?",
+    "options": [
+      "allowed-tools, restricting the tools available while the skill runs",
+      "context: fork, which isolates the skill in a sub-agent but keeps all tools",
+      "argument-hint, which prompts for parameters when the skill is invoked",
+      "A sentence in the skill body asking Claude not to run shell commands"
+    ],
+    "answer": 0,
+    "explanation": "allowed-tools limits tool access during the skill. context: fork isolates output, and argument-hint only prompts for arguments."
+  },
+  {
+    "id": 341,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "A developer is about to implement a caching layer in an unfamiliar domain and may miss design considerations. Which technique helps most?",
+    "options": [
+      "Ask Claude to implement immediately and fix problems as they appear in review",
+      "Give Claude a long prose description of every requirement the developer can think of",
+      "Use the interview pattern: have Claude ask questions about invalidation, failure modes and similar concerns before implementing",
+      "Switch to a larger model so it guesses the missing considerations"
+    ],
+    "answer": 2,
+    "explanation": "Having Claude ask questions surfaces considerations the developer had not anticipated before code is written."
+  },
+  {
+    "id": 343,
+    "difficulty": "medium",
+    "category": "context-reliability",
+    "question": "Two topic areas could not be researched because their sources were unavailable. How should the synthesis output report this?",
+    "options": [
+      "Include coverage annotations showing which findings are well supported and which areas have gaps because sources were unavailable",
+      "Omit the topics so the report reads as complete",
+      "Fill the gaps with plausible general statements and no marking",
+      "Fail the whole report because coverage is incomplete"
+    ],
+    "answer": 0,
+    "explanation": "Honest coverage annotations let readers judge reliability. Silent omission or invented filler hides the gaps."
+  },
+  {
+    "id": 344,
+    "difficulty": "medium",
+    "category": "context-reliability",
+    "question": "During a long codebase exploration, answers start referencing 'typical patterns' instead of the specific classes found earlier. Which practice counters this?",
+    "options": [
+      "Keep everything in the conversation and rely on the larger context window",
+      "Restart with a new session and ask the questions again from scratch",
+      "Have the agent keep a scratchpad file of key findings and consult it for later questions",
+      "Ask the agent to be more specific in each answer"
+    ],
+    "answer": 2,
+    "explanation": "Scratchpad files persist key findings across context boundaries, counteracting degradation in extended sessions."
+  },
+  {
+    "id": 345,
+    "difficulty": "medium",
+    "category": "context-reliability",
+    "question": "A synthesis agent combines financial figures, news developments and technical findings. How should it render the content?",
+    "options": [
+      "Convert everything to one uniform bullet list for consistency",
+      "Write everything as long narrative paragraphs",
+      "Present everything as tables whatever the content",
+      "Use a form suited to each type, such as tables for financial data, prose for news and structured lists for technical findings"
+    ],
+    "answer": 3,
+    "explanation": "Different content types read best in different formats, so uniform conversion loses clarity."
   }
 ];
 
 // --- TOP 100 INTERVIEW INDICES ---
 // ZERO-BASED ARRAY INDICES (not question IDs), priority ordered.
-// 319-question bank. First 20 are MUST-KNOW; remaining items are weighted by the official exam blueprint.
+// 337-question bank. First 20 are MUST-KNOW; remaining items are weighted by the official exam blueprint.
 const hotsQuestions = [
     // TIER 1 - MUST KNOW
     108, // agentic-architecture

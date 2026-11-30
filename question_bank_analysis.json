@@ -79,7 +79,7 @@
   {
     "bank": "js/questionBank_claude_architect.js",
     "pdf": "claude_architect_answers.pdf",
-    "questions": 319,
+    "questions": 337,
     "duplicate_ids": [],
     "invalid_questions": []
   },
@@ -93,14 +93,14 @@
   {
     "bank": "js/questionBank_claude_developer.js",
     "pdf": "claude_developer_answers.pdf",
-    "questions": 217,
+    "questions": 215,
     "duplicate_ids": [],
     "invalid_questions": []
   },
   {
     "bank": "js/questionBank_claude_developer_professional.js",
     "pdf": "claude_developer_professional_answers.pdf",
-    "questions": 145,
+    "questions": 175,
     "duplicate_ids": [],
     "invalid_questions": []
   },

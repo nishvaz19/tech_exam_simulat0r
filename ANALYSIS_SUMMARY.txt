@@ -1,6 +1,6 @@
 Question bank files found: 26
 PDFs generated: 26
-Total questions included: 8470
+Total questions included: 8518
 questionBank_AI.js: 391 questions; duplicate IDs: 0; invalid entries: 0
 questionBank_AI_Arch.js: 571 questions; duplicate IDs: 0; invalid entries: 0
 questionBank_AWS.js: 466 questions; duplicate IDs: 0; invalid entries: 0
@@ -12,10 +12,10 @@ questionBank_Java.js: 443 questions; duplicate IDs: 0; invalid entries: 0
 questionBank_JavaScript.js: 261 questions; duplicate IDs: 0; invalid entries: 0
 questionBank_SA_AI_Data_Technologies.js: 240 questions; duplicate IDs: 0; invalid entries: 0
 questionBank_SQL.js: 270 questions; duplicate IDs: 0; invalid entries: 0
-questionBank_claude_architect.js: 319 questions; duplicate IDs: 0; invalid entries: 0
+questionBank_claude_architect.js: 337 questions; duplicate IDs: 0; invalid entries: 0
 questionBank_claude_architect_professional.js: 210 questions; duplicate IDs: 0; invalid entries: 0
-questionBank_claude_developer.js: 217 questions; duplicate IDs: 0; invalid entries: 0
-questionBank_claude_developer_professional.js: 145 questions; duplicate IDs: 0; invalid entries: 0
+questionBank_claude_developer.js: 215 questions; duplicate IDs: 0; invalid entries: 0
+questionBank_claude_developer_professional.js: 175 questions; duplicate IDs: 0; invalid entries: 0
 questionBank_databricks.js: 452 questions; duplicate IDs: 0; invalid entries: 0
 questionBank_devOps.js: 180 questions; duplicate IDs: 0; invalid entries: 0
 questionBank_dotnet.js: 357 questions; duplicate IDs: 0; invalid entries: 0

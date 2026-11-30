@@ -89,7 +89,7 @@
   },
   {
     "bank": "questionBank_claude_architect.js",
-    "questions": 319,
+    "questions": 337,
     "cards": 32,
     "pdf": "claude_architect_answers.pdf",
     "readme": "claude_architect_readme.md",
@@ -105,7 +105,7 @@
   },
   {
     "bank": "questionBank_claude_developer.js",
-    "questions": 217,
+    "questions": 215,
     "cards": 14,
     "pdf": "claude_developer_answers.pdf",
     "readme": "claude_developer_readme.md",
@@ -113,8 +113,8 @@
   },
   {
     "bank": "questionBank_claude_developer_professional.js",
-    "questions": 145,
-    "cards": 25,
+    "questions": 175,
+    "cards": 31,
     "pdf": "claude_developer_professional_answers.pdf",
     "readme": "claude_developer_pro_readme.md",
     "mind_map_png": "assets/claude_developer_professional_quick_recall_mind_map.png"

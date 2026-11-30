@@ -458,7 +458,7 @@ document.body.classList.add("loading");
             <option value="claude_architect">Claude Certified Architect - Foundations</option>
             <option value="claude_architect_professional">Claude Certified Architect - Professional (210 MCQs)</option>
             <option value="claude_developer">Claude Certified Developer - Foundations</option>
-            <option value="claude_developer_professional">Claude Certified Developer - Professional (145 MCQs)</option>
+            <option value="claude_developer_professional">Claude Certified Developer - Professional (175 MCQs)</option>
             <option value="snowflake">SnowPro Core/Assoc./Pro Certification</option>
             <option value="databricks">Databricks Data Engineer</option>
             <option value="python_pySpark">Python & PySpark Engineering</option>
@@ -1646,7 +1646,21 @@ const claudeArchitectKeywords = [
 {word:"Nullable Fields", freq:4, domain:"ca-prompt", desc:"Optional or nullable fields stop fabrication"},
 {word:"fork_session / --resume", freq:3, domain:"ca-agentic", desc:"Targeted re-analysis of changed files"},
 {word:"Stateless Messages API", freq:4, domain:"ca-context", desc:"Resend history; keep canonical history server-side"},
-{word:"Grep / Glob / Read", freq:3, domain:"ca-code", desc:"Incremental exploration within context limits"}
+{word:"Grep / Glob / Read", freq:3, domain:"ca-code", desc:"Incremental exploration within context limits"},
+{word:"Multi-Concern Requests", freq:3, domain:"ca-agentic", desc:"Decompose into distinct items, investigate in parallel with shared context, synthesise one resolution"},
+{word:"Coordinator Refinement Loop", freq:4, domain:"ca-agentic", desc:"Evaluate synthesis for gaps, re-delegate targeted queries, re-invoke synthesis until coverage is sufficient"},
+{word:"Explicit Subagent Context", freq:4, domain:"ca-agentic", desc:"Subagents inherit nothing: pass complete prior findings in the prompt, with metadata kept separate"},
+{word:"Parallel Task Calls", freq:3, domain:"ca-agentic", desc:"Emit several Task calls in one coordinator response to run subagents in parallel"},
+{word:"Local Error Recovery", freq:3, domain:"ca-tools", desc:"Subagents retry transient failures locally and propagate only unresolved errors with attempts and partial results"},
+{word:"Constrained Tools", freq:3, domain:"ca-tools", desc:"Replace generic fetch_url with load_document that validates URLs; scoped verify_fact for simple checks"},
+{word:"Community MCP Servers", freq:2, domain:"ca-tools", desc:"Use existing community servers (e.g. Jira) for standard integrations; custom only for team-specific needs"},
+{word:"/memory", freq:3, domain:"ca-code", desc:"Shows which memory files are loaded; diagnoses inconsistent behaviour across sessions"},
+{word:"Personal Skill Variant", freq:2, domain:"ca-code", desc:"Copy to ~/.claude/skills under a different name so teammates are unaffected"},
+{word:"Skill Frontmatter", freq:3, domain:"ca-code", desc:"allowed-tools restricts tools, context: fork isolates output, argument-hint prompts for parameters"},
+{word:"Interview Pattern", freq:3, domain:"ca-prompt", desc:"Have Claude ask design questions (invalidation, failure modes) before implementing in unfamiliar domains"},
+{word:"Coverage Annotations", freq:3, domain:"ca-context", desc:"Mark which findings are well supported and which areas have gaps from unavailable sources"},
+{word:"Scratchpad Files", freq:3, domain:"ca-context", desc:"Persist findings across context limits"},
+{word:"Content-Type Rendering", freq:2, domain:"ca-context", desc:"Tables for financial data, prose for news, structured lists for technical findings"},
 ];
 
 const claudeDeveloperKeywords = [
@@ -1793,6 +1807,21 @@ const claudeDeveloperProfessionalKeywords = [
 {word:"Worktree per Session", freq:3, domain:"cd-tools", desc:"Fleet isolation: one worktree or branch per agent session"},
 {word:"Spend Caps", freq:3, domain:"cd-security", desc:"Per-user rate limits and spend caps enforced outside the model"},
 {word:"Subagent Isolation", freq:3, domain:"cd-agents", desc:"Compact structured results; handle partial failure"},
+{word:"Circuit Breaker", freq:4, domain:"cd-apps", desc:"Stop calling a failing dependency, degrade gracefully, probe for recovery"},
+{word:"Backpressure", freq:3, domain:"cd-apps", desc:"Bound queues, shed by priority, cap concurrency at the rate limit"},
+{word:"Stop-Condition Branching", freq:4, domain:"cd-apps", desc:"Rate limit: backoff; length stop: raise budget; refusal: safety path"},
+{word:"Remote MCP + OAuth", freq:3, domain:"cd-apps", desc:"Streamable HTTP, OAuth, per-user scopes and audit logging"},
+{word:"Hybrid Search + Rerank", freq:3, domain:"cd-apps", desc:"BM25 with embeddings, rerank, diagnose retrieval by stage"},
+{word:"Cache Diagnostics", freq:3, domain:"cd-apps", desc:"Hit ratio and read/write tokens reveal broken prefixes and cost spikes"},
+{word:"Judge Drift", freq:3, domain:"cd-prompt", desc:"Pin the judge, recalibrate on human labels, rebaseline scores"},
+{word:"Position Bias", freq:4, domain:"cd-prompt", desc:"Randomise order, re-measure agreement, withhold gating until calibrated"},
+{word:"Online A/B", freq:3, domain:"cd-prompt", desc:"Randomised user-level assignment with predefined metrics and guardrails"},
+{word:"Cost Forecast", freq:2, domain:"cd-apps", desc:"Driver-based model from measured tokens, cache rates and volume growth"},
+{word:"Sandbox", freq:3, domain:"cd-security", desc:"Isolated execution with no production credentials and restricted egress"},
+{word:"Workload Identity", freq:3, domain:"cd-security", desc:"Federated short-lived credentials instead of static API keys"},
+{word:"Red-Team Scenarios", freq:3, domain:"cd-security", desc:"Threat-model attacks on the real tool setup, failures become regression tests"},
+{word:"Shadow-Mode Review", freq:3, domain:"cd-agents", desc:"Run AI review beside humans, calibrate precision, then gate merges"},
+{word:"Unattended Agents", freq:3, domain:"cd-agents", desc:"Checkpoints, limits, notifications and escalation when blocked"},
 ];
 
 const saAiDataKeywords = [

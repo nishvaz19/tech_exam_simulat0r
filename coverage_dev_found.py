@@ -53,10 +53,6 @@ Q = [
  ["Open the interactive session and type commands","Record a screen session","Run it only on a developer laptop"],
  "Print mode is designed for scripted, non-interactive use."),
 # ---- LLM Fundamentals (75%)
-('llm','model-optimization','medium',"Why can the same prompt produce different answers on repeated calls?",
- "Sampling is probabilistic, so outputs can vary unless temperature is lowered and the task is constrained",
- ["The model forgets the prompt between words","The API randomly changes the model","Caching always returns a new answer"],
- "LLMs sample from a probability distribution over tokens, so variation is normal and can be reduced but not eliminated."),
 ('llm','model-optimization','medium',"Without a search tool, why might Claude answer incorrectly about news from last week?",
  "Its knowledge comes from training data with a cutoff date, so recent events need search results or supplied context",
  ["The model refuses to discuss recent events for safety reasons unless an administrator unlocks them","The context window resets each day, so the model forgets whatever it learned about recent events","The API blocks questions about dates after the current month unless a beta header is sent"],

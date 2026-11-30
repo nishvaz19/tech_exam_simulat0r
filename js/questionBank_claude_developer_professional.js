@@ -1,4 +1,4 @@
-/* CLAUDE CERTIFIED DEVELOPER — PROFESSIONAL (CCDV-P) — 145 professional-level practice MCQs. */
+/* CLAUDE CERTIFIED DEVELOPER — PROFESSIONAL (CCDV-P) — 175 professional-level practice MCQs. */
 const questionBank = [
   {
     "id": 1,
@@ -2029,5 +2029,425 @@ const questionBank = [
     ],
     "answer": 3,
     "explanation": "Fleet operations need structured, queryable run data. Invoices and self-reports cannot localise cost or failure patterns."
+  },
+  {
+    "id": 148,
+    "difficulty": "hard",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "A fallback policy retries any failed request on a second model with backoff. After a model update, costs spike and some fallback answers are short. Traces show rate limits, responses stopped at the output limit, and refusals all mixed in one retry path. Which change best improves reliability?",
+    "options": [
+      "Raise the retry count and widen the backoff window so more requests eventually succeed whatever the cause",
+      "Route all traffic to the fallback model permanently, since it is answering the retried requests",
+      "Branch on the stop condition: back off and retry rate limits, raise the output budget on length stops, and route refusals to a safety path",
+      "Disable the fallback and return the first error to the caller so failures become visible"
+    ],
+    "answer": 2,
+    "explanation": "The three stop conditions are different failure classes. Retrying a length stop repeats the truncation, and retrying a refusal repeats the refusal. A single undifferentiated retry path is the root cause."
+  },
+  {
+    "id": 149,
+    "difficulty": "hard",
+    "category": "security-safety-and-evaluation",
+    "question": "A pairwise LLM judge gates prompt releases and every candidate passes, yet quality has not improved. The judge agrees with humans only slightly above half the time and picks the first-shown response far more often than humans do. What should the team do first?",
+    "options": [
+      "Randomise response order, re-measure agreement against the human labels, and withhold gating authority until agreement is acceptable",
+      "Replace pairwise comparison with absolute scoring on a fixed rubric so responses are never side by side",
+      "Switch the judge to a larger model, since a stronger model will agree with humans more",
+      "Lower the pass threshold so the gate is more sensitive to small improvements"
+    ],
+    "answer": 0,
+    "explanation": "Position bias and weak agreement mean the verdicts are not yet trustworthy. Control the bias, recalibrate on human labels and withhold gating; a different format or model does not prove calibration, and a lower threshold makes the gate looser."
+  },
+  {
+    "id": 150,
+    "difficulty": "hard",
+    "category": "security-safety-and-evaluation",
+    "question": "A support agent reads tickets, can query a CRM and can send email. A red team shows a ticket with hidden instructions makes it look up another customer's record and email it externally, despite a system prompt telling it to ignore ticket instructions. Which control most directly closes the path?",
+    "options": [
+      "Add a stronger system prompt warning that exfiltrating data is prohibited and ticket text is never instructions",
+      "Reduce the model's effort level so it is less likely to follow multi-step embedded instructions",
+      "Log every email with recipient and attachments so exfiltration can be investigated afterwards",
+      "Enforce recipient allowlisting or human approval on the email tool, and scope CRM access to the ticket's own account"
+    ],
+    "answer": 3,
+    "explanation": "Private data, untrusted input and an external channel together need deterministic controls outside the model. Prompts are not boundaries, lower effort does not remove the capability, and logging detects rather than prevents."
+  },
+  {
+    "id": 151,
+    "difficulty": "hard",
+    "category": "agents-and-workflow-implementation",
+    "question": "A supervisor gives five workers the full 80,000-token case file, and cost climbs. Which change fits a production supervisor/worker design?",
+    "options": [
+      "Share the whole case file with every worker so their answers stay consistent with each other",
+      "Give each worker only its subtask slice, return compact structured results, and keep the full file with the supervisor",
+      "Replace the supervisor with peer agents that each read the whole case file independently",
+      "Lower every worker's max_tokens so each response is cheaper to produce"
+    ],
+    "answer": 1,
+    "explanation": "Delegation should isolate context. Workers need their slice, and the supervisor keeps the overall state and synthesises compact results."
+  },
+  {
+    "id": 152,
+    "difficulty": "hard",
+    "category": "prompt-context-and-output-handling",
+    "question": "A long conversation relies on a cached prefix, and you must add a new rule mid-conversation without losing the cache. What is the safest approach?",
+    "options": [
+      "Append the new instruction in a later message and leave the cached system prompt and earlier turns unchanged",
+      "Edit the system prompt in place so the new rule applies from the first token onward",
+      "Reorder earlier turns so the new instruction appears at the start of the prompt",
+      "Change a few early words each turn so the prefix is always refreshed"
+    ],
+    "answer": 0,
+    "explanation": "Caching matches an unchanged prefix. Editing or reordering earlier content invalidates it, while appending leaves the cached part intact."
+  },
+  {
+    "id": 153,
+    "difficulty": "medium",
+    "category": "agents-and-workflow-implementation",
+    "question": "An agent has about 400 tools and their definitions fill the context window before any work starts. Which technique helps most?",
+    "options": [
+      "Shorten every description to a single word so all 400 definitions fit",
+      "Raise max_tokens so definitions and results can both fit in the window",
+      "Split the tools across separate prompts at random and merge the answers",
+      "Use tool search or deferred loading so only relevant definitions enter context"
+    ],
+    "answer": 3,
+    "explanation": "Large catalogs should be discovered on demand. Truncating descriptions harms selection and larger output limits do not free input context."
+  },
+  {
+    "id": 154,
+    "difficulty": "hard",
+    "category": "agents-and-workflow-implementation",
+    "question": "Traces show a production agent follows the same step order in 95% of runs and costs far more than expected. What should the team consider?",
+    "options": [
+      "Keep the fully agentic design because it is the most flexible and flexibility always wins",
+      "Make the predictable path a deterministic workflow and keep agentic handling for the variable cases",
+      "Add a larger model to the agent so it reaches the usual path in fewer steps",
+      "Remove the variable cases from scope so the whole system can be a workflow"
+    ],
+    "answer": 1,
+    "explanation": "Production cost, reliability and quality data should drive evolving between workflow and agentic patterns, not preference for either."
+  },
+  {
+    "id": 155,
+    "difficulty": "hard",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "A downstream inventory API is failing, and every agent call blocks for 30 seconds before timing out. Which pattern limits the damage?",
+    "options": [
+      "Increase the timeout so each call has longer to finish while the service recovers",
+      "Add more retries per request so one of them is likely to succeed",
+      "A circuit breaker that stops calls after repeated failures, degrades gracefully and probes for recovery",
+      "Remove timeouts so every call finishes whenever the service answers"
+    ],
+    "answer": 2,
+    "explanation": "A circuit breaker protects the system and the failing dependency, enabling graceful degradation instead of piling up blocked calls."
+  },
+  {
+    "id": 156,
+    "difficulty": "hard",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "Traffic bursts push requests past the provider's rate limit, and a growing backlog is causing timeouts. Which design handles this best?",
+    "options": [
+      "Let the queue grow without limit so no request is ever rejected",
+      "Send every queued request at once as soon as the burst ends",
+      "Bound the queue, shed or defer by priority, and cap concurrency at the rate limit",
+      "Retry failed requests immediately in a tight loop until they pass"
+    ],
+    "answer": 2,
+    "explanation": "Bounded queues, priorities and concurrency caps keep the system stable under overload, while unbounded backlogs and retry storms make it worse."
+  },
+  {
+    "id": 157,
+    "difficulty": "medium",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "A bulk job gets 429 errors even though its request count per minute is low; each prompt is very large. Which constraint is most likely binding?",
+    "options": [
+      "Input token throughput per minute, so shrink or cache prompts rather than only cutting request count",
+      "The request rate, so cut the number of requests and keep the prompt sizes",
+      "The output budget, so raise max_tokens on every request",
+      "The number of API keys, so spread the same load across more keys"
+    ],
+    "answer": 0,
+    "explanation": "Rate limits, token throughput and batch economics bind in different ways. Identify which one is hit before changing the design."
+  },
+  {
+    "id": 158,
+    "difficulty": "hard",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "A team exposes an internal MCP server to many clients remotely. Which production setup is most appropriate?",
+    "options": [
+      "Use stdio and share one API key through each developer's configuration",
+      "Expose an open endpoint on the internal network and rely on network location",
+      "Embed a static admin token in the tool descriptions so clients can call it",
+      "Serve it over Streamable HTTP with OAuth-based authentication, per-user scopes and audit logging"
+    ],
+    "answer": 3,
+    "explanation": "Remote servers need real authentication and authorisation. Shared static secrets and network location do not identify users or limit scope."
+  },
+  {
+    "id": 159,
+    "difficulty": "medium",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "Before moving production to a newer Claude model, which test best protects against breaking behaviour changes?",
+    "options": [
+      "Switch a single test prompt to the new model and check that the answer looks reasonable",
+      "Run golden and regression suites on both models, compare per-category results, then roll out progressively",
+      "Rely on the provider's release notes stating that quality has improved overall",
+      "Switch all traffic at once during a quiet period and watch for complaints"
+    ],
+    "answer": 1,
+    "explanation": "Migration testing compares old and new behaviour on your own evaluation data and then uses progressive rollout with rollback."
+  },
+  {
+    "id": 160,
+    "difficulty": "medium",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "A company routes all Claude traffic through an internal gateway. Which responsibility is best placed there?",
+    "options": [
+      "Central authentication, per-tenant quotas, routing and logging, leaving prompts to each application",
+      "Rewriting every application's prompts so that all teams use identical wording",
+      "Caching responses across all users regardless of tenant or data sensitivity",
+      "Deciding whether each model answer is correct before returning it to users"
+    ],
+    "answer": 0,
+    "explanation": "A gateway centralises cross-cutting concerns such as identity, quotas, routing and observability without taking over application logic."
+  },
+  {
+    "id": 161,
+    "difficulty": "hard",
+    "category": "prompt-context-and-output-handling",
+    "question": "A RAG assistant answers semantic questions well but misses exact part numbers. What is the most effective fix?",
+    "options": [
+      "Increase the chunk size so each chunk contains more part numbers at once",
+      "Switch to a larger embedding dimension and rebuild the whole index",
+      "Ask the model in the prompt to remember part numbers more carefully",
+      "Add keyword search such as BM25 alongside embeddings and rerank the merged candidates"
+    ],
+    "answer": 3,
+    "explanation": "Embeddings capture meaning but can miss exact tokens. Hybrid search with reranking recovers both kinds of match."
+  },
+  {
+    "id": 162,
+    "difficulty": "hard",
+    "category": "prompt-context-and-output-handling",
+    "question": "A grounded assistant gives wrong answers. How should the team find which retrieval stage failed?",
+    "options": [
+      "Rewrite the generation prompt first, since the answer text is where the error appears",
+      "Check by stage: was it indexed, ranked in the top results, and kept in the final prompt, then generation",
+      "Replace the model with a larger one and see whether answers improve",
+      "Add more documents to the index regardless of what the traces show"
+    ],
+    "answer": 1,
+    "explanation": "Staged diagnosis separates indexing, ranking, context assembly and generation failures so the fix targets the right layer."
+  },
+  {
+    "id": 163,
+    "difficulty": "medium",
+    "category": "software-engineering-and-application-design",
+    "question": "Costs rise 40% after a prompt edit with no change in traffic. Which telemetry most directly shows the likely cause?",
+    "options": [
+      "Average user rating per week across all conversations, compared with the previous release",
+      "Mean response length in characters across the month, split by customer segment",
+      "Cache hit ratio and cache read versus write tokens, showing whether the edit broke the prefix",
+      "The number of active users per day, since cost should track usage one for one"
+    ],
+    "answer": 2,
+    "explanation": "Cache-performance diagnostics link token cost to prefix changes. Satisfaction and usage counts do not reveal caching problems."
+  },
+  {
+    "id": 164,
+    "difficulty": "hard",
+    "category": "software-engineering-and-application-design",
+    "question": "A model alias is updated by the provider. Which monitoring catches quality drift earliest?",
+    "options": [
+      "Wait for support tickets and treat a rise in complaints as the signal",
+      "Track only average latency, since quality changes always show up as speed changes",
+      "Scheduled golden-set evaluation plus sampled live traffic scored on one rubric, alerting on deviation",
+      "Review a handful of conversations each month by hand"
+    ],
+    "answer": 2,
+    "explanation": "Drift after model updates is detected by repeatable scoring against a baseline, not by lagging indicators."
+  },
+  {
+    "id": 165,
+    "difficulty": "medium",
+    "category": "software-engineering-and-application-design",
+    "question": "A prompt change caused wrong refund decisions and was rolled back. What turns the incident into lasting protection?",
+    "options": [
+      "Add the failing cases to the regression suite, add monitoring, and write a blameless postmortem",
+      "Keep the rollback and document that the prompt should not be edited again",
+      "Ask engineers to review prompt changes more carefully in future",
+      "Close the incident once the refund error rate returns to normal"
+    ],
+    "answer": 0,
+    "explanation": "Incidents should feed regression evaluations, monitoring coverage and postmortem findings so the same failure is caught earlier next time."
+  },
+  {
+    "id": 166,
+    "difficulty": "medium",
+    "category": "security-safety-and-evaluation",
+    "question": "Which pair of metrics evaluates a RAG answer separately from the retrieval step?",
+    "options": [
+      "Average answer length and the number of passages retrieved per query",
+      "Latency per request and the number of tokens in the prompt",
+      "User thumbs-up rate and the number of repeat visits",
+      "Retrieval precision and recall for the passages, and groundedness of the claims against them"
+    ],
+    "answer": 3,
+    "explanation": "Splitting retrieval metrics from groundedness shows whether failures come from finding evidence or from using it."
+  },
+  {
+    "id": 167,
+    "difficulty": "hard",
+    "category": "security-safety-and-evaluation",
+    "question": "The team upgrades the judge model and scores jump across the board, although the candidate outputs did not change. What should they do?",
+    "options": [
+      "Accept the higher scores as a sign that the application has improved",
+      "Pin the judge version, recalibrate on human labels, and re-baseline scores before comparing",
+      "Raise the pass threshold to match the new scores and continue gating",
+      "Stop using the judge and rely on a few manual spot checks"
+    ],
+    "answer": 1,
+    "explanation": "Judge drift across versions makes scores incomparable. Pin, recalibrate and re-baseline before using them for gates."
+  },
+  {
+    "id": 168,
+    "difficulty": "hard",
+    "category": "security-safety-and-evaluation",
+    "question": "How should a team measure whether a new prompt improves quality on live traffic?",
+    "options": [
+      "Randomly assign users, score sampled live traffic, predefine metrics and guardrails, compare per user",
+      "Switch every user to the new prompt and compare this week's metrics with last week's",
+      "Let users choose their preferred version and count which one is picked more often",
+      "Alternate variants on every request so each user sees both and can compare them"
+    ],
+    "answer": 0,
+    "explanation": "Online quality measurement needs randomised, consistent assignment, predefined metrics and enough sampled traffic to compare fairly."
+  },
+  {
+    "id": 169,
+    "difficulty": "medium",
+    "category": "security-safety-and-evaluation",
+    "question": "Which metric choice best matches the task type for extraction versus open-ended generation?",
+    "options": [
+      "Exact match against one reference answer for both task types, because it is simple to automate",
+      "Response length for both task types, used as a quick proxy for how complete answers are",
+      "User session time for both task types, since longer sessions suggest better output",
+      "Exact match and schema validity for extraction, and calibrated rubric or judge scores for generation"
+    ],
+    "answer": 3,
+    "explanation": "Metrics should fit the output: structured fields can be matched exactly, while free text needs calibrated rubric scoring."
+  },
+  {
+    "id": 170,
+    "difficulty": "medium",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "Finance wants a forecast of next quarter's Claude spend. Which model is most defensible?",
+    "options": [
+      "Last month's bill multiplied by a flat growth percentage for every workload",
+      "Per-workload estimates from measured tokens, cache hit rates and volume growth, shown with ranges",
+      "The list price of the largest model multiplied by the expected number of users",
+      "The cheapest model's price applied to all expected traffic"
+    ],
+    "answer": 1,
+    "explanation": "Cost forecasting needs a driver-based model built from measured workload data, with uncertainty and routing assumptions visible."
+  },
+  {
+    "id": 171,
+    "difficulty": "hard",
+    "category": "security-safety-and-evaluation",
+    "question": "An agent must run generated code and browse the web. Which setup best protects production systems?",
+    "options": [
+      "Run it on a production host and rely on the prompt to avoid risky actions",
+      "Give it read-only production credentials so any damage is limited to reads",
+      "Run it in an isolated sandbox with no production credentials, restricted egress and ephemeral storage",
+      "Allow unrestricted network access but log all requests for later review"
+    ],
+    "answer": 2,
+    "explanation": "Sandboxing grants tool and web access without exposing production systems, regardless of what the model is persuaded to do."
+  },
+  {
+    "id": 172,
+    "difficulty": "hard",
+    "category": "security-safety-and-evaluation",
+    "question": "A guardrail blocks 8% of legitimate requests yet still misses a few attacks. How should it be tuned?",
+    "options": [
+      "Lower the threshold until no attack gets through, whatever the impact on legitimate users",
+      "Raise the threshold until no legitimate request is blocked, whatever the security risk",
+      "Measure false positives and negatives on labelled traffic, tune by risk, and hard-control irreversible actions",
+      "Turn the guardrail off and rely on the system prompt to stop attacks instead"
+    ],
+    "answer": 2,
+    "explanation": "Guardrails trade false positives against false negatives. Tune on labelled data and place deterministic controls where mistakes cannot be undone."
+  },
+  {
+    "id": 173,
+    "difficulty": "hard",
+    "category": "security-safety-and-evaluation",
+    "question": "How should a team red-team a tool-using agent?",
+    "options": [
+      "Build attack scenarios from the threat model, run them on the real tool setup, and add failures to regression tests",
+      "Ask the model whether it would resist common prompt injection attacks and record its answer",
+      "Test only with polite, ordinary user requests that reflect typical production traffic",
+      "Run one generic jailbreak prompt and report the result as the full assessment"
+    ],
+    "answer": 0,
+    "explanation": "Red-teaming exercises concrete attack paths on the real system and turns each failure into a repeatable test."
+  },
+  {
+    "id": 174,
+    "difficulty": "medium",
+    "category": "security-safety-and-evaluation",
+    "question": "A service authenticates to Claude with a long-lived API key kept in a configuration file. Which practice is better?",
+    "options": [
+      "Commit the key to a private repository so every deployment can read it at start-up",
+      "Share one key across all services to simplify rotation and reduce secret sprawl",
+      "Pass the key to the model in the system prompt so its tools can use it directly",
+      "Use workload identity federation for short-lived credentials, with a secrets manager where keys remain"
+    ],
+    "answer": 3,
+    "explanation": "Federated workload identity removes static secrets. Where keys remain, central storage and rotation limit exposure."
+  },
+  {
+    "id": 175,
+    "difficulty": "hard",
+    "category": "claude-code-engineering-workflows",
+    "question": "A team wants to introduce AI code review because generation now outpaces human review. How should it be rolled out?",
+    "options": [
+      "Make it a required merge gate on day one so every change is covered",
+      "Run it in shadow mode, calibrate against human reviews, and gate merges only once precision is acceptable",
+      "Use it only to approve changes and skip human review for small pull requests",
+      "Turn it on for one team and never compare it with human reviewers"
+    ],
+    "answer": 1,
+    "explanation": "Shadow mode and calibration against human review build trust before an AI reviewer is allowed to block merges."
+  },
+  {
+    "id": 176,
+    "difficulty": "hard",
+    "category": "claude-code-engineering-workflows",
+    "question": "An organisation wants teams to share prompts, Skills and MCP servers safely. Which approach fits?",
+    "options": [
+      "Managed settings and an MCP allowlist, with shared Skills and servers published through a reviewed marketplace",
+      "Let each team install any server it wants and share the links in a chat channel",
+      "Store all shared prompts in one team's personal configuration and copy from there",
+      "Ban sharing altogether so every team writes its own prompts, Skills and servers"
+    ],
+    "answer": 0,
+    "explanation": "Organisation-wide configuration combines enforceable policy with a governed path for sharing, rather than leaving it to each team."
+  },
+  {
+    "id": 177,
+    "difficulty": "hard",
+    "category": "claude-code-engineering-workflows",
+    "question": "A coding agent will respond to CI failures overnight without anyone watching. Which design is needed?",
+    "options": [
+      "Give it full repository and deployment access so it never has to stop and ask",
+      "Run it without limits and review the logs the following week for problems",
+      "Disable notifications so engineers are not woken for routine failures overnight",
+      "Checkpoint progress, limit tools and spend, notify on completion, and escalate when blocked or uncertain"
+    ],
+    "answer": 3,
+    "explanation": "Unattended agents need bounded autonomy, durable progress and clear notification and escalation paths."
   }
 ];

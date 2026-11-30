@@ -36,6 +36,35 @@ The objectives most worth drilling, with the practice questions that cover each.
 
 <!-- REVISION-PRIORITIES:END -->
 
+<!-- EXAM-GUIDE-COVERAGE:START -->
+## Exam-guide coverage audit (CCAR-F v1.0)
+
+The 30 task statements in the guide were checked against the bank. Most were already covered; the gaps below were filled with new questions. Ids 322, 323, 324, 325, 326, 327, 328, 329, 330 are the official guide sample questions (condensed), which were not in the bank before; the guide's samples 4, 6 and 11 already had equivalent questions (45, 48 and 79).
+
+| Task statement | New practice question IDs |
+|---|---|
+| 1.2 | 326, 331 |
+| 1.3 | 332, 333 |
+| 1.4 | 322, 334 |
+| 2.1 | 323 |
+| 2.2 | 335 |
+| 2.3 | 328, 336 |
+| 2.4 | 337 |
+| 3.1 | 338 |
+| 3.2 | 339, 340 |
+| 3.4 | 325 |
+| 3.5 | 341 |
+| 3.6 | 329 |
+| 4.6 | 330 |
+| 5.2 | 324 |
+| 5.3 | 327, 343 |
+| 5.4 | 344 |
+| 5.6 | 345 |
+
+Note: the guide lists streaming, rate limits, pricing, prompt caching detail, cloud providers and OAuth as out of scope. A small number of older practice questions touch those topics; treat them as optional extras rather than exam-weighted content.
+
+<!-- EXAM-GUIDE-COVERAGE:END -->
+
 ## Consolidated Mind Map
 
 ```text
@@ -110,7 +139,7 @@ CLAUDE ARCHITECT — FOUNDATIONS
 ## Source coverage
 
 - Question bank: `questionBank_claude_architect.js`
-- Questions in source bank: **319**
+- Questions in source bank: **337**
 - Consolidated recall cards: **32**
 - Recall cards are representative study aids derived from the supplied question bank, not an official exam blueprint.
 
@@ -121,7 +150,7 @@ CLAUDE ARCHITECT — FOUNDATIONS
 **Exam facts:** 60 items · 4 scenarios drawn from a bank of 6 · 120 min · pass = scaled **720 / 1000** · $125 · valid 12 months.
 The exam rewards **judgment about tradeoffs**: pick the *proportionate, root-cause* fix, and prefer **deterministic enforcement** over hopeful prompting.
 
-**Practice simulator coverage:** expanded to 319 curated questions (204 core + 40 API/SDK/MCP recall + 21 CI/CD onboarding and repo config + 57 score-report revision; 12 paraphrase duplicates removed in total; ids 299, 307 and 308 are intentionally unused so every other id stays stable) plus a refreshed 100-question priority set (`hotsQuestions`). The Hot 100 follows the official blueprint: Agentic Architecture 27, Tool Design & MCP 18, Claude Code 20, Prompt & Structured Output 20, and Context & Reliability 15. This is a preparation bank, not a representation of the live exam item count.
+**Practice simulator coverage:** expanded to 337 curated questions (204 core + 40 API/SDK/MCP recall + 21 CI/CD onboarding and repo config + 57 score-report revision; 17 paraphrase duplicates removed in total; their ids are intentionally unused so every other id stays stable; 23 exam-guide questions added as ids 322+) plus a refreshed 100-question priority set (`hotsQuestions`). The Hot 100 follows the official blueprint: Agentic Architecture 27, Tool Design & MCP 18, Claude Code 20, Prompt & Structured Output 20, and Context & Reliability 15. This is a preparation bank, not a representation of the live exam item count.
 
 | # | Domain | Weight |
 | - | ------ | ------ |
@@ -675,9 +704,9 @@ Fine-tuning · API auth/billing · MCP hosting/infra · Claude internals · RLHF
 
 ## Practice bank and simulator files
 
-- `questionBank_claude_architect.js` contains 319 multiple-choice questions with stable zero-based IDs (ids 299, 307 and 308 were removed as duplicates and are not reused), difficulty, official blueprint category, four options, answer index, and rationale.
+- `questionBank_claude_architect.js` contains 337 multiple-choice questions with stable zero-based IDs (ids 37, 152, 164, 171, 187, 299, 307 and 308 were removed as duplicates and are not reused), difficulty, official blueprint category, four options, answer index, and rationale.
 - `hotsQuestions` contains 100 unique zero-based indices, weighted to the five official domains and ordered by priority. Keep these as array indices; if the bank is reordered, regenerate the list.
 - `claude_architect_detailed_one_pager.png` is the companion visual quick reference for the five domains, scenario patterns, and root-cause fixes.
-- The exam guide states 60 live exam items, four scenarios selected from a bank of six, 120 minutes, and a scaled passing score of 720/1000. The 319-question bank is supplemental practice content.
+- The exam guide states 60 live exam items, four scenarios selected from a bank of six, 120 minutes, and a scaled passing score of 720/1000. The 337-question bank is supplemental practice content.
 
 **Preparation approach:** prioritize the Hot 100, explain why each distractor is wrong, and practice selecting the smallest deterministic fix that addresses the actual failure. Then complete all remaining questions and review scenario-based questions by domain. The current official exam guide remains authoritative if exam details change.

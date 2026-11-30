@@ -2440,20 +2440,6 @@ const questionBank = [
     "explanation": "PII Redaction: minimize sensitive data sent and stored. Guardrail Layering: multiple independent controls so one failure is not fatal."
   },
   {
-    "id": 176,
-    "difficulty": "hard",
-    "category": "security-safety",
-    "question": "An API key was committed to a public repository. What is the correct response?",
-    "options": [
-      "Rename the variable",
-      "Delete the commit only",
-      "Revoke and rotate it immediately, and move secrets to environment variables or a secrets manager",
-      "Wait to see if it is abused"
-    ],
-    "answer": 2,
-    "explanation": "Secrets Management: keys belong in environment variables or a vault, never in code; treat a leaked key as compromised."
-  },
-  {
     "id": 177,
     "difficulty": "hard",
     "category": "security-safety",
@@ -2874,20 +2860,6 @@ const questionBank = [
     "explanation": "Print mode is designed for scripted, non-interactive use."
   },
   {
-    "id": 207,
-    "difficulty": "medium",
-    "category": "model-optimization",
-    "question": "Why can the same prompt produce different answers on repeated calls?",
-    "options": [
-      "The model forgets the prompt between words, so each word is produced independently",
-      "The API randomly changes the underlying model between calls to balance its load",
-      "Caching always returns a new answer, so repeated calls never match earlier ones",
-      "Sampling is probabilistic, so outputs can vary unless temperature is lowered and the task is constrained"
-    ],
-    "answer": 3,
-    "explanation": "LLMs sample from a probability distribution over tokens, so variation is normal and can be reduced but not eliminated."
-  },
-  {
     "id": 208,
     "difficulty": "medium",
     "category": "model-optimization",
@@ -3045,7 +3017,7 @@ const questionBank = [
 
 // --- TOP 100 INTERVIEW INDICES ---
 // ZERO-BASED ARRAY INDICES (not question IDs), priority ordered.
-// 217-question bank. First 20 are MUST-KNOW; remaining items are weighted by the official exam blueprint.
+// 215-question bank. First 20 are MUST-KNOW; remaining items are weighted by the official exam blueprint.
 const hotsQuestions = [
     // TIER 1 - MUST KNOW
     103, // agents-workflows

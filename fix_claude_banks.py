@@ -25,8 +25,8 @@ bank = {k: v[4] for k, v in S.items()}
 log = collections.OrderedDict()
 
 # ---- 1. dedupe (no renumbering) ------------------------------------------------------------------
-REMOVE = {'claude_architect': {299: 92, 308: 113, 307: 39},   # paraphrase / option-set twins of 92, 113 and 39
-          'claude_developer': {63: 26, 69: 17, 219: 208},               # paraphrase twins of 26 (caching) and 17 (streaming)
+REMOVE = {'claude_architect': {299: 92, 308: 113, 307: 39, 37: 328, 152: 11, 164: 328, 171: 329, 187: 96, 342: 88},   # paraphrase / option-set twins of 92, 113 and 39
+          'claude_developer': {63: 26, 69: 17, 219: 208, 176: 86, 207: 56},               # paraphrase twins of 26 (caching) and 17 (streaming)
           'claude_developer_professional': {65: 'CCAR-F 267', 94: 'CCAR-F 53'}}   # verbatim repeats of Foundations questions
 removed = {}
 for stem, ids in REMOVE.items():
@@ -79,6 +79,11 @@ def append(stem, rows, cyc, with_key=True):
 
 ARCH_KEYS = append('claude_architect_professional', mod('coverage_arch_pro2').Q, [2, 0, 3, 1])
 DEV_KEYS = append('claude_developer', mod('coverage_dev_found').Q, [1, 3, 0, 2])
+ARCHF_KEYS = append('claude_architect', mod('coverage_arch_found').Q, [3, 1, 0, 2])
+DEVP_KEYS = append('claude_developer_professional', mod('coverage_dev_pro_guide').Q, [2, 0, 3, 1])
+log['CCDV-P exam-guide ids by domain'] = {k: (v[0], v[-1]) for k, v in DEVP_KEYS.items()}
+json.dump({'devp': DEVP_KEYS}, open('/tmp/claude_devp_ids.json', 'w'))
+log['CCAR-F exam-guide questions added'] = [(k, v) for k, v in ARCHF_KEYS.items()]
 log['CCAR-P batch-2 ids by objective key'] = {k: (v[0], v[-1]) for k, v in ARCH_KEYS.items()}
 log['CCDV-F score-report ids by objective key'] = {k: (v[0], v[-1]) for k, v in DEV_KEYS.items()}
 json.dump({'arch': ARCH_KEYS, 'dev': DEV_KEYS}, open('/tmp/claude_new_ids.json', 'w'))
@@ -100,6 +105,12 @@ for stem, tbl in (('claude_architect_professional', P.ARCH), ('claude_developer'
             right = q['options'][q['answer']]; w = list(tbl[q['id']]); w.insert(q['answer'], right)
             if q['options'] != w: q['options'] = w
             polished += 1
+for q in bank['claude_developer_professional']:
+    c = P.CORR_DEVP.get(q['id'])
+    if c and not isinstance(q['answer'], list): q['options'][q['answer']] = c
+    wr = P.WRONG_DEVP.get(q['id'])
+    if wr and not isinstance(q['answer'], list):
+        w = list(wr); w.insert(q['answer'], q['options'][q['answer']]); q['options'] = w
 log['new questions with length-matched distractors'] = polished
 
 # ---- write banks, fix headers and hots lists -------------------------------------------------------

@@ -121,3 +121,44 @@ CORR_DEV = {
 196: "At least 95% of answers on 200 labelled real questions are policy-supported, with wrong ones escalated",
 198: "Record privacy and compliance limits, confirm handling with the data owner, and build redaction and access controls in",
 }
+
+# CCDV-P exam-guide questions: tighter correct options (ids 148+) so length does not give the answer away.
+CORR_DEVP = {
+151: "Give each worker only its subtask slice, return compact structured results, and keep the full file with the supervisor",
+153: "Use tool search or deferred loading so only relevant definitions enter context",
+154: "Make the predictable path a deterministic workflow and keep agentic handling for the variable cases",
+155: "A circuit breaker that stops calls after repeated failures, degrades gracefully and probes for recovery",
+156: "Bound the queue, shed or defer by priority, and cap concurrency at the rate limit",
+157: "Input token throughput per minute, so shrink or cache prompts rather than only cutting request count",
+159: "Run golden and regression suites on both models, compare per-category results, then roll out progressively",
+160: "Central authentication, per-tenant quotas, routing and logging, leaving prompts to each application",
+161: "Add keyword search such as BM25 alongside embeddings and rerank the merged candidates",
+162: "Check by stage: was it indexed, ranked in the top results, and kept in the final prompt, then generation",
+163: "Cache hit ratio and cache read versus write tokens, showing whether the edit broke the prefix",
+164: "Scheduled golden-set evaluation plus sampled live traffic scored on one rubric, alerting on deviation",
+165: "Add the failing cases to the regression suite, add monitoring, and write a blameless postmortem",
+166: "Retrieval precision and recall for the passages, and groundedness of the claims against them",
+167: "Pin the judge version, recalibrate on human labels, and re-baseline scores before comparing",
+168: "Randomly assign users, score sampled live traffic, predefine metrics and guardrails, compare per user",
+169: "Exact match and schema validity for extraction, and calibrated rubric or judge scores for generation",
+170: "Per-workload estimates from measured tokens, cache hit rates and volume growth, shown with ranges",
+171: "Run it in an isolated sandbox with no production credentials, restricted egress and ephemeral storage",
+172: "Measure false positives and negatives on labelled traffic, tune by risk, and hard-control irreversible actions",
+173: "Build attack scenarios from the threat model, run them on the real tool setup, and add failures to regression tests",
+174: "Use workload identity federation for short-lived credentials, with a secrets manager where keys remain",
+175: "Run it in shadow mode, calibrate against human reviews, and gate merges only once precision is acceptable",
+176: "Managed settings and an MCP allowlist, with shared Skills and servers published through a reviewed marketplace",
+177: "Checkpoint progress, limit tools and spend, notify on completion, and escalate when blocked or uncertain",
+}
+
+# Longer distractors for the remaining CCDV-P guide questions where the correct option was still much longer.
+WRONG_DEVP = {
+163: ["Average user rating per week across all conversations, compared with the previous release","Mean response length in characters across the month, split by customer segment","The number of active users per day, since cost should track usage one for one"],
+168: ["Switch every user to the new prompt and compare this week's metrics with last week's","Let users choose their preferred version and count which one is picked more often","Alternate variants on every request so each user sees both and can compare them"],
+169: ["Exact match against one reference answer for both task types, because it is simple to automate","Response length for both task types, used as a quick proxy for how complete answers are","User session time for both task types, since longer sessions suggest better output"],
+172: ["Lower the threshold until no attack gets through, whatever the impact on legitimate users","Raise the threshold until no legitimate request is blocked, whatever the security risk","Turn the guardrail off and rely on the system prompt to stop attacks instead"],
+173: ["Ask the model whether it would resist common prompt injection attacks and record its answer","Test only with polite, ordinary user requests that reflect typical production traffic","Run one generic jailbreak prompt and report the result as the full assessment"],
+174: ["Commit the key to a private repository so every deployment can read it at start-up","Share one key across all services to simplify rotation and reduce secret sprawl","Pass the key to the model in the system prompt so its tools can use it directly"],
+176: ["Let each team install any server it wants and share the links in a chat channel","Store all shared prompts in one team's personal configuration and copy from there","Ban sharing altogether so every team writes its own prompts, Skills and servers"],
+177: ["Give it full repository and deployment access so it never has to stop and ask","Run it without limits and review the logs the following week for problems","Disable notifications so engineers are not woken for routine failures overnight"],
+}
