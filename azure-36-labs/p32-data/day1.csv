@@ -1,0 +1,5 @@
+order_id,day,store,amount
+1,2026-12-01,north,10.50
+2,2026-12-01,south,20
+2,2026-12-01,south,20
+3,2026-12-01,north,oops

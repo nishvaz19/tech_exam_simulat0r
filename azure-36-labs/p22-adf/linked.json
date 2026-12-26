@@ -1,0 +1,1 @@
+{"type": "AzureBlobStorage", "typeProperties": {"serviceEndpoint": "https://STORAGE.blob.core.windows.net/", "accountKind": "StorageV2"}}

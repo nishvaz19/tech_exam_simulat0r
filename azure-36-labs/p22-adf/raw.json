@@ -1,0 +1,2 @@
+{"type": "Binary", "linkedServiceName": {"referenceName": "lake", "type": "LinkedServiceReference"},
+ "typeProperties": {"location": {"type": "AzureBlobStorageLocation", "container": "raw"}}}

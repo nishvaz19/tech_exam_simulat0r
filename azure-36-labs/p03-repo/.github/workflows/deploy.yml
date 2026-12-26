@@ -1,0 +1,20 @@
+name: deploy
+on:
+  push:
+    branches: [main]
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.CLIENT_ID }}
+          tenant-id: ${{ vars.TENANT_ID }}
+          subscription-id: ${{ vars.SUB_ID }}
+      - run: az deployment group create -g rg-p03 -f main.bicep -p name=p03web${{ vars.SUFFIX }}
+      - run: az storage blob service-properties update --account-name p03web${{ vars.SUFFIX }} --static-website true --index-document index.html --auth-mode login
+      - run: az storage blob upload-batch --account-name p03web${{ vars.SUFFIX }} -s site -d '$web' --auth-mode login --overwrite

@@ -1,0 +1,6 @@
+{"activities": [{"name": "copy-sales", "type": "Copy",
+  "inputs": [{"referenceName": "rawfiles", "type": "DatasetReference"}],
+  "outputs": [{"referenceName": "cleanfiles", "type": "DatasetReference"}],
+  "typeProperties": {
+    "source": {"type": "BinarySource", "storeSettings": {"type": "AzureBlobStorageReadSettings", "recursive": true, "wildcardFileName": "*.csv"}},
+    "sink": {"type": "BinarySink", "storeSettings": {"type": "AzureBlobStorageWriteSettings"}}}}]}
